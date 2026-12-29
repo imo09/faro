@@ -1,0 +1,136 @@
+# faro - riepilogo delle scelte fino alla 1.0.0
+
+App **nautargo** di prevenzione e archivio di documenti sanitari. Riepilogo al 29/12/2026.
+
+Legenda: **[deciso]** scelta confermata. **[fatto]** presente nella 1.0.0. **[non fatto]** deciso ma assente nella 1.0.0. **[proposto]** realizzato o suggerito, mai confermato esplicitamente. **[aperto]** da decidere.
+
+---
+
+## 1. Ultima versione
+
+1. **Versione**: 1.0.0 del 15/11/2026. È la v1 del 17/07/2026, con il codice dell'app invariato, più i file per GitHub.
+2. **Repository**: `github.com/imo09/faro` esiste, ma contiene solo `CNAME` e `LICENSE.md`. Al 30/12/2026 il codice della 1.0.0 non è stato caricato.
+3. **File della 1.0.0**: `faro-1.0.0-repository.zip` (sorgenti, build, prova automatica, README) e `faro-1.0.0-index.html` (anteprima in un file solo).
+4. **Database prevenzione**: v1.2, fonti verificate l'11/07/2026.
+5. **Specifica v1 e mock del 10/07/2026**: superati in più punti dalla revisione successiva, vedi sezione 3.
+
+## 2. Identità e posizionamento
+
+6. **Nome**: faro, sempre minuscolo [deciso]. Scartati Vedetta, Sentinella, Bussola.
+7. **Firma**: "by nautargo" solo nello splash e nelle Impostazioni [deciso, fatto].
+8. **Cosa fa**: ricorda i controlli adatti a età e sesso, tiene traccia di quelli fatti, archivia i documenti [deciso].
+9. **Perché usarla**: un quadro unico e immediato, invece di servizi pubblici frammentati e lenti [deciso].
+10. **Gancio**: si apre l'app per i documenti e, già che ci si è, si rivede la prevenzione [deciso].
+11. **Mercato**: solo Italia, per adulti 18+ [deciso].
+12. **Non è un'app medica**: nessuna domanda su patologie, fumo o familiarità [deciso, fatto]. Serve anche a evitare il trattamento riservato alle app mediche su Google Play.
+13. **Tono**: "consiglio", mai "raccomandazione" o altri termini forti; a parlare con autorità è il link alla fonte [deciso, fatto].
+
+## 3. Cosa è cambiato lungo il percorso
+
+| N. | Tema | Idea iniziale | Scelta finale |
+|---|---|---|---|
+| 14 | Lettura automatica (OCR) | scansione di scontrini e ricevute | tolta: foto e dati a mano, da rivalutare in futuro |
+| 15 | Fisco | riepilogo per il 730 | tolto: niente detraibilità né fiscalità |
+| 16 | Condizioni personali | chieste all'inizio | tolte: solo età e sesso |
+| 17 | Link esterni | prenotazioni e assicurazioni | fuori dalla prima versione, annotati per il futuro |
+| 18 | Terza voce del menu | Fiscale | Consigli |
+| 19 | Logo | torre a linea sottile | segno astratto, senza torre |
+| 20 | Stato in ritardo | "da recuperare" | "da riprendere" |
+
+## 4. Avvio e profilo
+
+21. **Tre passi**: per chi è, anno di nascita, sesso alla nascita [deciso, fatto].
+22. **Sesso**: femminile, maschile o "Entrambi", che mostra tutti e due i percorsi [deciso, fatto].
+23. **Per un'altra persona**: si può usare per chi si assiste [deciso, fatto]. Oggi cambiano solo alcuni testi.
+24. **Un solo profilo**: più profili (massimo 3 ipotizzati) rimandati; il bivio iniziale comparirà solo dal secondo profilo [deciso].
+25. **Controlli già fatti**: si segnano dopo e con calma, non nell'avvio [deciso, fatto].
+
+## 5. Schermate
+
+26. **Menu in basso**: Rotta, Consigli, Documenti, più il pulsante "+" per aggiungere subito un documento [fatto]. Il "+" è [deciso].
+27. **Rotta**: linea del tempo con il passato, OGGI e il futuro; in alto la prossima tappa [deciso, fatto].
+28. **Consigli**: cinque gruppi (ritmi, tappe dell'età, autoascolto, in base alla tua situazione, in valutazione in Europa) più "Cosa non serve fare di routine" [fatto].
+29. **Scheda del consiglio**: testo breve, dettagli richiudibili, fonte con link, ultima volta, prossima scadenza, nota, documenti collegati [deciso, fatto].
+30. **Riepilogo**: vista con sezioni richiudibili, fatti e da fare [deciso, fatto].
+31. **Stati calmi**: solo parole ("in regola", "presto da rifare", "da riprendere", "da segnare"), niente semafori [deciso, fatto]. I gesti di autoascolto non risultano mai in ritardo [fatto].
+
+## 6. Documenti
+
+32. **Tipi**: referto, vaccino, ricevuta, altro; raggruppati per anno e collegabili a un consiglio [fatto].
+33. **Acquisizione**: foto o file dal dispositivo [deciso]. La 1.0.0 accetta solo immagini, ridotte a 820 px; i PDF ricevuti per mail sono [non fatto].
+34. **Fascicolo per il medico**: si spuntano i documenti e si genera un PDF da stampare o condividere [deciso, fatto con la stampa di sistema].
+35. **Scorciatoia sul telefono**: widget per aggiungere subito un documento [non fatto; era un'idea da preferire, richiede l'app nativa].
+36. **Promemoria dopo una visita**: se è segnata la data, ricorda di caricare il referto [deciso, non fatto].
+
+## 7. Database prevenzione
+
+37. **Gestione**: database a parte, aggiornato periodicamente [deciso].
+38. **Fonti**: italiane per età e periodicità (Ministero della Salute, ISS/EpiCentro, PNPV, AIRC, società scientifiche); europee come riscontro [deciso].
+39. **Fonte sempre visibile** su ogni voce, con link [deciso, fatto].
+40. **Voci nell'app**: 32, contate nel codice:
+
+| Gruppo | Voci | Contenuto |
+|---|---|---|
+| A - ritmi | 11 | vaccini periodici, pressione, colesterolo, glicemia, pelle, vista, denti, test HIV |
+| B - tappe dell'età | 8 | screening cervice, mammella e colon-retto; vaccini zoster, pneumococco, HPV, VRS |
+| C - autoascolto | 3 | seno, testicoli, pelle |
+| E - in valutazione in Europa | 3 | polmone, prostata, stomaco |
+| S - in base alla situazione | 7 | epatite C e B, rischio ereditario, diabete, condizioni di rischio, osso, infezioni sessuali |
+
+41. **Differenza nei conteggi**: il documento del database ne ha 33. Quella in meno è S02 (polmone per forti fumatori), che rimandava a B07, già presente. Il numero 30 citato alla consegna della v1 non è corretto.
+42. **Situazioni personali**: mostrate a parte con "Ti riguarda?"; è l'utente a sapere se lo riguardano [deciso, fatto].
+43. **Screening europei**: inclusi indicando la fase attuale, perché non sono programmi attivi in Italia [deciso, fatto].
+44. **Cosa non serve**: 6 voci da Choosing Wisely Italia [deciso, fatto].
+
+## 8. Dati, privacy, backup
+
+45. **Tutto sul dispositivo**: nessun account, nessun server, nessun dato verso l'esterno, nemmeno nei link [deciso, fatto].
+46. **Backup**: responsabilità dell'utente, con promemoria a cadenza scelta che ne spiega il motivo; file piccolo, inviabile anche per mail [deciso, fatto].
+47. **Backup cifrato**: previsto nella specifica [non fatto]. Oggi il file `.json` è leggibile da chiunque lo apra, foto dei referti comprese.
+48. **Archivio**: memoria del browser, chiave `faro:v1` [fatto].
+
+## 9. Grafica
+
+49. **Identità**: "figlia" di nautargo, parte da sero ma con un carattere suo [deciso].
+50. **Colori** [proposto, fatto]: carta #F7F0E1, superficie #FDF9EF, inchiostro #24333B, luce #DFA23B, mare #4A737C, terra #BE6B4C.
+51. **Caratteri** [proposto, fatto]: Poppins 600 per il nome, Space Grotesk per l'interfaccia, IBM Plex Mono per date ed etichette.
+52. **Logo**: il faro visto dall'alto, cioè un anello aperto, un fascio di luce e un punto centrale [proposto, fatto]. Il requisito era: astratto, con la luce che si muove, senza forme equivoche [deciso].
+53. **Splash**: il fascio gira e si ferma sul logo, poi "una luce sulla tua prevenzione"; si salta con un tocco [fatto].
+54. **Testo**: tre grandezze nelle Impostazioni [deciso, fatto]; nell'app Android seguirà anche quella del telefono [deciso, non fatto].
+
+## 10. Piattaforma e guadagno
+
+55. **Piattaforma**: app nativa Android, iOS non prioritaria [deciso a luglio]. A novembre è stata preparata la versione web per GitHub Pages, come base per le modifiche.
+56. **Tecnica**: React in un file solo, poi Capacitor per Android come per sero [proposto].
+57. **Prima versione**: nessun guadagno, priorità alla diffusione [deciso].
+58. **Sostegno**: voce discreta nelle Impostazioni, collegamento a Stripe da definire [deciso]. Il pulsante c'è, il link no.
+59. **Pubblicità**: esclusa nella specifica, poi riammessa come ipotesi da valutare [aperto].
+60. **Premium futuro**: legato all'acquisto nello store, senza account; un'identità con sola email solo se richiesta dagli utenti [deciso].
+
+## 11. Limiti della 1.0.0
+
+61. **Non installabile e non funziona senza rete**: mancano manifest e service worker.
+62. **Promemoria senza notifiche**: l'anticipo si imposta, ma non arriva nessun avviso.
+63. **Caratteri da Google Fonts**: la pagina contatta un servizio esterno all'apertura.
+64. **Backup senza impostazioni**: grandezza del testo e cadenza non vengono salvate.
+65. **Titolo fuori posto nella Rotta**: "Davanti a te" compare dopo le tappe future, non prima.
+66. **Avviso di backup**: se si chiude con la x non torna più fino al backup successivo. Altri difetti, due dei quali gravi sul salvataggio: vedi sezione 14.
+67. **Contenuti da riverificare**: le fonti sono ferme a luglio 2026. Nel database lo screening dell'epatite C risulta prorogato fino al 31/12/2026 e il piano vaccinale citato è il 2023-2025.
+
+## 12. Dopo la 1.0.0
+
+68. **Appunto del 22/12/2026**: inserire note mediche? Aggiungere sincronizzazione cloud per documenti e foto, esportazione del backup e dati sincronizzati [aperto]. La sincronizzazione modificherebbe la scelta 45.
+69. **Linee guida nautargo 0.5 (24/12/2026)**: successive alla 1.0.0, che quindi non è stata verificata rispetto a esse.
+
+## 13. Punti aperti
+
+70. **Logo e splash**: (a) confermare il faro dall'alto, (b) vedere varianti, (c) rifarli sull'immagine di riferimento, mai arrivata.
+71. **Indirizzo**: `faro.nautargo.com` è già collegato lato DNS e GitHub, ma il sito non risponde ancora. Cambiarlo dopo l'uso reale farebbe ripartire i dati da zero.
+72. **Prossimo passo**: (a) correzioni all'interfaccia, (b) progetto Android con Capacitor, (c) specifica v2.
+73. **Sincronizzazione**: (a) restare solo sul dispositivo, (b) cloud personale dell'utente, facoltativo e cifrato.
+
+## 14. Verifiche del 30/12/2026
+
+74. **Archivio pieno**: se il salvataggio non riesce, la 1.0.0 conferma comunque e il dato va perso. Provato.
+75. **Dati illeggibili**: la 1.0.0 riparte dall'avvio e poi sovrascrive i dati precedenti. Provato.
+76. **Strada tecnica** [aperto]: (a) correggere la 1.0.0 in React, (b) ripartire dal guscio di fabbrica portandoci database e schermate.
