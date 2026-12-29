@@ -1,0 +1,109 @@
+# Scrive le tavole della tela (project/*.dc.html, project/canvas.json) e un'anteprima locale.
+import json, os, sys, datetime
+sys.dont_write_bytecode = True
+from base import *
+from schermi import *
+from case import CASE
+from tavole import identita, confronto
+
+QUI = os.path.dirname(os.path.abspath(__file__))
+RADICE = os.path.join(os.path.dirname(QUI), 'canvas')
+PROGETTO = os.path.join(RADICE, 'project')
+ANTEPRIMA = os.path.join(os.path.dirname(QUI), 'anteprima')
+FONT_DIR = os.environ.get('FABBRICA_FONT', os.path.join(os.path.dirname(QUI), 'font'))   # cartella font/ della repo fabbrica
+os.makedirs(PROGETTO, exist_ok=True)
+os.makedirs(ANTEPRIMA, exist_ok=True)
+
+CARATTERI = '<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Space+Grotesk:wght@400;600&family=Space+Mono&display=swap" rel="stylesheet">'
+
+def pagina(titolo, corpo, w, h):
+    return f'''<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>{titolo}</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+{CARATTERI}
+<style>
+body{{margin:0}}
+a{{color:inherit}}
+</style>
+</helmet>
+{corpo}
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{{"$preview":{{"width":{w},"height":{h}}}}}'>
+class Component extends DCLogic {{
+renderVals() {{
+return {{}};
+}}
+}}
+</script>
+</body>
+</html>
+'''
+
+tavole = []   # (file, titolo, pagina, w, h, corpo, interattiva)
+tavole.append(('Main.dc.html', 'Sei identità a confronto', 'confronto', 1880, 744, confronto(), False))
+for v in ORDINE:
+    n = V[v]['titolo']
+    tavole += [
+        (f'{v}-identita.dc.html', f'{n} - identità', v, 1200, 844, identita(v), False),
+        (f'{v}-avvio.dc.html', f'{n} - avvio', v, 390, 844, avvio(v), True),
+        (f'{v}-casa.dc.html', f'{n} - casa ({V[v]["casa"]})', v, 390, 844, CASE[v]('chiaro'), True),
+        (f'{v}-scheda.dc.html', f'{n} - scheda del consiglio', v, 390, 844, schermo_scheda(v), True),
+        (f'{v}-documenti.dc.html', f'{n} - documenti', v, 390, 844, schermo_documenti(v), True),
+        (f'{v}-impostazioni.dc.html', f'{n} - impostazioni e Dropbox', v, 390, 844, schermo_impostazioni(v), True),
+        (f'{v}-casa-scuro.dc.html', f'{n} - casa, tema scuro', v, 390, 844, CASE[v]('scuro'), True),
+        (f'{v}-documenti-scuro.dc.html', f'{n} - documenti, tema scuro', v, 390, 844, schermo_documenti(v, 'scuro'), True),
+    ]
+
+boards, order = {}, []
+x_per_pagina = {}
+for f, titolo, pag, w, h, corpo, inter in tavole:
+    x = x_per_pagina.get(pag, 0)
+    voce = {'x': x, 'y': 0, 'w': w, 'h': h, 'title': titolo, 'page': pag}
+    if inter:
+        voce['is_interactive'] = True
+    boards[f] = voce
+    order.append(f)
+    x_per_pagina[pag] = x + w + 80
+    with open(os.path.join(PROGETTO, f), 'w', encoding='utf-8') as fh:
+        fh.write(pagina(titolo, corpo, w, h))
+
+pages = [{'id': 'confronto', 'name': 'Confronto'}] + [{'id': v, 'name': f'{V[v]["n"]} - {V[v]["titolo"]}'} for v in ORDINE]
+_idx = os.path.join(PROGETTO, 'canvas.json')
+_quando = json.load(open(_idx, encoding='utf-8'))['createdOnFiles']['at'] if os.path.exists(_idx) else datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+canvas = {
+    'v': 3,
+    'createdOnFiles': {'v': 1, 'at': _quando},
+    'title': 'faro - identità e mock',
+    'launch': {'view': 'canvas', 'page': 'confronto'},
+    'pages': pages,
+    'boards': boards,
+    'order': order,
+    'notes': {},
+    'designSystems': [],
+}
+with open(os.path.join(PROGETTO, 'canvas.json'), 'w', encoding='utf-8') as fh:
+    json.dump(canvas, fh, ensure_ascii=False, indent=1)
+
+# ---- anteprima locale: stesse tavole, caratteri presi da fabbrica
+facce = ''.join(f"@font-face{{font-family:'{fam}';font-weight:{peso};src:url('file://{FONT_DIR}/{nomef}') format('woff2')}}"
+                for fam, peso, nomef in (('Space Grotesk', 400, 'SpaceGrotesk-400.woff2'), ('Space Grotesk', 600, 'SpaceGrotesk-600.woff2'),
+                                         ('Space Mono', 400, 'SpaceMono-400.woff2'), ('Poppins', 600, 'Poppins-600.woff2'), ('Poppins', 700, 'Poppins-600.woff2')))
+for pag in ['confronto'] + ORDINE:
+    pezzi = ''.join(f'<div class="tav" data-f="{f}" style="width:{w}px;height:{h}px;flex:none;overflow:hidden">{corpo}</div>'
+                    for f, titolo, p, w, h, corpo, inter in tavole if p == pag)
+    with open(os.path.join(ANTEPRIMA, f'{pag}.html'), 'w', encoding='utf-8') as fh:
+        fh.write(f'<!doctype html><html lang="it"><head><meta charset="utf-8"><style>{facce}body{{margin:0;background:#8a8f98}}a{{color:inherit}}.fila{{display:flex;gap:40px;padding:30px;width:max-content}}</style></head><body><div class="fila">{pezzi}</div></body></html>')
+
+sotto = []
+for v in ORDINE:
+    for tema in ('chiaro', 'scuro'):
+        sotto += [(v, tema) + r for r in verifica(V[v][tema])[1]]
+print(len(tavole), 'tavole;', 'contrasti sotto soglia:', sotto or 'nessuno')
+print('caratteri per file:', {f: len(c) for f, _, _, _, _, c, _ in tavole if f.startswith('v1') or f == 'Main.dc.html'})

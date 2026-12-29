@@ -1,3 +1,9 @@
 node_modules/
 dist/
 .DS_Store
+
+# uscite dei mock
+docs/mock/canvas/
+docs/mock/anteprima/
+docs/mock/foto/
+__pycache__/
