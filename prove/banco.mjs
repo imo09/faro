@@ -48,9 +48,12 @@ export const inLinea = () => versione;
 export const prossimaVersione = largo => '9.' + largo + '.' + (++pubblicazioni);
 // pubblica({ versione }) cambia il numero; pubblica({ ritocco }) cambia solo il contenuto, lasciando il numero com'è;
 // pubblica({ daCapo: true }) rimette nel banco i sorgenti e la versione veri
-export function pubblica({ versione: nuova, ritocco, daCapo } = {}) {
-  if (daCapo) { fs.cpSync(path.join(RADICE, 'src'), path.join(BANCO, 'src'), { recursive: true }); nuova = CONF.versione; }
-  if (nuova) { fs.writeFileSync(path.join(BANCO, 'versione.json'), JSON.stringify({ ...CONF, versione: nuova })); versione = nuova; }
+// pubblica({ conf: { dropbox: 'prova' } }) accende nel banco una parte spenta in versione.json, fino al prossimo daCapo
+let conf = {};
+export function pubblica({ versione: nuova, ritocco, daCapo, conf: accesa } = {}) {
+  if (accesa) { conf = accesa; nuova = nuova || versione; }
+  if (daCapo) { conf = {}; fs.cpSync(path.join(RADICE, 'src'), path.join(BANCO, 'src'), { recursive: true }); nuova = CONF.versione; }
+  if (nuova) { fs.writeFileSync(path.join(BANCO, 'versione.json'), JSON.stringify({ ...CONF, ...conf, versione: nuova })); versione = nuova; }
   if (ritocco) fs.appendFileSync(path.join(BANCO, 'src', '90-avvio.js'), `\n// ${ritocco}\n`);
   const esito = spawnSync(process.execPath, [path.join(BANCO, 'build.mjs')], { encoding: 'utf8' });
   assert.equal(esito.status, 0, esito.stderr);
@@ -79,7 +82,7 @@ export function giri(nome, corpo) {
     const contesto = await browser.newContext({ viewport: { width: largo, height: alto }, colorScheme: schema, acceptDownloads: true });
     await contesto.addInitScript(SPIA);
     const errori = [];
-    const ascolta = p => { p.on('console', m => { if (m.type() === 'error') errori.push(m.text()); }); p.on('pageerror', e => errori.push(String(e))); return p; };
+    const ascolta = p => { p.on('console', m => { if (m.type() === 'error' && !m.location().url.includes('dropboxapi.com')) errori.push(m.text()); }); p.on('pageerror', e => errori.push(String(e))); return p; };
     const p = ascolta(await contesto.newPage());
     const immagine = async titolo => { if (IMMAGINI) await p.screenshot({ path: path.join(IMMAGINI, `${titolo}-${largo}-${tema}.png`) }); };
     await corpo({ t, p, contesto, ascolta, largo, alto, tema, schema, immagine });

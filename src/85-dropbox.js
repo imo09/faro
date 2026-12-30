@@ -199,7 +199,7 @@ function alberoDropbox() {
 function vistaSincronizzazione() {
   if (!DROPBOX) return [el('p.testo-lungo', { testo: 'La copia su Dropbox non è ancora attiva in questa versione.' })];
   if (!collegato()) return [
-    el('div.riga', {}, el('span.tessera.grande', {}, icona('nuvola')), el('h2.cresce', { testo: 'Una copia nel tuo Dropbox' }), info('dropbox')),
+    el('div.testa', {}, el('span.tessera.grande', {}, icona('nuvola')), el('h2.cresce', { testo: 'Una copia nel tuo Dropbox' }), info('dropbox')),
     alberoDropbox(),
     el('button.btn.principale.largo', { type: 'button', id: 'collega', testo: 'Collega Dropbox', onclick: collega }),
     el('div.gruppo', {}, voce({ id: 'chi-vede', nome: 'Chi può vedere i file', href: '#guida/chiVede', freccia: true }), voce({ id: 'riprendi', nome: 'Ho già i dati su Dropbox', href: '#guida/riprendi', freccia: true }))
@@ -210,7 +210,7 @@ function vistaSincronizzazione() {
     problema && el('section.scheda.blocco', { role: 'status' }, el('p', { testo: sincro.testo }),
       el('div.azioni', {}, el('button.btn', { type: 'button', id: 'riprova', testo: sincro.scaduto ? 'Collega di nuovo' : 'Riprova', onclick: sincro.scaduto ? collega : sincronizza }))),
     el('section.gruppo', {},
-      el('div.riga.dato', {}, el('span', { testo: 'Stato' }), el('b', { id: 'stato-dropbox', testo: lavora ? 'Al lavoro' : problema ? 'In attesa' : 'Sincronizzato' }), info('dropbox')),
+      el('div.dato', {}, el('span', { testo: 'Stato' }), el('b', { id: 'stato-dropbox', testo: lavora ? 'Al lavoro' : problema ? 'In attesa' : 'Sincronizzato' }), info('dropbox')),
       el('div.dato', {}, el('span', { testo: 'Ultima' }), el('span.mono', { testo: quandoSincro() })),
       el('div.dato', {}, el('span', { testo: 'Contenuto' }), el('span.mono', { testo: conta(D.documenti.length, 'documento', 'documenti') + ', ' + pesoTotale() }))),
     el('section.scheda.blocco', {}, scelta('auto', 'Sincronizza da sola', info('dropboxAuto')),
