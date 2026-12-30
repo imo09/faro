@@ -15,7 +15,8 @@ Situazione al 30/12/2026. La versione 2 riparte dal guscio di fabbrica con l'ide
    - A1 com'è ora: "f" con asta fino a metà lato, mezzo giro del cerchio iscritto e stanghetta a metà; "r" con asta fino a metà lato e un quarto di giro fino a metà del lato superiore; "a" ad anello con asta a destra; "O" piena.
    - Cosa non convince: la "f", quasi chiusa dalla stanghetta, rischia di leggersi come una "P"; la "r" occupa solo metà cella.
    - Cosa serve: più versioni interessanti della "f" e della "r", più armoniche, sempre nate dal cerchio e dentro la cella quadrata. Poi la scelta.
-   - Dove si lavora: `VAR` e `PESO` e la funzione `_lettere` in `docs/mock/gen/q_base.py`; tavola in `tavola_marchio` di `q_tavole.py`.
+   - Proposte del 30/12/2026, nella tavola "Marchio - revisione di A1" della pagina A, accanto a B1: A3 giro aperto (`cerchio-aperto`), A4 spalla (`cerchio-spalla`), A5 angolo tondo (`cerchio-angolo`), A6 stanghetta che attraversa (`cerchio-croce`). Si attende la scelta.
+   - Dove si lavora: `VAR` e `PESO` e la funzione `_lettere` in `docs/mock/gen/q_base.py`; tavole in `tavola_marchio` e `tavola_revisione` di `q_tavole.py`.
 6. **Note mediche**: appunto del 22/12/2026, ancora da definire. Nei mock c'è una nota per consiglio e una per documento.
 7. **Dominio per Cloudflare**: dai documenti di romana risulta che `nautargo.com` ha i DNS fuori da Cloudflare; in alternativa si usa un indirizzo `workers.dev`.
 8. **Già decisi il 30/12/2026**: bordo del marchio solo nell'avvio; interruttore in alto fra Quadro e Rotta; cartelle proprie ammesse; consigli per gruppo e per area con interruttore (scelte 88, 89, 100, 101).

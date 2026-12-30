@@ -69,6 +69,7 @@ PAGINE_Q = [('qa', 'A - marchio e icone'), ('qb', 'B - avvio e profilo'), ('qc',
 T = lambda nome_file, titolo, pag, corpo, inter=True, w=390, h=844: (f'q-{nome_file}.dc.html', titolo, pag, w, h, corpo, inter)
 nuove = [
     T('marchio', 'Marchio - seconda prova', 'qa', qt.tavola_marchio(), False, 1620, 800),
+    T('marchio-revisione', 'Marchio - revisione di A1', 'qa', qt.tavola_revisione(), False, 1980, 800),
     T('identita', 'Identità quadro', 'qa', qt.tavola_identita(), False, 1200, 844),
     T('icone', 'Icone delle aree', 'qa', qt.tavola_icone(), False, 1200, 790),
     T('avvio', 'Avvio', 'qb', qs.avvio_q()),
@@ -111,16 +112,21 @@ nuove = [
 ]
 tavole += nuove
 
+SOTTO = {'q-marchio-revisione.dc.html': 'q-marchio.dc.html'}   # tavole messe sotto un'altra, fuori dalla fila
 boards, order = {}, []
 x_per_pagina = {}
 for f, titolo, pag, w, h, corpo, inter in tavole:
-    x = x_per_pagina.get(pag, 0)
-    voce = {'x': x, 'y': 0, 'w': w, 'h': h, 'title': titolo, 'page': pag}
+    if f in SOTTO:
+        su = boards[SOTTO[f]]
+        voce = {'x': su['x'], 'y': su['y'] + su['h'] + 120, 'w': w, 'h': h, 'title': titolo, 'page': pag}
+    else:
+        x = x_per_pagina.get(pag, 0)
+        voce = {'x': x, 'y': 0, 'w': w, 'h': h, 'title': titolo, 'page': pag}
+        x_per_pagina[pag] = x + w + 80
     if inter:
         voce['is_interactive'] = True
     boards[f] = voce
     order.append(f)
-    x_per_pagina[pag] = x + w + 80
     with open(os.path.join(PROGETTO, f), 'w', encoding='utf-8') as fh:
         fh.write(pagina(titolo, corpo, w, h))
 

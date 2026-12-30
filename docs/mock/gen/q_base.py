@@ -20,14 +20,36 @@ def _lettere(variante, segno, luce, w=PESO):
     h = w / 2
     dx = f'translate({C + G} 0)'
     giu = f'translate(0 {C + G})'
-    if variante == 'cerchio':
-        # tutte dal cerchio iscritto nella cella: asta a metà lato, poi l'arco
-        rr = 50 - h
-        f = (f'<path d="M{h} 100 V50 A{rr} {rr} 0 0 1 {100 - h} 50" fill="none" stroke="{segno}" stroke-width="{w}"></path>'
-             f'<rect x="0" y="{50 - h}" width="64" height="{w}" fill="{segno}"></rect>')
+    if variante.startswith('cerchio'):
+        # tutte dal cerchio iscritto nella cella. Dopo il trattino, la revisione di "f" e "r": aperto, spalla, angolo, croce.
+        tipo = variante[8:]
+        rr, ri = 50 - h, 50 - w
+        tratto = f'fill="none" stroke="{segno}" stroke-width="{w}"'
+        giro = f'M{h} 100 V50 A{rr} {rr} 0 0 1'     # asta fino a metà lato, poi l'arco
+        stanga = lambda fino: f'<rect x="0" y="{50 - h}" width="{fino}" height="{w}" fill="{segno}"></rect>'
+        def uncino(da, cx=50, fino=80):
+            """Asta da y = da fino a metà lato, poi l'arco del cerchio di centro cx, tagliato in verticale a x = fino."""
+            d = fino - cx
+            yo, yi = 50 - (2500 - d * d) ** 0.5, 50 - (ri * ri - d * d) ** 0.5
+            return f'<path d="M{cx - 50} {da} V50 A50 50 0 0 1 {fino} {yo:.2f} V{yi:.2f} A{ri} {ri} 0 0 0 {cx - ri} 50 V{da} Z" fill="{segno}"></path>'
+        if tipo == 'aperto':      # tre ottavi di giro, punta tagliata lungo il raggio
+            r = f'<path d="{giro} {50 + rr * 0.7071:.2f} {50 - rr * 0.7071:.2f}" {tratto}></path>'
+            f = r + stanga(62)
+        elif tipo == 'spalla':    # la "r" ha l'asta intera, come la "a"; punte tagliate in verticale
+            r = f'<rect x="0" y="0" width="{w}" height="100" fill="{segno}"></rect>' + uncino(50)
+            f = uncino(100) + stanga(62)
+        elif tipo == 'angolo':    # un quarto di giro, poi dritto fino al lato destro
+            r = f'<path d="{giro} 50 {h} H100" {tratto}></path>'
+            f = r + stanga(70)
+        elif tipo == 'croce':     # il cerchio della "f" scivola a destra e il lato della cella lo taglia; la "r" è quella di spalla
+            r = f'<rect x="0" y="0" width="{w}" height="100" fill="{segno}"></rect>' + uncino(50)
+            f = uncino(100, 80 - h, 100) + stanga(72)
+        else:                     # A1 com'era: mezzo giro e stanghetta per la "f", un quarto per la "r"
+            f = f'<path d="{giro} {100 - h} 50" {tratto}></path>' + stanga(64)
+            r = f'<path d="{giro} 50 {h}" {tratto}></path>'
+        r = f'<g transform="{giu}">{r}</g>'
         a = (f'<g transform="{dx}"><circle cx="50" cy="50" r="{rr}" fill="none" stroke="{segno}" stroke-width="{w}"></circle>'
              f'<rect x="{100 - w}" y="0" width="{w}" height="100" fill="{segno}"></rect></g>')
-        r = f'<g transform="{giu}"><path d="M{h} 100 V50 A{rr} {rr} 0 0 1 50 {h}" fill="none" stroke="{segno}" stroke-width="{w}"></path></g>'
     else:
         f = f'<path d="M0 0 H100 V{w} H{w} V{48 - h} H78 V{48 + h} H{w} V100 H0 Z" fill="{segno}"></path>'
         wl = round(w * 1.28, 1)
@@ -59,10 +81,12 @@ def marchio_q(px, segno, luce, variante=VAR, cornice=False, guide=None, extra=''
         if guide:
             for q in (0, C, C + G, LATO):
                 righe += (f'<path d="M{q + m} 0 V{lato}" stroke="{guide}" stroke-width="1.2"></path><path d="M0 {q + m} H{lato}" stroke="{guide}" stroke-width="1.2"></path>')
-            if variante == 'cerchio':
-                for cx in (50, C + G + 50):
-                    for cy in (50, C + G + 50):
-                        righe += f'<circle cx="{cx + m}" cy="{cy + m}" r="50" fill="none" stroke="{guide}" stroke-width="1.2" stroke-dasharray="3 4"></circle>'
+            if variante.startswith('cerchio'):
+                centri = [(cx, cy) for cx in (50, C + G + 50) for cy in (50, C + G + 50)]
+                if variante == 'cerchio-croce':
+                    centri[0] = (80 - w / 2, 50)     # il cerchio della "f", scivolato a destra
+                for cx, cy in centri:
+                    righe += f'<circle cx="{cx + m}" cy="{cy + m}" r="50" fill="none" stroke="{guide}" stroke-width="1.2" stroke-dasharray="3 4"></circle>'
         dentro = f'<g transform="translate({m} {m})">{_lettere(variante, segno, luce, w)}</g>{righe}'
     return (f'<svg width="{px}" height="{px}" viewBox="0 0 {lato} {lato}" role="img" aria-label="marchio faro" style="display: block; flex: none{extra}">{dentro}</svg>')
 

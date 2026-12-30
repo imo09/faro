@@ -33,6 +33,21 @@ def tavola_marchio():
             + _alt('A2', 'dal cerchio, sottile', 'Lo stesso disegno a 9. I cerchi tratteggiati sono la costruzione.', 'cerchio', 9)
             + '</div></div>')
 
+def tavola_revisione():
+    c = TQ('chiaro')
+    prima = (f'<div style="display: flex; align-items: center; gap: 10px; flex: none"><span style="font-size: 12px; color: {GRIGIO}">A1 com’era</span>{marchio_q(54, c["testo"], c["accento"], "cerchio", w=14)}</div>')
+    return (f'<div style="width: 1980px; height: 800px; box-sizing: border-box; padding: 40px 44px; background: {BIANCO}; color: {NERO}; {FONT}; display: flex; flex-direction: column; gap: 24px">'
+            f'<div style="display: flex; align-items: flex-end; gap: 36px"><div style="display: flex; flex-direction: column; gap: 6px; flex: none"><div style="{MONO}; font-size: 13px; letter-spacing: 0.08em; color: {GRIGIO}">MARCHIO - REVISIONE DI A1</div>'
+            f'<h1 style="margin: 0; {NOME}; font-size: 40px; line-height: 1.05">la f e la r, quattro strade dal cerchio</h1></div>'
+            f'<div style="font-size: 16px; line-height: 1.4; color: {GRIGIO}; padding-bottom: 3px; flex: 1">B1 a sinistra, per confronto. Nelle quattro revisioni cambiano solo la “f” e la “r”: restano la “a” ad anello, la “O” piena, le celle quadrate e il tratto a 14. I cerchi tratteggiati sono la costruzione. Una “f” e una “r” di versioni diverse si possono anche unire.</div>{prima}</div>'
+            f'<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 30px">'
+            + _alt('B1', 'A ad arco, medio', 'Il riferimento: maiuscole a tratto, con la “A” larga come la “O”.', 'arco', 14, True)
+            + _alt('A3', 'giro aperto', 'La correzione più piccola. Il giro si ferma a tre ottavi: la “f” resta aperta e non si legge più come una “P”; la “r” fa lo stesso giro e si allarga.', 'cerchio-aperto', 14)
+            + _alt('A4', 'spalla', 'L’asta della “r” sale fino in cima, come quella della “a”, e l’arco se ne stacca. Le punte sono tagliate in verticale, come le aste.', 'cerchio-spalla', 14)
+            + _alt('A5', 'angolo tondo', 'Un quarto di giro e poi dritto fino al lato destro: “f” e “r” riempiono tutta la cella. È la più vicina a B1.', 'cerchio-angolo', 14)
+            + _alt('A6', 'stanghetta che attraversa', 'Il cerchio della “f” scivola a destra finché il lato della cella lo taglia: l’asta rientra e la stanghetta la attraversa, come nella “f” scritta a mano. La “r” è quella di A4.', 'cerchio-croce', 14)
+            + '</div></div>')
+
 def tavola_identita():
     c, s = TQ('chiaro'), TQ('scuro')
     pann = lambda fondo, dentro, extra='': f'<div style="background: {fondo}; border-radius: 20px; display: flex; align-items: center; justify-content: center; position: relative{extra}">{dentro}</div>'
