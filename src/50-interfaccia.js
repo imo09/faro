@@ -18,7 +18,7 @@ function el(tag, attributi = {}, ...figli) {
   return nodo;
 }
 
-// Icone a tratto (B18), su una griglia di 24: un solo tracciato per icona. L'ingranaggio è un ingranaggio vero, a otto denti (R3).
+// Icone della dotazione comune, un solo tracciato ciascuna; quelle di faro sono in 22-icone.js. L'ingranaggio è un ingranaggio vero, a otto denti (R3).
 const ICONE = {
   ingranaggio: 'M10.3 4.9L10.6 2.4L13.4 2.4L13.7 4.9A7.3 7.3 0 0 1 15.8 5.8L17.8 4.2L19.8 6.2L18.2 8.2A7.3 7.3 0 0 1 19.1 10.3L21.6 10.6L21.6 13.4L19.1 13.7A7.3 7.3 0 0 1 18.2 15.8L19.8 17.8L17.8 19.8L15.8 18.2A7.3 7.3 0 0 1 13.7 19.1L13.4 21.6L10.6 21.6L10.3 19.1A7.3 7.3 0 0 1 8.2 18.2L6.2 19.8L4.2 17.8L5.8 15.8A7.3 7.3 0 0 1 4.9 13.7L2.4 13.4L2.4 10.6L4.9 10.3A7.3 7.3 0 0 1 5.8 8.2L4.2 6.2L6.2 4.2L8.2 5.8A7.3 7.3 0 0 1 10.3 4.9ZM12 9.1a2.9 2.9 0 1 0 0 5.8a2.9 2.9 0 0 0 0-5.8Z',
   info: 'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18ZM12 11v5.2M12 7.7v.1',
@@ -28,7 +28,7 @@ const ICONE = {
 };
 function icona(nome) {
   const stampo = document.createElement('template');
-  stampo.innerHTML = `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONE[nome]}"/></svg>`;
+  stampo.innerHTML = `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${DISEGNI[nome] || `<path d="${ICONE[nome]}"/>`}</svg>`;
   return stampo.content.firstChild;
 }
 
@@ -173,4 +173,43 @@ function scarica(nomeFile, testo, tipo = 'application/json') {
   legame.click();
   legame.remove();
   setTimeout(() => URL.revokeObjectURL(indirizzo), 10000);
+}
+
+// ---------- pezzi di faro ----------
+
+// tessera('seno') -> il quadratino con l'icona e la tinta dell'area. tessera('seno', 'grande' | 'piccola'). Una cartella propria ha la cartella.
+function tessera(area, misura = '') { return el('span.tessera' + (AREE[area] ? '.t-' + area : '') + (misura && '.' + misura), {}, icona(AREE[area] ? area : 'cartella')); }
+
+// segnoStato('presto') -> la forma e la parola, mai solo il colore
+function segnoStato(stato) {
+  return el('span.stato' + (stato === 'riprendere' ? '.da-riprendere' : stato === 'presto' ? '.presto' : ''), {},
+    icona({ fatto: 's-regola', quando: 's-segnare' }[stato] || 's-' + stato), STATI[stato]);
+}
+
+// voce({ prima: tessera('seno'), nome: 'Mammografia', sotto: 'mar 2027 - ogni 2 anni', dopo: segnoStato('presto'), href: '#scheda/B03' })
+// La riga toccabile dentro un div.gruppo. Con href è un collegamento, con fai un pulsante; "freccia: true" mostra che porta altrove;
+// "parole: true" quando sotto il nome c'è una frase e non una data, che va in Space Mono.
+function voce({ id, prima, nome, sotto, dopo, href, fai, freccia, parole }) {
+  return el((href ? 'a' : 'button') + '.voce' + (parole ? '.parole' : ''), { id, href, type: href ? null : 'button', onclick: fai || null },
+    prima, el('span.testi', {}, el('span.nome', { testo: nome }), sotto && el('span.sotto', { testo: sotto })), dopo, freccia && icona('avanti'));
+}
+
+// foglio('Segna fatto', contenuto...) -> una finestra con il titolo e la "x"; sul telefono sale dal basso (B8). Si chiude con foglio.close()
+function foglio(titolo, ...contenuto) {
+  const f = finestra(titolo, el('div.testa', {}, el('h2.cresce', { testo: titolo }),
+    el('button.bi', { type: 'button', 'aria-label': 'Chiudi', onclick: () => f.close() }, icona('chiudi'))), ...contenuto);
+  return f;
+}
+
+// collegamento(testo, indirizzo): verso una fonte. Si apre fuori dall'app e non dice da dove arriva.
+function collegamento(testo, indirizzo) { return el('a.esterno', { href: indirizzo, target: '_blank', rel: 'noopener noreferrer' }, el('span', { testo }), icona('esterno')); }
+
+// marchio(56) -> il marchio, senza bordo. Il disegno è lo stesso della schermata di avvio, scritto in 00-pagina.html una volta sola.
+function marchio(lato) {
+  const m = document.querySelector('#avvio .marchio').cloneNode(true);
+  m.querySelector('rect').remove();
+  m.setAttribute('viewBox', '44 44 222 222');
+  m.setAttribute('width', lato);
+  m.setAttribute('height', lato);
+  return m;
 }

@@ -3,6 +3,7 @@
 // 1. legge nome, versione e descrizione da versione.json (l'unico punto in cui si scrivono a mano)
 // 2. unisce src/*.css e src/*.js, in ordine di numero, dentro src/00-pagina.html; i caratteri entrano in base64
 // 3. sostituisce i segnaposto {{NOME}}, {{VERSIONE}}, {{DESCRIZIONE}}, {{CSP_SCRIPT}}, {{CSP_STILE}}, {{IMPRONTA}}
+//    e il database dei consigli, docs/faro_prevenzione_db.json, al posto di /*DATABASE*/
 // 4. scrive index.html e copia accanto i file di src/servizio/ (service worker e manifest)
 //
 // Nessuna dipendenza e nessuna trasformazione del codice: i file si uniscono così come sono.
@@ -27,7 +28,8 @@ const file = fs.readdirSync(path.join(QUI, 'src')).sort();
 const css = file.filter(f => f.endsWith('.css')).map(f => leggi('src/' + f)).join('\n')
   .replace(/url\((font\/[\w-]+\.woff2)\)/g, (_, f) => `url(data:font/woff2;base64,${fs.readFileSync(path.join(QUI, f)).toString('base64')})`);
 const moduli = file.filter(f => f.endsWith('.js'));
-const js = moduli.map(f => `// ---- ${f} ----\n${leggi('src/' + f)}`).join('\n');
+const consigli = JSON.stringify(JSON.parse(leggi('docs/faro_prevenzione_db.json')));   // il database entra in 24-consigli.js
+const js = moduli.map(f => `// ---- ${f} ----\n${leggi('src/' + f)}`).join('\n').replace('/*DATABASE*/{}', () => consigli);
 if (/<\/?(script|style)/i.test(js + css)) throw new Error('Nel codice c\'è scritto un tag script o style: spezza la stringa in due');
 
 let html = leggi('src/00-pagina.html');

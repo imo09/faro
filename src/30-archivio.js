@@ -1,52 +1,106 @@
 // ARCHIVIO SUL DISPOSITIVO (Regola R10). Solo questo file legge e scrive i dati dell'app.
 // Due promesse: ogni salvataggio dichiara il suo esito; dati salvati che non si leggono non vengono mai sovrascritti in silenzio.
-// Qui l'archivio è localStorage: basta per pochi dati di testo. Un'app con molti dati o con file passa a IndexedDB
-// tenendo le stesse funzioni (vedi ricette/salvataggio.md).
+// Qui stanno solo i dati di testo, in localStorage. Foto e PDF, che pesano, stanno a parte in IndexedDB: vedi 35-file.js.
 
 const SCHEMA = 1;                                   // sale di uno ogni volta che cambia la forma dei dati
 const CHIAVE_DATI = '{{NOME}}-dati';
 const CHIAVE_DA_PARTE = '{{NOME}}-da-parte';        // qui finiscono, intatti, i dati che non si sono letti
 
-// ---------- forma dei dati: DA ADATTARE all'app vera ----------
+// ---------- forma dei dati ----------
 // Il resto dell'app (Impostazioni, importazione, schede aperte insieme) conosce i dati solo attraverso queste funzioni:
 // PREFERENZE, controlla, datiNuovi, riassuntoDati, unisciDati, novitaUnione.
+//
+//   profilo    null, oppure { anno, sesso: 'F' | 'M' | 'E', perAltri, modificato }
+//   fatti      le volte segnate: { id, voce, data, nota, modificato }
+//   documenti  { id, titolo, tipo, data, cartella, voce, nota, file: { tipo, peso }, modificato }. Il file vero sta in 35-file.js, con lo stesso id
+//   cartelle   quelle create da chi usa l'app: { id, nome, modificato }. Le aree non si scrivono qui: ci sono sempre
+//   eliminati  { id, modificato }: serve perché un'unione non riporti ciò che si è eliminato
+//   imp        le preferenze, che restano di questo dispositivo
+const LISTE = ['fatti', 'documenti', 'cartelle'];
+const TIPI = { referto: 'Referto', vaccino: 'Vaccino', ricevuta: 'Ricevuta', altro: 'Altro' };
 
 // Preferenze: per ognuna i valori ammessi; il primo è il predefinito. Le prime tre sono della dotazione comune.
 const PREFERENZE = {
   tema: ['auto', 'chiaro', 'scuro'],
   avvio: ['tempo', 'tocco', 'no'],
   aiuti: [true, false],
-  ordine: ['recenti', 'nome', 'importo']
+  testo: ['normale', 'grande', 'molto'],
+  casa: ['quadro', 'rotta'],                    // la vista della casa
+  consigli: ['gruppo', 'area'],                 // l'ordine dell'elenco dei consigli
+  promemoria: [false, true],
+  anticipo: ['mese', 'settimana', 'trimestre'], // quanto prima arriva il promemoria
+  dopoVisita: [true, false],                    // ricorda di aggiungere il referto
+  ricordaCopia: ['mese', 'mai', 'trimestre'],
+  aggiornaConsigli: [true, false]
 };
 
 // controlla(dati) -> gli stessi dati, completi e in ordine. Lancia un errore se non sono dati che l'app può usare.
 // Ciò che non conosce (un campo in più, scritto a mano o da una versione più nuova) lo conserva: non butta via nulla.
-// Due voci con lo stesso id diventano una, la più recente.
+// Due elementi con lo stesso id diventano uno, il più recente.
 function controlla(d) {
-  if (!d || typeof d !== 'object' || !Array.isArray(d.voci)) throw new Error('forma non riconosciuta');
-  const voci = unisci([], d.voci.map(v => {
-    if (!v || typeof v.id !== 'string' || typeof v.nome !== 'string' || !Number.isFinite(v.importo)) throw new Error('voce non valida');
-    return { ...v, modificato: Number(v.modificato) || 0 };
-  }));
+  if (!d || typeof d !== 'object' || !Array.isArray(d.fatti)) throw new Error('forma non riconosciuta');
+  const valido = {
+    fatti: v => typeof v.voce === 'string' && dataValida(v.data),
+    documenti: v => typeof v.titolo === 'string' && dataValida(v.data) && typeof v.cartella === 'string',
+    cartelle: v => typeof v.nome === 'string',
+    eliminati: () => true
+  };
+  const liste = {};
+  for (const nome of [...LISTE, 'eliminati']) {
+    const elenco = d[nome] === undefined ? [] : d[nome];
+    if (!Array.isArray(elenco)) throw new Error('forma non riconosciuta');
+    liste[nome] = unisci([], elenco.map(v => {
+      if (!v || typeof v.id !== 'string' || !valido[nome](v)) throw new Error('elemento non valido in ' + nome);
+      return { ...v, modificato: Number(v.modificato) || 0 };
+    }));
+  }
+  const p = d.profilo || null;
+  if (p && (!Number.isInteger(p.anno) || !['F', 'M', 'E'].includes(p.sesso))) throw new Error('profilo non valido');
   const imp = { ...d.imp };
   for (const [nome, ammessi] of Object.entries(PREFERENZE)) if (!ammessi.includes(imp[nome])) imp[nome] = ammessi[0];
-  return { ...d, schema: SCHEMA, voci, imp };
+  return { ...d, schema: SCHEMA, profilo: p && { ...p, modificato: Number(p.modificato) || 0 }, ...liste, imp };
 }
 
-// datiNuovi() -> i dati della prima apertura, con le voci di esempio. datiNuovi(false) -> senza, per chi ricomincia (errore E14).
-function datiNuovi(conEsempi = true) { return controlla({ voci: conEsempi ? VOCI_DI_ESEMPIO : [] }); }
+// datiNuovi() -> i dati della prima apertura: vuoti, senza esempi
+function datiNuovi() { return controlla({ fatti: [] }); }
 
-// riassuntoDati(dati) -> poche parole che dicono quanto c'è dentro: "8 voci"
-function riassuntoDati(dati) { return conta(dati.voci.length, 'voce', 'voci'); }
+// riassuntoDati(dati) -> poche parole che dicono quanto c'è dentro: "10 date, 7 documenti"
+function riassuntoDati(dati) { return conta(dati.fatti.length, 'data', 'date') + ', ' + conta(dati.documenti.length, 'documento', 'documenti'); }
 
-// unisciDati(miei, altri) -> i due insieme: le preferenze restano le mie, le voci si uniscono una per una
-function unisciDati(miei, altri) { return { ...miei, voci: unisci(miei.voci, altri.voci) }; }
+// unisciDati(miei, altri) -> i due insieme. Le preferenze restano le mie, gli elenchi si uniscono uno per uno, vince la modifica
+// più recente: anche quando la modifica è un'eliminazione.
+function unisciDati(miei, altri) {
+  const eliminati = unisci(miei.eliminati, altri.eliminati), quando = new Map(eliminati.map(e => [e.id, e.modificato]));
+  const insieme = { ...miei, eliminati };
+  for (const nome of LISTE) insieme[nome] = unisci(miei[nome], altri[nome]).filter(v => !(quando.get(v.id) >= v.modificato));
+  if (altri.profilo && (!miei.profilo || altri.profilo.modificato > miei.profilo.modificato)) insieme.profilo = altri.profilo;
+  return insieme;
+}
 
-// novitaUnione(miei, altri) -> che cosa porterebbe l'unione, a parole: "1 voce nuova, 2 aggiornate". Vuoto se non porta nulla.
+// daImportare(miei, altri) -> altri, pronti da unire quando è una persona a chiederlo: ciò che qui era stato eliminato e nel file c'è ancora
+// torna, perché chi importa una copia lo fa anche per riaverlo.
+function daImportare(miei, altri) {
+  const via = new Set(miei.eliminati.map(e => e.id)), pronti = { ...altri };
+  for (const nome of LISTE) pronti[nome] = altri[nome].map(v => (via.has(v.id) ? { ...v, modificato: Date.now() } : v));
+  return pronti;
+}
+
+// novitaUnione(miei, altri) -> che cosa porterebbe l'unione, a parole: "2 documenti nuovi, 1 data nuova". Vuoto se non porta nulla.
 function novitaUnione(miei, altri) {
-  const mie = new Map(miei.voci.map(v => [v.id, v.modificato]));
-  const nuove = altri.voci.filter(v => !mie.has(v.id)).length, aggiornate = altri.voci.filter(v => mie.has(v.id) && v.modificato > mie.get(v.id)).length;
-  return [nuove && conta(nuove, 'voce nuova', 'voci nuove'), aggiornate && conta(aggiornate, 'aggiornata', 'aggiornate')].filter(Boolean).join(', ');
+  const insieme = unisciDati(miei, altri), parti = [];
+  let aggiornati = 0, tolti = 0;
+  const parole = { documenti: ['documento nuovo', 'documenti nuovi'], fatti: ['data nuova', 'date nuove'], cartelle: ['cartella nuova', 'cartelle nuove'] };
+  for (const nome of ['documenti', 'fatti', 'cartelle']) {
+    const prima = new Map(miei[nome].map(v => [v.id, v.modificato])), dopo = new Set(insieme[nome].map(v => v.id));
+    const nuovi = insieme[nome].filter(v => !prima.has(v.id)).length;
+    if (nuovi) parti.push(conta(nuovi, ...parole[nome]));
+    aggiornati += insieme[nome].filter(v => prima.has(v.id) && v.modificato > prima.get(v.id)).length;
+    tolti += miei[nome].filter(v => !dopo.has(v.id)).length;
+  }
+  if (aggiornati) parti.push(conta(aggiornati, 'aggiornamento', 'aggiornamenti'));
+  if (tolti) parti.push(conta(tolti, 'eliminazione', 'eliminazioni'));
+  if (insieme.profilo !== miei.profilo) parti.push('il profilo');
+  return parti.join(', ');
 }
 
 // ---------- lettura e scrittura: DA TENERE ----------
@@ -93,8 +147,9 @@ function datiDaParte() { try { return localStorage.getItem(CHIAVE_DA_PARTE); } c
 // ---------- copia di sicurezza e unione (Buona prassi B22, scheda S49) ----------
 
 // pacchetto(dati) -> il testo del file .json da scaricare: si legge anche fuori dall'app
-function pacchetto(dati, quando = new Date()) {
-  return JSON.stringify({ app: '{{NOME}}', versione: '{{VERSIONE}}', esportato: quando.toISOString(), dati }, null, 2);
+// "file" sono le foto e i PDF, { id: indirizzo data: }, come li prepara fileInTesto() di 35-file.js
+function pacchetto(dati, quando = new Date(), file) {
+  return JSON.stringify({ app: '{{NOME}}', versione: '{{VERSIONE}}', esportato: quando.toISOString(), dati, file }, null, 2);
 }
 
 // apriPacchetto(testo) -> i dati contenuti, controllati. Se il file non va bene lancia un errore il cui messaggio dice perché,

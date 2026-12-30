@@ -1,6 +1,6 @@
 // STATO: i dati dell'app in memoria, il salvataggio con esito dichiarato (Regola R10) e le preferenze.
 
-let D = null;            // tutti i dati: { schema, voci, imp }. Si cambia D, poi si chiama salva() e disegna()
+let D = null;            // tutti i dati, nella forma descritta in 30-archivio.js. Si cambia D, poi si chiama salva() e disegna()
 let salvatoAlle = null;  // momento dell'ultimo salvataggio riuscito, da mostrare nelle Impostazioni
 let nonSalvato = false;  // l'ultimo salvataggio non è riuscito: in memoria c'è qualcosa che l'archivio non ha
 let modifiche = 0;       // sale a ogni cambiamento dei dati, di questa scheda o di un'altra: serve a sapere se un "Annulla" è ancora valido
@@ -13,6 +13,21 @@ function salva() {
   striscia('Non salvato: esporta una copia.', [{ testo: 'Esporta', fai: () => esporta() },
     { testo: 'Riprova', fai: () => avviso(salva() ? 'Salvato' : 'Il salvataggio non riesce ancora') }], info('salvataggio'));
   return false;
+}
+
+// metti('fatti', { voce: 'A03', data: '2026-12-30' }) -> l'elemento, nuovo o cambiato, con id e momento della modifica. Poi: salva() e disegna().
+function metti(lista, elemento) {
+  const pronto = { ...elemento, id: elemento.id || nuovoId(), modificato: Date.now() };
+  D[lista] = [...D[lista].filter(v => v.id !== pronto.id), pronto];
+  D.eliminati = D.eliminati.filter(e => e.id !== pronto.id);
+  return pronto;
+}
+// togli('documenti', id) -> l'elemento tolto: rimetterlo con metti() lo riporta com'era
+function togli(lista, id) {
+  const tolto = D[lista].find(v => v.id === id);
+  D[lista] = D[lista].filter(v => v.id !== id);
+  D.eliminati = [...D.eliminati.filter(e => e.id !== id), { id, modificato: Date.now() }];
+  return tolto;
 }
 
 // imposta('tema', 'scuro'): cambia una preferenza, la salva, la applica e ridisegna
@@ -30,6 +45,7 @@ function applicaPreferenze() {
     localStorage.setItem('{{NOME}}-avvio', D.imp.avvio);
   } catch (e) { /* senza archivio le preferenze valgono finché l'app è aperta */ }
   applicaTema(D.imp.tema);
+  document.documentElement.dataset.testo = D.imp.testo;
   document.documentElement.dataset.aiuti = D.imp.aiuti ? 'si' : 'no';
 }
 

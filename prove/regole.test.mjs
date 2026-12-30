@@ -66,8 +66,10 @@ test('il risultato è quello dei sorgenti di adesso', () => {
 });
 
 test('niente dalla rete: nessun indirizzo esterno e regola CSP nella pagina', () => {
+  // I link delle fonti stanno nel database e si aprono solo se una persona li tocca: la build li copia nella pagina, qui si tolgono prima di cercare.
+  const consigli = JSON.stringify(JSON.parse(leggi('docs/faro_prevenzione_db.json')));
   const esterni = [...elenco('src'), 'index.html', 'sw.js', 'manifest.webmanifest'].flatMap(righe)
-    .filter(r => /https?:\/\/|\/\/[a-z0-9-]+\.[a-z]{2,}\//i.test(r.riga.replaceAll('http://www.w3.org/', ''))).map(r => r.dove);
+    .filter(r => /https?:\/\/|\/\/[a-z0-9-]+\.[a-z]{2,}\//i.test(r.riga.replace(consigli, '').replaceAll('http://www.w3.org/', ''))).map(r => r.dove);
   assert.deepEqual(esterni, []);
   const csp = leggi('index.html').match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)"/)[1];
   assert.match(csp, /default-src 'none'/);

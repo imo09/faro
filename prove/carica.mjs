@@ -23,6 +23,6 @@ export function depositoFinto(iniziale = {}) {
 // carica(['20-formati.js', ...], { localStorage }) -> prendi('nome'): il valore di una funzione o costante dei file caricati
 export function carica(file, ambiente = {}) {
   const contesto = vm.createContext({ console, ...ambiente });
-  for (const f of file) vm.runInContext(leggi('src/' + f), contesto, { filename: f });
+  for (const f of file) vm.runInContext(leggi('src/' + f).replace('/*DATABASE*/{}', () => leggi('docs/faro_prevenzione_db.json')), contesto, { filename: f });
   return nome => vm.runInContext(nome, contesto);
 }

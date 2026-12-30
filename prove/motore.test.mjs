@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { carica, depositoFinto, leggi, RADICE } from './carica.mjs';
 
-const MOTORE = ['20-formati.js', '25-motore.js', '30-archivio.js'];
+const MOTORE = ['20-formati.js', '22-icone.js', '24-consigli.js', '25-motore.js', '30-archivio.js'];
 const CHIAVE = '{{NOME}}-dati', DA_PARTE = '{{NOME}}-da-parte';   // nei sorgenti il nome è un segnaposto: lo mette la build
 const uguale = (a, b) => assert.deepEqual(JSON.parse(JSON.stringify(a)), JSON.parse(JSON.stringify(b)));   // confronto per valore fra ambienti diversi
 

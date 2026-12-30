@@ -12,6 +12,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { createRequire } from 'node:module';
 import http from 'node:http';
 import { spawnSync } from 'node:child_process';
 import { RADICE, CONF, leggi, carica } from './carica.mjs';
@@ -32,15 +33,16 @@ async function trovaPlaywright() {
   for (const dove of [process.env.PLAYWRIGHT, 'playwright', '/opt/npm-tools/node_modules/playwright/index.mjs'].filter(Boolean)) {
     try { return await import(dove); } catch (e) { /* si prova il prossimo */ }
   }
+  try { return createRequire(import.meta.url)('playwright'); } catch (e) { /* neppure fra i pacchetti generali */ }
   throw new Error('Playwright non trovato: le prove a schermo NON sono state eseguite. Indica il percorso con PLAYWRIGHT=...');
 }
-const { chromium } = await trovaPlaywright();
+const pw = await trovaPlaywright(), { chromium } = pw.chromium ? pw : pw.default;
 const chrome = process.env.CHROME || (fs.existsSync('/usr/bin/google-chrome') ? '/usr/bin/google-chrome' : undefined);
 const browser = await chromium.launch({ executablePath: chrome, args: ['--no-sandbox', '--disable-background-networking'] });
 
 // ---------- banco: copia della cartella, build vera, server locale ----------
 const BANCO = fs.mkdtempSync(path.join(os.tmpdir(), NOME + '-banco-'));
-for (const v of ['src', 'font', 'icone', 'build.mjs', 'versione.json']) fs.cpSync(path.join(RADICE, v), path.join(BANCO, v), { recursive: true });
+for (const v of ['src', 'font', 'icone', 'build.mjs', 'versione.json', 'docs/faro_prevenzione_db.json']) fs.cpSync(path.join(RADICE, v), path.join(BANCO, v), { recursive: true });
 let versione = CONF.versione, pubblicazioni = 0;
 export const inLinea = () => versione;
 export const prossimaVersione = largo => '9.' + largo + '.' + (++pubblicazioni);

@@ -3,10 +3,13 @@
 // Chi cambia un colore o usa un ruolo su un fondo nuovo aggiorna questo elenco e rifà la prova.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { leggi } from './carica.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
+import { RADICE, carica, leggi } from './carica.mjs';
 
 const TESTO = 4.5, SEGNO = 3;
 const PIANI = ['fondo', 'carta', 'rialzo'];
+const AREE = Object.keys(carica(['22-icone.js'])('AREE'));
 const COPPIE = [
   // [ruolo, fondo su cui sta, soglia]
   ...PIANI.map(p => ['testo', p, TESTO]),
@@ -14,11 +17,14 @@ const COPPIE = [
   ...PIANI.map(p => ['accento-testo', p, TESTO]),   // rimandi, pulsanti senza bordo, contorno dei controlli pieni d'accento
   ...PIANI.map(p => ['ok', p, TESTO]),
   ...PIANI.map(p => ['no', p, TESTO]),
+  ...['notte-testo', 'notte-tenue'].map(r => [r, 'notte', TESTO]),   // schermata di avvio, scura nei due temi
+  ['notte-luce', 'notte', SEGNO],
+  ...AREE.map(a => [a + '-segno', a + '-fondo', TESTO]),   // icone delle aree nelle loro tessere
   ['su-accento', 'accento', TESTO],                 // pulsante principale, segmento scelto, pallino dell'interruttore acceso
   ...PIANI.map(p => ['contorno', p, SEGNO])         // bordi di pulsanti, caselle, segmenti, interruttore; pallino spento
 ];
 
-const CSS = leggi('src/10-stile.css');
+const CSS = fs.readdirSync(path.join(RADICE, 'src')).filter(f => f.endsWith('.css')).sort().map(f => leggi('src/' + f)).join('\n');   // i temi stanno in 10-stile.css
 const blocco = selettore => {
   const inizio = CSS.indexOf(selettore + ' {');
   assert.ok(inizio >= 0, 'in 10-stile.css manca il blocco ' + selettore);
