@@ -9,7 +9,7 @@ let modifiche = 0;       // sale a ogni cambiamento dei dati, di questa scheda o
 function salva() {
   modifiche++;
   nonSalvato = !salvaArchivio(D);
-  if (!nonSalvato) { salvatoAlle = Date.now(); togliStriscia(); return true; }
+  if (!nonSalvato) { salvatoAlle = Date.now(); togliStriscia(); sincronizzaPresto(); aggiornaPromemoria(); return true; }
   striscia('Non salvato: esporta una copia.', [{ testo: 'Esporta', fai: () => esporta() },
     { testo: 'Riprova', fai: () => avviso(salva() ? 'Salvato' : 'Il salvataggio non riesce ancora') }], info('salvataggio'));
   return false;

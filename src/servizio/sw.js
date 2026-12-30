@@ -18,6 +18,23 @@ self.addEventListener('activate', e => {
 });
 // l'app ha toccato "Aggiorna": la versione nuova prende il posto della vecchia
 self.addEventListener('message', e => { if (e.data === 'aggiorna') self.skipWaiting(); });
+// promemoria: la notifica arriva senza contenuto; che cosa dire lo sa solo il telefono, e non nomina mai l'esame (scelta 95)
+self.addEventListener('push', e => {
+  e.waitUntil(new Promise(bene => {
+    const r = indexedDB.open('{{NOME}}-file');
+    r.onupgradeneeded = () => r.result.createObjectStore('file');
+    r.onerror = () => bene({});
+    r.onsuccess = () => { try { const q = r.result.transaction('file').objectStore('file').get('@avvisi'); q.onsuccess = () => bene(q.result || {}); q.onerror = () => bene({}); } catch (x) { bene({}); } };
+  }).then(giorni => {
+    const passati = Object.keys(giorni).filter(g => g <= new Date().toISOString().slice(0, 10)).sort();
+    return self.registration.showNotification('{{NOME}}', { tag: 'promemoria', icon: 'icone/icona-192.png',
+      body: giorni[passati.pop()] === 'referto' ? 'Hai un referto da aggiungere? Apri {{NOME}} per metterlo al suo posto.' : 'C\'è una tappa in arrivo. Apri {{NOME}} per vedere quale.' });
+  }));
+});
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  e.waitUntil(self.clients.matchAll({ type: 'window' }).then(aperte => (aperte[0] ? aperte[0].focus() : self.clients.openWindow('./'))));
+});
 // richieste: prima la memoria, poi la rete; ogni apertura di pagina riceve la pagina in memoria
 self.addEventListener('fetch', e => {
   const r = e.request;

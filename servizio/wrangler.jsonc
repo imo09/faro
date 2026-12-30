@@ -1,0 +1,9 @@
+{
+  // Pubblicazione: vedi servizio/LEGGIMI.md
+  "name": "faro",
+  "main": "index.js",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": false },
+  "kv_namespaces": [{ "binding": "AVVISI", "id": "DA-SCRIVERE" }],
+  "triggers": { "crons": ["0 8 * * *", "0 5 * * 1"] }
+}

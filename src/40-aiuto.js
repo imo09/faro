@@ -78,5 +78,52 @@ const AIUTO = {
     breve: 'Il numero di versione è in fondo alle Impostazioni. Quando esce una versione nuova compare un avviso con il pulsante Aggiorna.',
     come: 'L\'app controlla all\'apertura e ogni volta che torna in primo piano. L\'avviso resta 10 secondi; dopo, il pulsante per aggiornare si trova in fondo alle Impostazioni. Aggiorna salva i dati, ricarica e conferma la versione; se lo ignori, la versione nuova entra alla prossima apertura.',
     attenzione: 'Dopo la prima apertura l\'app funziona anche senza rete.'
+  },
+  // ----- Dropbox e promemoria -----
+  dropbox: {
+    titolo: 'Copia su Dropbox',
+    breve: 'Tiene i documenti anche nel tuo Dropbox, nelle stesse cartelle che vedi qui. I file si aprono anche senza {{NOME}}.',
+    serve: 'Ritrovare i documenti se cambi telefono o se il browser cancella la sua memoria, e averli uguali su più dispositivi.',
+    come: 'Colleghi il tuo Dropbox una volta. {{NOME}} vede solo la sua cartella, e lì mette Documenti, divisi per cartella e per anno, e un file con le date e il profilo. Se sposti, rinomini o aggiungi un file a mano dentro Dropbox, {{NOME}} se ne accorge.',
+    attenzione: 'Se elimini un documento qui, si elimina anche su Dropbox, che di solito lo tiene per un po\' fra i file eliminati. Se cancelli un file a mano su Dropbox, {{NOME}} lo rimette: per toglierlo davvero eliminalo da qui.'
+  },
+  chiVede: {
+    titolo: 'Chi può vedere i file',
+    breve: 'Su Dropbox i file non sono cifrati: li vede chi entra nel tuo Dropbox e chi ha la cartella condivisa.',
+    serve: 'Decidere con calma se collegarlo.',
+    come: 'I file stanno in chiaro perché così si aprono anche senza {{NOME}}. Li può leggere chi conosce la tua password di Dropbox, chi usa un computer dove Dropbox è già aperto e le persone con cui condividi quella cartella. Dropbox li conserva secondo le sue regole. Lo studio non li riceve e non li vede.',
+    attenzione: 'Sono documenti sanitari: una password usata solo per Dropbox e la verifica in due passaggi aiutano a tenerli per te.'
+  },
+  riprendi: {
+    titolo: 'Riprendere da Dropbox',
+    breve: 'Se hai già usato {{NOME}} con Dropbox, basta collegarlo di nuovo. Date, profilo e documenti tornano qui.',
+    come: 'Tocca Collega Dropbox ed entra con lo stesso account. Ciò che c\'è su Dropbox si unisce a ciò che c\'è qui: vince sempre la modifica più recente e non si perde nulla.'
+  },
+  dropboxAuto: {
+    titolo: 'Sincronizza da sola',
+    breve: 'Dopo ogni modifica e a ogni apertura {{NOME}} aggiorna Dropbox senza chiederlo.',
+    come: 'Aspetta qualche secondo dopo l\'ultima modifica. Senza rete non succede nulla: ci pensa quando la rete torna. Se è spenta, si usa Sincronizza ora.'
+  },
+  soloWifi: {
+    titolo: 'Solo con Wi-Fi',
+    breve: 'La sincronizzazione automatica aspetta il Wi-Fi, per non consumare i dati del telefono.',
+    come: 'Vale per quella automatica. Sincronizza ora funziona con qualsiasi rete.'
+  },
+  promemoria: {
+    titolo: 'Promemoria sul telefono',
+    breve: 'Una notifica quando si avvicina una tappa, anche se {{NOME}} è chiusa. Non dice mai di quale esame si tratta.',
+    serve: 'Avere il tempo di prenotare con calma.',
+    come: 'Escono dal telefono solo le date in cui avvisare e l\'indirizzo tecnico che il browser usa per le notifiche. Non escono il nome dell\'esame, il profilo o i documenti. Quale tappa è, lo vedi aprendo {{NOME}}.',
+    attenzione: 'Le notifiche dipendono dal telefono: possono arrivare con qualche ora di ritardo. Spegnendole, le date si cancellano dal servizio.'
+  },
+  anticipo: {
+    titolo: 'Quanto prima',
+    breve: 'Quanto tempo prima della tappa arriva il promemoria.',
+    opzioni: 'Una settimana, un mese o tre mesi. Per gli esami con lunghe attese può essere comodo un anticipo maggiore.'
+  },
+  dopoVisita: {
+    titolo: 'Dopo una visita',
+    breve: 'Una settimana dopo aver segnato una visita, {{NOME}} chiede se c\'è un referto da aggiungere.',
+    come: 'Lo chiede nella schermata principale e, se i promemoria sul telefono sono accesi, con una notifica. Se hai già aggiunto il documento non chiede nulla, e dopo due mesi smette.'
   }
 };

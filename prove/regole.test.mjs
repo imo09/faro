@@ -13,7 +13,7 @@ function elenco(cartella) {
   return fs.readdirSync(qui, { withFileTypes: true }).flatMap(v =>
     v.isDirectory() ? elenco(path.join(cartella, v.name)) : TESTUALI.includes(path.extname(v.name)) ? [path.join(cartella, v.name)] : []);
 }
-const RISULTATO = ['index.html', 'sw.js', 'manifest.webmanifest'];
+const RISULTATO = ['index.html', 'consigli.json', 'sw.js', 'manifest.webmanifest'];
 const SORGENTE = [...elenco('src'), ...elenco('icone'), 'build.mjs', 'LEGGIMI.md'].filter(f => fs.existsSync(path.join(RADICE, f)));
 const PROVE = elenco('prove');
 const RICETTE = elenco('../ricette');   // le schede delle ricette, quando stanno accanto a questa cartella
@@ -67,12 +67,15 @@ test('il risultato è quello dei sorgenti di adesso', () => {
 
 test('niente dalla rete: nessun indirizzo esterno e regola CSP nella pagina', () => {
   // I link delle fonti stanno nel database e si aprono solo se una persona li tocca: la build li copia nella pagina, qui si tolgono prima di cercare.
-  const consigli = JSON.stringify(JSON.parse(leggi('docs/faro_prevenzione_db.json')));
+  const consigli = leggi('consigli.json');
+  // Unica eccezione: Dropbox, che si usa solo se una persona lo collega (scelta 90). Sta in un file solo.
+  const fuoriDaDropbox = r => (/^(src\/85-dropbox\.js|index\.html):/.test(r.dove) ? r.riga.replace(/https:\/\/(www\.dropbox\.com|api\.dropboxapi\.com|\$\{conFile \? 'content' : 'api'\}\.dropboxapi\.com)\//g, '') : r.riga);
   const esterni = [...elenco('src'), 'index.html', 'sw.js', 'manifest.webmanifest'].flatMap(righe)
-    .filter(r => /https?:\/\/|\/\/[a-z0-9-]+\.[a-z]{2,}\//i.test(r.riga.replace(consigli, '').replaceAll('http://www.w3.org/', ''))).map(r => r.dove);
+    .filter(r => /https?:\/\/|\/\/[a-z0-9-]+\.[a-z]{2,}\//i.test(fuoriDaDropbox(r).replace(consigli, '').replaceAll('http://www.w3.org/', ''))).map(r => r.dove);
   assert.deepEqual(esterni, []);
   const csp = leggi('index.html').match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)"/)[1];
   assert.match(csp, /default-src 'none'/);
+  assert.equal(csp.match(/connect-src ([^;]+)/)[1], ["'self'", CONF.dropbox && 'https://api.dropboxapi.com https://content.dropboxapi.com', CONF.servizio].filter(Boolean).join(' '), 'la pagina parla solo con ciò che è acceso in versione.json');
   assert.equal(/unsafe-inline|unsafe-eval|\*/.test(csp), false, 'la regola non ha aperture generiche');
   assert.equal((csp.match(/'sha256-/g) || []).length, 3, 'due script e uno stile, riconosciuti dalla loro impronta');
 });

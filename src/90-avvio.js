@@ -103,6 +103,10 @@ function parti() {
   rotta();
   chiediProtezione();
   pulisciFile();
+  completaCollegamento();
+  sincronizzaPresto(1500);
+  aggiornaPromemoria();
+  controllaConsigli();
 }
 
 // Dati salvati che non si leggono (Regola R10): l'app non riparte vuota. Dice che cosa è successo davvero e lascia scegliere.
@@ -144,6 +148,7 @@ function avvia() {
   if (!history.state) history.replaceState({ passo: 0 }, '');   // il primo passo dentro l'app
   if (history.state.finestra) history.back();                   // pagina ricaricata con una finestra aperta: il suo passo in più si restituisce
   servizio();   // parte comunque: se i dati non si leggono, una versione nuova può ancora arrivare
+  usaConsigliNuovi();
   const letto = leggiArchivio();
   if (letto.esito === 'illeggibile') { recupero(letto); return; }
   D = letto.dati;

@@ -14,8 +14,6 @@ function vistaFascicolo() { return daFare('Fascicolo'); }
 function nuovoDocumento() { avviso('In lavorazione'); }
 async function scegliAllegato() { return null; }
 async function salvaDocumento() { return null; }
-function vistaPromemoria() { return daFare('Promemoria'); }
-function vistaSincronizzazione() { return daFare('Sincronizzazione'); }
 function vistaCopia() { return daFare('Copia'); }
 function vistaFonti() { return daFare('Consigli e fonti'); }
 function vistaSostieni() { return daFare('Sostieni'); }
