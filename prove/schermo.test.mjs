@@ -26,7 +26,7 @@ giri('dotazione comune', async ({ t, p, contesto, ascolta, largo, alto, tema, sc
     const s = await p.evaluate(() => {
       const a = document.getElementById('avvio'), r = a.getBoundingClientRect(), b = a.querySelector('b');
       return { modo: document.documentElement.dataset.avvio, copre: r.width === innerWidth && r.height === innerHeight, marchio: !!a.querySelector('svg circle'),
-        nome: a.querySelector('.nome-app').textContent, versione: a.querySelector('.mono').textContent, firma: b.textContent, peso: +getComputedStyle(b).fontWeight,
+        nome: a.querySelector('svg').getAttribute('aria-label'), versione: a.querySelector('.mono').textContent, firma: b.textContent, peso: +getComputedStyle(b).fontWeight,
         sotto: getComputedStyle(document.querySelector('.testata')).visibility, entra: getComputedStyle(a.querySelector('.avvio-entra')).display };
     });
     assert.deepEqual(s, { modo: 'tempo', copre: true, marchio: true, nome: NOME, versione: 'versione ' + inLinea(), firma: 'nautargo', peso: 600, sotto: 'hidden', entra: 'none' });
@@ -87,7 +87,7 @@ giri('dotazione comune', async ({ t, p, contesto, ascolta, largo, alto, tema, sc
     assert.deepEqual(firme, [['nautargo', 600], ['nautargo', 600]]);
     await vai(p, 'impostazioni');
     await composta(p, 'impostazioni');
-    assert.deepEqual(await p.evaluate(() => [...document.querySelectorAll('.sezione-riassunto')].map(r => [r.textContent, r.scrollWidth <= r.clientWidth])), [['Tema automatico', true], ['Icone accese', true], [await p.evaluate(() => riassuntoDati(D)), true]], 'i riassunti stanno nella riga');
+    assert.deepEqual(await p.evaluate(() => [...document.querySelectorAll('.sezione-riassunto')].map(r => [r.textContent, r.scrollWidth <= r.clientWidth])), [['Automatico', true], ['A tempo', true], ['Normale', true], ['Accese', true]], 'i riassunti stanno nella riga');
     if (largo === 390 && tema === 'scuro') { await pausa(300); await immagine('impostazioni'); }
     await p.click('#indietro');
     await finche(p, () => location.hash === '');
@@ -130,7 +130,8 @@ giri('dotazione comune', async ({ t, p, contesto, ascolta, largo, alto, tema, sc
     // (si provano i controlli che il riquadro lascia scoperti: quali siano dipende dalla misura dello schermo)
     const prima = await dati();
     let provati = 0;
-    for (const fuori of ['#tema-' + altro, '#avvio-no', '#aiuti', '#apri-guida', '[data-i="aiuti"]', '[data-i="tema"]']) {
+    for (const fuori of ['#tema-' + altro, '#avvio-no', '#testo-grande', '#aiuti', '#apri-guida', '#apri-promemoria', '[data-i="testo"]', '[data-i="aiuti"]', '[data-i="tema"]']) {
+      await p.evaluate(sel => document.querySelector(sel).scrollIntoView({ block: 'center' }), i); await pausa(50);   // la pagina è più lunga dello schermo: si parte sempre con la "i" a metà
       await p.click(i);
       const scoperto = await p.evaluate(sel => { const e = document.querySelector(sel), r = e.getBoundingClientRect(), sopra = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return r.top > 60 && r.bottom < innerHeight && e.contains(sopra); }, fuori);
       if (!scoperto) { await p.keyboard.press('Escape'); continue; }
@@ -162,7 +163,7 @@ giri('dotazione comune', async ({ t, p, contesto, ascolta, largo, alto, tema, sc
     await finche(p, () => location.hash === '#impostazioni');
     // tutte le "i" delle schermate portano a una voce esistente della Guida
     const chiavi = new Set();
-    for (const schermata of ['', 'impostazioni']) { await vai(p, schermata); for (const k of await p.evaluate(() => [...document.querySelectorAll('[data-i]')].map(e => e.dataset.i))) chiavi.add(k); }
+    for (const schermata of ['', 'impostazioni', 'copia', 'fonti']) { await vai(p, schermata); for (const k of await p.evaluate(() => [...document.querySelectorAll('[data-i]')].map(e => e.dataset.i))) chiavi.add(k); }
     for (const comune of ['aiuti', 'avvio', 'copia', 'tema']) assert.ok(chiavi.has(comune), 'manca la "i" ' + comune);
     await vai(p, 'guida');
     for (const k of chiavi) assert.equal(await p.locator('#guida-' + k).count(), 1, 'voce della Guida per la "i" ' + k);
@@ -183,7 +184,7 @@ giri('dotazione comune', async ({ t, p, contesto, ascolta, largo, alto, tema, sc
     const stato = () => p.evaluate(() => [document.documentElement.dataset.tema, getComputedStyle(document.body).backgroundColor, document.querySelector('meta[name="theme-color"]').content,
       document.querySelector('#vista [aria-pressed="true"][id^="tema-"]').id, document.activeElement.id, document.querySelector('#aspetto .sezione-riassunto').textContent]);
     await p.click('#tema-' + altro);
-    assert.deepEqual(await stato(), [altro, rgb(FONDO[altro]), FONDO[altro], 'tema-' + altro, 'tema-' + altro, 'Tema ' + altro]);
+    assert.deepEqual(await stato(), [altro, rgb(FONDO[altro]), FONDO[altro], 'tema-' + altro, 'tema-' + altro, { chiaro: 'Chiaro', scuro: 'Scuro' }[altro]]);
     await composta(p, 'impostazioni, tema ' + altro);
     await p.reload({ waitUntil: 'domcontentloaded' });   // la scelta resta, ed è applicata prima del primo disegno
     await senzaAvvio(p);
@@ -226,7 +227,7 @@ giri('dotazione comune', async ({ t, p, contesto, ascolta, largo, alto, tema, sc
     await p.emulateMedia({ reducedMotion: 'reduce', colorScheme: schema });
     await nuovaSessione(p);
     assert.equal(await avvio(p), 'tocco');
-    assert.deepEqual(await p.evaluate(() => [getComputedStyle(document.querySelector('.cerchio')).animationName, getComputedStyle(document.querySelector('#avvio .nome-app')).animationName]), ['none', 'none']);
+    assert.deepEqual(await p.evaluate(() => [getComputedStyle(document.querySelector('#avvio .luce')).animationName, getComputedStyle(document.querySelector('#avvio .lettera-1')).animationName]), ['none', 'none']);
     await p.keyboard.press('Enter'); await senzaAvvio(p);
     await vai(p, 'impostazioni');
     await p.click('#avvio-tempo');
@@ -252,7 +253,7 @@ giri('dotazione comune', async ({ t, p, contesto, ascolta, largo, alto, tema, sc
     await vai(p, 'impostazioni');
     assert.equal(await visibili(), 4);
     await p.click('#aiuti');
-    assert.deepEqual([await p.getAttribute('#aiuti', 'aria-checked'), await visibili(), await p.textContent('#aiuto .sezione-riassunto')], ['false', 0, 'Icone spente']);
+    assert.deepEqual([await p.getAttribute('#aiuti', 'aria-checked'), await visibili(), await p.textContent('#spiegazioni .sezione-riassunto')], ['false', 0, 'Spente']);
     await composta(p, 'impostazioni senza icone');
     await vai(p, '');
     assert.equal(await visibili(), 0);
@@ -348,21 +349,23 @@ giri('dotazione comune', async ({ t, p, contesto, ascolta, largo, alto, tema, sc
   });
 
   await t.test('esporta e importa: esito a schermo, copia di sicurezza prima di importare, Annulla finché i dati non cambiano ancora, file sbagliati spiegati; la finestra si chiude con Indietro, velo, Esc', async () => {
-    await vai(p, 'impostazioni');
+    await vai(p, 'copia');
     const riassunto = await p.evaluate(() => riassuntoDati(D));
-    assert.match(await p.textContent('#dati .sezione-riassunto'), new RegExp('^' + riassunto + ', salvato \\d\\d:\\d\\d$'));
-    assert.ok(await p.evaluate(() => { const r = document.querySelector('#dati .sezione-riassunto'); return r.scrollWidth <= r.clientWidth; }), 'riassunto intero');
+    assert.match(await p.textContent('#dati'), new RegExp('^' + riassunto + ', salvato \\d\\d:\\d\\d$'));
+    assert.ok(await p.evaluate(() => { const r = document.querySelector('#dati'); return r.scrollWidth <= r.clientWidth; }), 'riassunto intero');
+    const esportati = await dati();
     const copia = await scarico(p, () => p.click('#esporta'));
-    const pacco = JSON.parse(copia.testo), prima = await dati();
-    assert.deepEqual([pacco.app, pacco.versione, JSON.stringify(pacco.dati)], [NOME, inLinea(), prima]);
+    const pacco = JSON.parse(copia.testo);
+    assert.deepEqual([pacco.app, pacco.versione, JSON.stringify(pacco.dati)], [NOME, inLinea(), esportati]);
     await finche(p, n => [...document.querySelectorAll('.avviso')].some(a => a.textContent === 'Copia esportata: ' + n), copia.nome);
+    const prima = await dati();   // da qui i dati hanno anche il giorno dell'ultima copia
     await svuotaAvvisi(p);
     // nel file: gli stessi dati con un'altra preferenza. Non c'è nulla da unire, quindi "Unisci" non viene offerto
     const nelFile = structuredClone(pacco);
     nelFile.dati.imp.tema = altro;
     await importa(p, JSON.stringify(nelFile)); await finestraAperta(p);
-    assert.deepEqual(await p.evaluate(() => [[...document.querySelectorAll('dialog p')].map(e => e.textContent).slice(0, 2), [...document.querySelectorAll('dialog .azioni button')].map(b => b.textContent)]),
-      [[`Nel file: ${riassunto}. Qui: ${riassunto}.`, 'Il file non porta nulla di nuovo: non c\'è niente da unire.'], ['Annulla', 'Sostituisci']]);
+    assert.deepEqual(await p.evaluate(() => [[...document.querySelectorAll('dialog .dato')].map(e => [...e.children].map(c => c.textContent)), [...document.querySelectorAll('dialog .azioni button')].map(b => b.textContent)]),
+      [[['File', 'copia.json'], ['Dentro', riassunto], ['Qui', riassunto], ['Porta di nuovo', 'nulla'], ['Solo qui', '0 date, 0 documenti']], ['Annulla', 'Sostituisci']]);
     // pulsanti: su schermo stretto uno sotto l'altro a tutta larghezza, altrimenti su una riga
     const pulsanti = await p.evaluate(() => [...document.querySelectorAll('dialog .azioni button')].map(b => { const r = b.getBoundingClientRect(); return [Math.round(r.top), Math.round(r.left), Math.round(r.width)]; }));
     if (largo < 480) assert.deepEqual([new Set(pulsanti.map(b => b[0])).size, new Set(pulsanti.map(b => b[1])).size, new Set(pulsanti.map(b => b[2])).size], [2, 1, 1]);
@@ -370,20 +373,22 @@ giri('dotazione comune', async ({ t, p, contesto, ascolta, largo, alto, tema, sc
     await composta(p, 'finestra di importazione');
     // Indietro chiude la finestra e lascia la schermata dov'era; anche un tocco sul velo e anche Esc
     await p.goBack(); await finestraChiusa(p);
-    assert.deepEqual([await p.evaluate(() => location.hash), await dati()], ['#impostazioni', prima]);
+    assert.deepEqual([await p.evaluate(() => location.hash), await dati()], ['#copia', prima]);
     await importa(p, JSON.stringify(nelFile)); await finestraAperta(p);
     await p.mouse.click(4, 4); await finestraChiusa(p);
     await importa(p, JSON.stringify(nelFile)); await finestraAperta(p);
     await p.keyboard.press('Escape'); await finestraChiusa(p);
-    assert.deepEqual([await p.evaluate(() => location.hash), await dati()], ['#impostazioni', prima]);
+    assert.deepEqual([await p.evaluate(() => location.hash), await dati()], ['#copia', prima]);
     // Sostituisci: prima esporta da sola la copia dei dati di adesso; porta anche le preferenze; Annulla rimette tutto
     await importa(p, JSON.stringify(nelFile)); await finestraAperta(p);
     const sicurezza = await scarico(p, () => p.click('#sostituisci'));
     await finestraChiusa(p);
+    await avvisoIntero(p, 'Dati sostituiti');   // l'importazione finisce dopo lo scaricamento della copia
     assert.match(sicurezza.nome, new RegExp(`^${NOME}-prima-di-importare-`));
     assert.equal(JSON.stringify(JSON.parse(sicurezza.testo).dati), prima);
-    assert.deepEqual([await temaDi(p), await dati()], [altro, JSON.stringify(nelFile.dati)]);
-    await avvisoIntero(p, 'Dati sostituiti');
+    const ultimaCopia = JSON.parse(prima).imp.ultimaCopia;   // l'unica preferenza che resta la mia: quando ho fatto la mia ultima copia
+    assert.match(ultimaCopia, /^\d{4}-\d\d-\d\d$/);
+    assert.deepEqual([await temaDi(p), await dati()], [altro, JSON.stringify({ ...nelFile.dati, imp: { ...nelFile.dati.imp, ultimaCopia } })]);
     await p.click('.avviso.con-azione button');   // Annulla
     assert.deepEqual([await temaDi(p), await dati(), await salvati()], [tema, prima, prima]);
     await svuotaAvvisi(p);
@@ -391,6 +396,8 @@ giri('dotazione comune', async ({ t, p, contesto, ascolta, largo, alto, tema, sc
     await importa(p, JSON.stringify(nelFile)); await finestraAperta(p);
     await scarico(p, () => p.click('#sostituisci'));
     await finestraChiusa(p);
+    await avvisoIntero(p, 'Dati sostituiti');
+    await vai(p, 'impostazioni');
     await p.click('#aiuti');
     const cambiati = await dati();
     await p.click('.avviso.con-azione button');
@@ -398,6 +405,7 @@ giri('dotazione comune', async ({ t, p, contesto, ascolta, largo, alto, tema, sc
     assert.deepEqual([await dati(), await salvati()], [cambiati, cambiati]);
     await svuotaAvvisi(p);
     // se il salvataggio non riesce, l'avviso non dice che è andata bene
+    await vai(p, 'copia');
     await guasta(p);
     await importa(p, JSON.stringify(nelFile)); await finestraAperta(p);
     await scarico(p, () => p.click('#sostituisci'));
@@ -421,6 +429,7 @@ giri('dotazione comune', async ({ t, p, contesto, ascolta, largo, alto, tema, sc
     await importa(p, prima); await finestraAperta(p);
     await scarico(p, () => p.click('#sostituisci'));
     await finestraChiusa(p);
+    await avvisoIntero(p, 'Dati sostituiti');
     assert.deepEqual([await dati(), await p.evaluate(() => !!(history.state && history.state.finestra))], [prima, false]);
     await svuotaAvvisi(p);
   });
@@ -480,10 +489,11 @@ giri('dotazione comune', async ({ t, p, contesto, ascolta, largo, alto, tema, sc
     assert.deepEqual([await q.evaluate(() => JSON.stringify(D)), await salvati()], [lavoro, lavoro], 'il lavoro fatto nell\'altra scheda non è stato sostituito');
     await q.close();
     await p.click('#aiuti');
-    // i dati messi da parte restano scaricabili dalle Impostazioni
+    // i dati messi da parte restano scaricabili dalle Impostazioni, in Copia di sicurezza
+    await vai(p, 'copia');
     assert.equal(await p.textContent('#scarica-da-parte'), 'Scarica i dati');
     assert.equal((await scarico(p, () => p.click('#scarica-da-parte'))).testo, rotto);
-    await composta(p, 'impostazioni con dati da parte');
+    await composta(p, 'copia di sicurezza con dati da parte');
   });
 
   await t.test('dati illeggibili e troppo grandi per metterli da parte: l\'app lo dice, e "Ricomincia" non li cancella senza un sì esplicito', async () => {
@@ -614,6 +624,7 @@ giri('dotazione comune', async ({ t, p, contesto, ascolta, largo, alto, tema, sc
     await pausa(500);
     assert.deepEqual(await q.evaluate(() => [document.querySelector('#avvio .mono').textContent, D.imp.tema, document.querySelectorAll('#striscia p').length]), ['versione ' + vecchia, altro, 1]);
     await q.close();
+    await vai(p, 'impostazioni');   // la pagina è ripartita: le sezioni si riaprono
     await p.click('#aiuti');
 
     // stessa versione, contenuto cambiato (pubblicazione senza cambiare numero): l'app se ne accorge lo stesso
