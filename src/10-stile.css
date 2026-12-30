@@ -252,6 +252,7 @@ body:has(.avviso) #vista { padding-bottom: calc(128px + env(safe-area-inset-bott
 .piu { position: fixed; right: max(16px, calc(50vw - 320px)); bottom: calc(80px + env(safe-area-inset-bottom, 0px)); z-index: 4; display: grid; place-items: center; width: 56px; height: 56px; border: 1px solid var(--accento-testo); border-radius: 10px; background: var(--accento); color: var(--su-accento); box-shadow: 0 8px 28px rgb(0 0 0 / .2); }
 [data-basso="si"] #vista { padding-bottom: calc(148px + env(safe-area-inset-bottom, 0px)); }
 [data-basso="si"] #avvisi { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+[data-basso="si"] body:has(.avviso) #vista { padding-bottom: calc(208px + env(safe-area-inset-bottom, 0px)); }
 [data-basso="si"] body:has(.avviso) .piu { bottom: calc(140px + env(safe-area-inset-bottom, 0px)); }
 
 /* ---------- casa ---------- */

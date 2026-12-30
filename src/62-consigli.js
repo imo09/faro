@@ -24,7 +24,7 @@ const inOrdine = consigli => consigli.map(c => puntoDi(c)).sort((a, b) => (a.pro
 
 function rigaConsiglio({ consiglio: c, stato, prossima }) {
   return el('a.voce', { href: '#scheda/' + c.id }, tessera(c.area), el('span.nome-e-stato', {},
-    el('span.testi', {}, el('span.nome', { testo: c.nome_breve }), el('span.sotto', { testo: (prossima ? meseBreve(prossima) + ' - ' : '') + c.ritmo_breve })), stato && segnoStato(stato)));
+    el('span.testi', {}, el('span.nome', { testo: c.nome_breve }), el('span.sotto', { testo: (prossima ? meseBreve(prossima) + ' - ' : '') + ritmoDi(c, D.profilo) })), stato && segnoStato(stato)));
 }
 
 // foglio con un elenco di consigli
@@ -83,7 +83,7 @@ function riquadroArea(area) {
   const stato = ['riprendere', 'presto', 'segnare', 'regola'].find(s => voci.some(v => v.stato === s));
   return el('button.area', { type: 'button', id: 'area-' + area, onclick: () => foglioConsigli(AREE[area], voci.map(rigaConsiglio)) },
     el('span.capo', {}, tessera(area), el('span.mono', { testo: String(voci.length) })), el('span.nome', { testo: AREE[area] }),
-    stato ? segnoStato(stato) : el('span.stato', { testo: voci[0].consiglio.ritmo_breve }));
+    stato ? segnoStato(stato) : el('span.stato', { testo: ritmoDi(voci[0].consiglio, D.profilo) }));
 }
 
 // ---------- scheda ----------
@@ -91,19 +91,17 @@ function vistaScheda(id) {
   if (!D.profilo) return vistaProfilo();
   const c = consiglioDi(id), gruppo = gruppoDi(c), testi = testiDi(c), { stato, ultima, prossima } = puntoDi(c);
   const perData = (a, b) => b.data.localeCompare(a.data), fatti = D.fatti.filter(f => f.voce === id).sort(perData), documenti = D.documenti.filter(d => d.voce === id).sort(perData);
-  // Non si segna ciò che oggi non è offerto, né le situazioni che non sono un esame: segnarle direbbe qualcosa sulla salute di chi legge.
-  const siSegna = gruppo === 'situazioni' ? ['screening', 'controllo'].includes(c.categoria) : gruppo !== 'valutazione';
   const eta = c.eta_min && c.eta_max ? `da ${c.eta_min} a ${c.eta_max} anni` : c.eta_min ? `da ${c.eta_min} anni` : c.eta_max ? `fino a ${c.eta_max} anni` : '';
   const data = (titolo, testo, viva) => el('div', {}, el('p.occhiello', { testo: titolo }), el('p.data-grande' + (viva ? '.viva' : ''), { testo }));
   return [
     el('div.testa.scheda-testa', {}, tessera(c.area, 'grande'), el('div.cresce', {}, el('p.tenue', { testo: AREE[c.area] + ' - ' + UNO_DEL_GRUPPO[gruppo] }), stato && segnoStato(stato)), info('ritmo')),
     el('div.scheda.date', {},
-      (siSegna || ultima) && el('div.due', {}, data('Ultima volta', ultima ? dataBreve(ultima) : 'non segnata'),
+      (siSegna(c) || ultima) && el('div.due', {}, data('Ultima volta', ultima ? dataBreve(ultima) : 'non segnata'),
         prossima && data(stato === 'riprendere' ? 'Da riprendere da' : 'Prossima', meseLungo(prossima), stato !== 'regola')),
       el('p.mono', { testo: [c.periodicita_consigliata, eta].filter(Boolean).join(' - ') })),
     el('p.testo-lungo', { testo: leggibile(c.descrizione_breve) }),
     el('div.azioni.pari', {},
-      siSegna && el('button.btn.principale', { type: 'button', id: 'segna', testo: 'Segna fatto', onclick: () => segnaFatto(id) }),
+      siSegna(c) && el('button.btn.principale', { type: 'button', id: 'segna', testo: 'Segna fatto', onclick: () => segnaFatto(id) }),
       c.asse !== 'C' && el('button.btn', { type: 'button', id: 'aggiungi-referto', testo: 'Aggiungi ' + nomeReferto(c), onclick: () => nuovoDocumento({ voce: id, titolo: c.nome_breve, cartella: c.area }) })),
     documenti.length + fatti.length > 0 && el('div.gruppo', {},
       documenti.length > 0 && piega(id + '-documenti', 'Documenti collegati', String(documenti.length),
@@ -156,7 +154,7 @@ function segnaFatto(id) {
       el('button.btn', { type: 'button', id: 'allega-' + tipo, onclick: async () => { allegato = await scegliAllegato(tipo); if (allegato) mostraAllegato(); } }, icona(disegno), testo))));
   const conferma = async e => {
     e.preventDefault();
-    if (!aggiorna()) { errore.textContent = 'Scegli un giorno fino a oggi.'; quando.focus(); return; }
+    if (!aggiorna()) { errore.textContent = 'Scegli un giorno fra la nascita e oggi.'; quando.focus(); return; }
     const data = quando.value;
     let documento = null;
     if (allegato) {   // prima il documento: se non si salva il foglio resta aperto, con tutto ciò che si è scritto
@@ -165,9 +163,11 @@ function segnaFatto(id) {
       segna.disabled = false;
       if (!documento) { errore.textContent = 'Il documento non si è salvato: riprova, oppure toglilo e segna solo la data.'; return; }
     }
-    const fatto = metti('fatti', { voce: id, data, nota: nota.value.trim() });
+    // lo stesso giorno non si segna due volte: resta quella che c'è, con la nota nuova se è stata scritta
+    const uguale = D.fatti.find(v => v.voce === id && v.data === data), scritta = nota.value.trim();
+    const fatto = metti('fatti', { ...uguale, voce: id, data, nota: scritta || (uguale ? uguale.nota : '') });
     f.close();
-    conAnnulla('Segnato: ' + c.nome_breve, () => { togli('fatti', fatto.id); if (documento) togli('documenti', documento.id); });
+    conAnnulla('Segnato: ' + c.nome_breve, () => { if (uguale) metti('fatti', uguale); else togli('fatti', fatto.id); if (documento) togli('documenti', documento.id); });
   };
   mostraAllegato();
   aggiorna();

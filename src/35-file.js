@@ -7,16 +7,22 @@ function apriDeposito() {
   depositoAperto = depositoAperto || new Promise((bene, male) => {
     const r = indexedDB.open(DEPOSITO, 1);
     r.onupgradeneeded = () => r.result.createObjectStore('file');
-    r.onsuccess = () => { r.result.onversionchange = () => { r.result.close(); depositoAperto = null; }; bene(r.result); };
+    r.onsuccess = () => {
+      r.result.onversionchange = () => { r.result.close(); depositoAperto = null; };
+      r.result.onclose = () => { depositoAperto = null; };   // il browser può chiuderlo da solo, per esempio dopo una lunga pausa
+      bene(r.result);
+    };
     r.onerror = () => male(r.error);
   });
   depositoAperto.catch(() => { depositoAperto = null; });
   return depositoAperto;
 }
 async function conDeposito(modo, fai) {
-  const base = await apriDeposito();
+  let base = await apriDeposito(), t;
+  try { t = base.transaction('file', modo); }
+  catch (e) { depositoAperto = null; base = await apriDeposito(); t = base.transaction('file', modo); }   // era chiuso: si riapre, una volta
   return new Promise((bene, male) => {
-    const t = base.transaction('file', modo), r = fai(t.objectStore('file'));
+    const r = fai(t.objectStore('file'));
     t.oncomplete = () => bene(r.result);
     t.onerror = t.onabort = () => male(t.error);
   });
@@ -28,13 +34,12 @@ async function mettiFile(id, blob) { try { await conDeposito('readwrite', d => d
 async function prendiFile(id) { try { return (await conDeposito('readonly', d => d.get(id))) || null; } catch (e) { return null; } }
 async function idDeiFile() { try { return await conDeposito('readonly', d => d.getAllKeys()); } catch (e) { return []; } }
 
-// Eliminare un documento non cancella subito il suo file, così "Annulla" lo ritrova. I file rimasti senza documento si tolgono qui,
-// all'apertura e solo dopo un giorno. Se i dati di prima non si leggevano non si toglie nulla: chi li recupera ritrova anche le foto.
-const FILE_FERMI = '{{NOME}}-file-fermi';   // scritto da chi ricomincia dopo dati illeggibili (90-avvio.js)
+// Eliminare un documento non cancella subito il suo file, così "Annulla" lo ritrova. Il file si toglie qui, all'apertura, solo se
+// l'eliminazione è segnata nei dati da più di un giorno. Un file di cui non si sa nulla resta: può essere di un'importazione in corso
+// in un'altra scheda, o di dati che non si leggevano e che qualcuno recupererà.
 async function pulisciFile() {
-  try { if (datiDaParte() !== null || localStorage.getItem(FILE_FERMI)) return; } catch (e) { return; }
-  const usati = new Set(D.documenti.map(d => d.id)), ieri = Date.now() - 86400000;
-  for (const id of await idDeiFile()) if (!usati.has(id) && parseInt(id.slice(0, 8), 36) < ieri) conDeposito('readwrite', d => d.delete(id)).catch(() => {});
+  const usati = new Set(D.documenti.map(d => d.id)), ieri = Date.now() - 86400000, ci = new Set(await idDeiFile());
+  for (const { id, modificato } of D.eliminati) if (ci.has(id) && !usati.has(id) && modificato < ieri) conDeposito('readwrite', d => d.delete(id)).catch(() => {});
 }
 
 // Per la copia di sicurezza: tutti i file come testo, { id: 'data:...' }, e il cammino inverso.

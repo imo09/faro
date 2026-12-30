@@ -74,7 +74,7 @@ Vaccino stagionale che riduce rischio e gravità dell'influenza.
 
 - **Periodicità**: consigliata annuale; minima annuale
 - **In breve**: Vaccino influenza, ogni anno (area vaccini; prossima data: dai 60 anni ogni 12 mesi)
-- **Specialista**: MMG, farmacia (dove previsto), centro vaccinale.
+- **Specialista**: Medico di famiglia, farmacia (dove previsto), centro vaccinale.
 - **A cosa serve**: Proteggere dalle complicanze dell'influenza, soprattutto in anziani e fragili.
 - **Come si svolge**: Iniezione intramuscolare; si ripete ogni anno perché il virus cambia.
 - **Durata**: Pochi minuti.
@@ -91,7 +91,7 @@ Misura la forza del sangue sulle arterie; individua l'ipertensione, spesso silen
 
 - **Periodicità**: consigliata ogni 2-3 anni; ogni anno dai 40; minima ogni 3 anni in età adulta
 - **In breve**: Pressione, ogni 1-3 anni (area cuore; prossima data: dai 18 anni ogni 36 mesi; dai 40 anni ogni 12 mesi)
-- **Specialista**: MMG; misurabile anche in farmacia o a casa con misuratore elettronico.
+- **Specialista**: Medico di famiglia; misurabile anche in farmacia o a casa con misuratore elettronico.
 - **A cosa serve**: Individuare l'ipertensione, principale fattore di rischio per infarto e ictus.
 - **Come si svolge**: Rilevazione con bracciale (sfigmomanometro), da seduti e a riposo.
 - **Durata**: Pochi minuti.
@@ -187,7 +187,7 @@ Richiamo stagionale che protegge dalle forme gravi di COVID-19.
 
 - **Periodicità**: consigliata ogni anno, in autunno-inverno, dai 60 anni e per le categorie a rischio; minima secondo circolare annuale
 - **In breve**: Vaccino COVID-19, ogni anno (area vaccini; prossima data: dai 60 anni ogni 12 mesi)
-- **Specialista**: MMG, farmacia (dove previsto), centro vaccinale.
+- **Specialista**: Medico di famiglia, farmacia (dove previsto), centro vaccinale.
 - **A cosa serve**: Ridurre ricoveri e forme gravi, soprattutto in anziani e fragili.
 - **Come si svolge**: Iniezione, con formulazione aggiornata alle varianti circolanti; co-somministrabile con l'antinfluenzale.
 - **Durata**: Pochi minuti.
@@ -203,8 +203,8 @@ Recupero vaccinale per gli adulti non immuni a morbillo, parotite, rosolia e var
 
 - **Periodicità**: consigliata recupero con 2 dosi se non immune (nessuna malattia o vaccinazione documentata); minima una tantum (ciclo completo)
 - **In breve**: Vaccini MPR e varicella, una volta, 2 dosi (area vaccini; prossima data: una volta sola)
-- **Specialista**: MMG / centro vaccinale.
-- **A cosa serve**: Proteggere gli adulti suscettibili e contribuire all'eliminazione di morbillo e rosolia.
+- **Specialista**: Medico di famiglia / centro vaccinale.
+- **A cosa serve**: Proteggere gli adulti non immuni e contribuire all'eliminazione di morbillo e rosolia.
 - **Come si svolge**: Vaccino MPR (ed eventuale varicella), 2 dosi a distanza di almeno 4 settimane se mai vaccinati e non immuni.
 - **Durata**: Pochi minuti a dose.
 - **Cosa previene**: Morbillo, parotite, rosolia, varicella e loro complicanze.
@@ -304,7 +304,7 @@ Vaccino che protegge dal fuoco di Sant'Antonio e dalle sue complicanze.
 
 - **Periodicità**: consigliata una tantum (2 dosi); minima una tantum
 - **In breve**: Vaccino Herpes Zoster, una volta, 2 dosi (area vaccini; prossima data: una volta sola)
-- **Specialista**: MMG / centro vaccinale.
+- **Specialista**: Medico di famiglia / centro vaccinale.
 - **A cosa serve**: Prevenire l'herpes zoster e la nevralgia post-erpetica (dolore cronico).
 - **Come si svolge**: Vaccino ricombinante, ciclo di 2 dosi.
 - **Durata**: Pochi minuti a dose.
@@ -321,7 +321,7 @@ Vaccino che protegge da polmoniti e infezioni gravi da pneumococco.
 
 - **Periodicità**: consigliata una tantum, secondo lo schema del centro vaccinale; minima una tantum
 - **In breve**: Vaccino pneumococco, una volta (area vaccini; prossima data: una volta sola)
-- **Specialista**: MMG / centro vaccinale.
+- **Specialista**: Medico di famiglia / centro vaccinale.
 - **A cosa serve**: Ridurre polmonite, meningite e sepsi da pneumococco.
 - **Come si svolge**: Iniezione; tipo di vaccino e numero di dosi li indica il centro vaccinale.
 - **Durata**: Pochi minuti.
@@ -346,7 +346,7 @@ TC a bassa dose per individuare precocemente il tumore del polmone nei forti fum
 - **Cosa previene**: Diagnosi tardiva del tumore del polmone.
 - **Preparazione**: Nessuna particolare.
 - **Focus**: In Italia è sperimentazione (RISP), non ancora programma di popolazione.
-- **Fase attuale**: Programma sperimentale nei centri RISP, finanziato fino al 2027; non screening organizzato di popolazione e non nei LEA.
+- **Fase attuale**: Programma sperimentale nei centri RISP, finanziato fino al 2027; non screening organizzato di popolazione e non nei livelli essenziali di assistenza (LEA).
 - **Nota**: Evidenza forte per gli alti rischi, ma organizzazione assente in Italia. Vedi anche S02.
 - **Fonte**: Istituto Nazionale dei Tumori, Programma RISP - Ministero della Salute - https://www.istitutotumori.mi.it/rete-italiana-screening-polmonare-programma-risp (revisione 2026-12-30, verifica: estratto)
 
@@ -356,7 +356,7 @@ Esame del sangue (PSA), eventualmente con risonanza, per il tumore della prostat
 
 - **Periodicità**: consigliata in valutazione; minima in valutazione
 - **In breve**: PSA e prostata, in valutazione (area urologia; prossima data: nessuna data calcolata)
-- **Specialista**: Urologo / MMG.
+- **Specialista**: Urologo / medico di famiglia.
 - **A cosa serve**: Valutare il rischio di tumore della prostata.
 - **Come si svolge**: Prelievo di sangue per il PSA; risonanza magnetica (RM) come secondo livello.
 - **Durata**: Pochi minuti (prelievo).
@@ -374,12 +374,12 @@ Ricerca del batterio Helicobacter pylori, legato al tumore dello stomaco.
 - **A chi si rivolge**: popolazioni di aree ad alta incidenza di carcinoma gastrico
 - **Periodicità**: consigliata in valutazione; minima in valutazione
 - **In breve**: Helicobacter pylori, in valutazione (area stomaco; prossima data: nessuna data calcolata)
-- **Specialista**: Gastroenterologo / MMG.
+- **Specialista**: Gastroenterologo / medico di famiglia.
 - **A cosa serve**: Individuare e trattare l'infezione da H. pylori dove il rischio di tumore gastrico è elevato.
 - **Come si svolge**: Test (respiro, feci o sangue) e trattamento se positivo; sorveglianza delle lesioni precancerose.
 - **Durata**: Variabile per tipo di test.
 - **Cosa previene**: Alcune forme di tumore dello stomaco.
-- **Preparazione**: Dipende dal test (es. sospensione di alcuni farmaci per il breath test).
+- **Preparazione**: Dipende dal test (es. sospensione di alcuni farmaci per il test del respiro).
 - **Focus**: Non attivo in Italia come programma; previsto solo dove l'incidenza è alta.
 - **Fase attuale**: Non attivo; previsto solo dove l'incidenza è elevata, in via di valutazione.
 - **Fonte**: Consiglio UE 2022 (GU UE C 473 del 13 dicembre 2022) - https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX%3A32022H1213%2801%29 (revisione 2026-12-30, verifica: estratto)
@@ -390,7 +390,7 @@ Recupero della vaccinazione anti-HPV per i giovani adulti non vaccinati.
 
 - **Periodicità**: consigliata ciclo di recupero (3 dosi) se non vaccinato; minima una tantum (ciclo completo)
 - **In breve**: Vaccino HPV, una volta, 3 dosi (area vaccini; prossima data: una volta sola)
-- **Specialista**: MMG / centro vaccinale; per le donne, offerta attiva alla prima chiamata dello screening cervicale.
+- **Specialista**: Medico di famiglia / centro vaccinale; per le donne, offerta attiva alla prima chiamata dello screening cervicale.
 - **A cosa serve**: Prevenire i tumori HPV-correlati (cervice, altri genitali, cavo orale) e i condilomi.
 - **Come si svolge**: Iniezione, ciclo di 3 dosi quando si inizia dai 15 anni in poi.
 - **Durata**: Pochi minuti a dose.
@@ -407,7 +407,7 @@ Vaccino che protegge gli anziani dalle forme gravi da virus respiratorio sincizi
 
 - **Periodicità**: consigliata in valutazione: non ancora nel calendario nazionale per gli adulti; minima in valutazione
 - **In breve**: Vaccino VRS, in valutazione (area vaccini; prossima data: nessuna data calcolata)
-- **Specialista**: MMG / centro vaccinale.
+- **Specialista**: Medico di famiglia / centro vaccinale.
 - **A cosa serve**: Ridurre bronchiti e polmoniti gravi da VRS negli anziani e nei fragili.
 - **Come si svolge**: Iniezione, in genere dose singola.
 - **Durata**: Pochi minuti.
@@ -427,7 +427,7 @@ Conoscere il proprio seno per notare tempestivamente eventuali cambiamenti.
 
 - **Periodicità**: consigliata autopalpazione mensile; minima autopalpazione mensile
 - **In breve**: Autopalpazione del seno, ogni mese (area autoascolto; prossima data: dai 18 anni ogni 1 mese (F))
-- **Specialista**: Autoesame a casa; in caso di dubbio, senologo o MMG.
+- **Specialista**: Autoesame a casa; in caso di dubbio, senologo o medico di famiglia.
 - **A cosa serve**: Familiarizzare con l'aspetto normale del seno e cogliere cambiamenti da approfondire.
 - **Come si svolge**: Osservazione allo specchio e palpazione con i polpastrelli, a rotazione, in piedi e distese.
 - **Durata**: Pochi minuti.
@@ -442,7 +442,7 @@ Conoscere il proprio seno per notare tempestivamente eventuali cambiamenti.
 Conoscere i propri testicoli per riconoscere noduli o cambiamenti.
 
 - **Periodicità**: consigliata autopalpazione mensile (dall'adolescenza); minima autopalpazione mensile
-- **In breve**: Autopalpazione testicoli, ogni mese (area autoascolto; prossima data: dai 18 anni ogni 1 mese (M))
+- **In breve**: Autopalpazione dei testicoli, ogni mese (area autoascolto; prossima data: dai 18 anni ogni 1 mese (M))
 - **Specialista**: Autoesame a casa; in caso di dubbio, urologo/andrologo.
 - **A cosa serve**: Cogliere precocemente il tumore del testicolo, il più frequente nei giovani uomini (circa 15-40 anni).
 - **Come si svolge**: Palpare ogni testicolo facendolo ruotare tra pollice e indice, meglio dopo una doccia calda.
@@ -475,7 +475,7 @@ Osservare nei e macchie della pelle per notare cambiamenti sospetti.
 
 Test gratuito una tantum per scoprire un'epatite C silente, per chi è nato tra il 1969 e il 1989.
 
-- **Riguarda te se**: Nato tra il 1969 e il 1989 e mai testato/trattato per HCV; inoltre soggetti seguiti dai SerD e persone detenute (qualsiasi anno).
+- **Riguarda te se**: Nato tra il 1969 e il 1989 e mai testato/trattato per HCV; inoltre persone seguite dai servizi per le dipendenze (SerD) e persone detenute (qualsiasi anno).
 - **Periodicità**: consigliata una tantum; minima una tantum
 - **In breve**: Test epatite C, una volta (area sangue; prossima data: una volta sola)
 - **Specialista**: SSN, punti prelievo.
@@ -519,7 +519,7 @@ Percorso dedicato a chi ha forte familiarità o mutazioni note (es. BRCA).
 - **Durata**: Variabile.
 - **Cosa previene**: Diagnosi tardiva nei soggetti ad alto rischio.
 - **Preparazione**: Raccogliere la storia familiare oncologica.
-- **Focus**: Dal 30 ottobre 2026 i LEA prevedono un programma per le familiari di persone con variante BRCA1 o BRCA2: prima il test, poi la sorveglianza se positivo.
+- **Focus**: Dal 30 ottobre 2026 i livelli essenziali di assistenza (LEA) prevedono un programma per le familiari di persone con variante BRCA1 o BRCA2: prima il test, poi la sorveglianza se positivo.
 - **Nota regionale**: L'avvio del programma dipende dalle Regioni.
 - **Fonte**: AIRC - Nuovi LEA: cosa cambia per l'oncologia (DPCM 7 agosto 2026) - https://www.airc.it/news/nuovi-lea-cosa-cambia-oncologia (revisione 2026-12-30, verifica: estratto)
 
@@ -530,7 +530,7 @@ Chi ha il diabete ha vaccinazioni e controlli dedicati.
 - **Riguarda te se**: Diagnosi di diabete.
 - **Periodicità**: consigliata secondo il piano di cura; minima secondo il piano di cura
 - **In breve**: Diabete, secondo il piano (area sangue; prossima data: nessuna data calcolata)
-- **Specialista**: Diabetologo / MMG.
+- **Specialista**: Diabetologo / medico di famiglia.
 - **A cosa serve**: Ridurre infezioni e complicanze.
 - **Come si svolge**: Vaccinazioni consigliate e gratuite (tra cui influenza, pneumococco, Herpes Zoster, epatite B) e controlli metabolici e delle complicanze più ravvicinati.
 - **Durata**: Variabile.
@@ -543,10 +543,10 @@ Chi ha il diabete ha vaccinazioni e controlli dedicati.
 
 Alcune patologie danno diritto a vaccinazioni gratuite aggiuntive.
 
-- **Riguarda te se**: Patologie croniche (cardiovascolari, respiratorie come BPCO, epatiche, renali), immunodepressione, asplenia o altre condizioni previste dal calendario vaccinale.
+- **Riguarda te se**: Patologie croniche (cardiovascolari, respiratorie come BPCO, epatiche, renali), difese immunitarie basse, assenza della milza o altre condizioni previste dal calendario vaccinale.
 - **Periodicità**: consigliata secondo il calendario vaccinale; minima secondo il calendario vaccinale
 - **In breve**: Vaccini se a rischio, secondo il calendario (area vaccini; prossima data: nessuna data calcolata)
-- **Specialista**: MMG / specialista di riferimento.
+- **Specialista**: Medico di famiglia / specialista di riferimento.
 - **A cosa serve**: Proteggere i soggetti più fragili dalle complicanze delle malattie infettive.
 - **Come si svolge**: Offerta vaccinale ampliata e gratuita (es. epatite B, pneumococco, influenza, COVID-19, Herpes Zoster).
 - **Durata**: Variabile.
@@ -563,7 +563,7 @@ Valutazione della salute dell'osso (MOC) su indicazione.
 - **Riguarda te se**: Donne dai 65 anni e uomini dai 70; prima, con fattori di rischio (fratture da fragilità, menopausa prima dei 45 anni, familiarità, terapie croniche come il cortisone).
 - **Periodicità**: consigliata su indicazione del medico; minima su indicazione del medico
 - **In breve**: MOC, su indicazione (area ossa; prossima data: nessuna data calcolata)
-- **Specialista**: MMG / specialista; MOC eseguita in radiologia.
+- **Specialista**: Medico di famiglia / specialista; MOC eseguita in radiologia.
 - **A cosa serve**: Individuare osteopenia e osteoporosi prima delle fratture.
 - **Come si svolge**: Densitometria ossea (MOC), esame rapido e indolore.
 - **Durata**: Circa 10-20 minuti.
@@ -580,7 +580,7 @@ Test per clamidia, gonorrea, sifilide e altre infezioni sessualmente trasmesse.
 - **Riguarda te se**: Sessualmente attivo, soprattutto sotto i 25 anni, con nuovi/più partner o rapporti non protetti; sempre in caso di sintomi o dopo un rapporto a rischio.
 - **Periodicità**: consigliata ogni anno per la clamidia se sessualmente attivi, soprattutto da giovani, o quando cambia il partner; per le altre dopo una possibile esposizione; minima dopo una possibile esposizione
 - **In breve**: Test IST, ogni anno, clamidia (area sangue; prossima data: dai 18 anni ogni 12 mesi)
-- **Specialista**: MMG, consultori, centri IST/malattie infettive.
+- **Specialista**: Medico di famiglia, consultori, centri IST/malattie infettive.
 - **A cosa serve**: Diagnosticare e trattare precocemente le IST, spesso asintomatiche, evitando complicanze (anche sulla fertilità).
 - **Come si svolge**: Tampone e/o prelievo di sangue a seconda dell'infezione; rispettare i tempi di incubazione del test.
 - **Durata**: Pochi minuti.
@@ -597,7 +597,7 @@ Test per l'epatite B nelle persone a maggior rischio di infezione.
 - **Riguarda te se**: Contatti stretti o partner di persone con epatite B, uso di droghe iniettive, più partner sessuali, provenienza da aree ad alta endemia, gravidanza.
 - **Periodicità**: consigliata su indicazione del medico, se si rientra in uno dei gruppi; in gravidanza nel terzo trimestre; minima su indicazione del medico
 - **In breve**: Test epatite B, su indicazione (area sangue; prossima data: nessuna data calcolata)
-- **Specialista**: MMG, centri malattie infettive.
+- **Specialista**: Medico di famiglia, centri malattie infettive.
 - **A cosa serve**: Individuare l'infezione da HBV (spesso silente) e proteggere partner/conviventi; chi non è immune può vaccinarsi.
 - **Come si svolge**: Prelievo di sangue (HBsAg ed eventuali altri marcatori).
 - **Durata**: Pochi minuti.
@@ -613,9 +613,9 @@ Oltre ai tre screening oncologici del Ministero (mammella, cervice, colon-retto)
 
 Fonte: Choosing Wisely Italia (Slow Medicine) - Fare di più non significa fare meglio - https://choosingwiselyitaly.org/raccomandazione-prof/non-prescrivere-esami-di-routine-senza-una-precisa-ipotesi-diagnostica/ (revisione 2026-12-30, verifica: estratto)
 
-- **Marcatori tumorali nel sangue come screening (es. CA-125, PSA di massa indiscriminato, alfafetoproteina/beta-HCG)**: Negli asintomatici senza rischio danno molti falsi positivi e sovradiagnosi; non anticipano utilmente la diagnosi. Eccezione: Uso mirato su indicazione clinica o follow-up.
-- **Dosaggio di routine della funzione tiroidea (TSH) in adulti asintomatici**: In assenza di sintomi o fattori di rischio non ci sono prove sufficienti a favore di uno screening generale. Eccezione: Sintomi, gravidanza, fattori di rischio specifici.
-- **Imaging total-body ed ecografie 'di controllo' generalizzate senza quesito clinico**: Alta probabilità di reperti incidentali che generano esami e ansia senza beneficio. Eccezione: Quesito clinico definito.
-- **ECG ed ecocardiogramma di routine in adulti asintomatici a basso rischio**: I check-up cardiologici strumentali in chi non ha sintomi né fattori di rischio non hanno ridotto infarti e ictus e possono dare falsi allarmi. Eccezione: Idoneità sportiva agonistica, sintomi, rischio elevato.
-- **Rx torace come screening del tumore del polmone**: Negli studi non ha ridotto la mortalità; per i forti fumatori lo strumento è la TC a bassa dose (B07), non l'Rx. Eccezione: Indicazione clinica specifica.
-- **Pacchetti 'check-up completo' periodici non mirati**: Molti test insieme aumentano falsi positivi e cascate diagnostiche senza beneficio dimostrato. Eccezione: Percorsi personalizzati definiti col medico.
+- **Marcatori tumorali nel sangue per cercare un tumore senza sintomi (come CA-125, alfafetoproteina o PSA fatto a tutti)**: In chi non ha sintomi né rischi particolari danno molti falsi allarmi e diagnosi di tumori che non avrebbero dato problemi; non anticipano in modo utile la diagnosi. Eccezione: Quando li chiede il medico per un motivo preciso, o nei controlli dopo una cura.
+- **Esame della tiroide (TSH) di routine, senza sintomi**: Senza sintomi o fattori di rischio non ci sono prove sufficienti per consigliarlo a tutti. Eccezione: Sintomi, gravidanza, fattori di rischio specifici.
+- **Esami per immagini di tutto il corpo ed ecografie 'di controllo', senza un motivo preciso**: È facile trovare piccole anomalie senza importanza, che portano ad altri esami e ansia senza beneficio. Eccezione: Quando c'è un dubbio preciso da chiarire.
+- **Elettrocardiogramma ed ecocardiogramma di routine, senza sintomi e con rischio basso**: I controlli strumentali del cuore in chi non ha sintomi né fattori di rischio non hanno ridotto infarti e ictus e possono dare falsi allarmi. Eccezione: Idoneità sportiva agonistica, sintomi, rischio elevato.
+- **Radiografia del torace per cercare il tumore del polmone**: Negli studi non ha ridotto la mortalità; per i forti fumatori lo strumento è la TAC a bassa dose (B07), non la radiografia. Eccezione: Quando la chiede il medico per un motivo preciso.
+- **Pacchetti di 'check-up completo' periodici, non mirati**: Molti test insieme aumentano i falsi allarmi e gli esami a catena, senza un beneficio dimostrato. Eccezione: Percorsi personalizzati definiti col medico.

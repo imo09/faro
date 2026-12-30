@@ -104,7 +104,7 @@ async function giroDropbox(prove = 3) {
     testoRemoto = await remoto.blob.text();
     let altri;
     try { altri = apriPacchetto(testoRemoto); } catch (e) { throw Object.assign(new Error('dati'), { testo: 'Il file dei dati su Dropbox non si legge: ' + e.message + '.' }); }
-    legami = { ...legami, ...JSON.parse(testoRemoto).legami };
+    legami = { ...JSON.parse(testoRemoto).legami, ...legami };   // valgono i miei: dicono quale versione del file c'è davvero qui
     if (novitaUnione(D, altri) || altri.eliminati.length) { D = unisciDati(D, altri); salvaSincro(); }
   }
   // scrive i dati solo se sono cambiati, e solo sopra la versione appena letta: se nel frattempo ne è arrivata un'altra si ricomincia

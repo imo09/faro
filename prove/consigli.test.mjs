@@ -76,6 +76,17 @@ test('ritmo: segue età e sesso; con "entrambi" vale il più largo', () => {
   assert.equal(m('mesiDi')(finto({ mesi: null }), E52, OGGI), null);
 });
 
+test('compleanno: un ritmo più stretto non rende in ritardo ciò che era in regola', () => {
+  const c = { id: 'X', asse: 'A', eta_min: 18, sesso_target: 'tutti', mesi: [{ sesso: 'tutti', da_eta: 18, mesi: 36 }, { sesso: 'tutti', da_eta: 40, mesi: 12 }] };
+  const prossima = (data, oggi) => { const s = m('situazioneDi')(c, { anno: 1987, sesso: 'F' }, [{ id: '1', voce: 'X', data }], oggi); return [s.stato, s.prossima]; };
+  assert.deepEqual(prossima('2024-06-10', '2026-12-31'), ['regola', '2027-06-10']);
+  assert.deepEqual(prossima('2024-06-10', '2027-01-01'), ['regola', '2027-06-10'], 'resta la data che si vedeva');
+  assert.deepEqual(prossima('2026-11-10', '2027-01-01'), ['regola', '2028-01-01'], 'il ritmo nuovo conta dall\'inizio della fascia');
+  assert.deepEqual(prossima('2027-02-10', '2027-03-01'), ['regola', '2028-02-10']);
+  assert.deepEqual(prossima('2022-06-10', '2027-01-01'), ['riprendere', '2025-06-10'], 'ciò che era già passato resta');
+  assert.deepEqual([1987, 1997].map(anno => m('ritmoDi')({ ...c, ritmo_breve: 'ogni 1-3 anni' }, { anno: new Date().getFullYear() - (anno === 1987 ? 45 : 30), sesso: 'F' })), ['ogni anno', 'ogni 3 anni']);
+});
+
 test('quadro e rotta: ogni consiglio in un solo stato, date in ordine', () => {
   const fatti = [{ id: '1', voce: 'A03', data: '2020-02-01' }, { id: '2', voce: 'A03', data: '2026-02-10' }, { id: '3', voce: 'B03', data: '2025-02-14' }, { id: '4', voce: 'B04', data: '2024-10-07' }];
   const q = m('quadroDi')(F52, fatti, OGGI), tutti = Object.values(q).flat();

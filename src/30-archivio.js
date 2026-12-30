@@ -81,7 +81,7 @@ function unisciDati(miei, altri) {
 // torna, perché chi importa una copia lo fa anche per riaverlo.
 function daImportare(miei, altri) {
   const via = new Set(miei.eliminati.map(e => e.id)), pronti = { ...altri };
-  for (const nome of LISTE) pronti[nome] = altri[nome].map(v => (via.has(v.id) ? { ...v, modificato: Date.now() } : v));
+  for (const nome of LISTE) pronti[nome] = altri[nome].map(v => (via.has(v.id) && !miei[nome].some(m => m.id === v.id) ? { ...v, modificato: Date.now() } : v));
   return pronti;
 }
 
@@ -127,7 +127,11 @@ function leggiArchivio() {
     if (!piuNuovi) return { esito: 'ok', dati: controlla(letti) };
   } catch (e) { /* il testo non si legge, oppure non ha la forma giusta */ }
   fermo = true;
-  try { localStorage.setItem(CHIAVE_DA_PARTE, grezzo); daParte = localStorage.getItem(CHIAVE_DA_PARTE) === grezzo; }
+  try {   // se ce n'è già una di un guasto precedente non si perde: si aggiunge in coda
+    const prima = localStorage.getItem(CHIAVE_DA_PARTE) || '';
+    if (!prima.includes(grezzo)) localStorage.setItem(CHIAVE_DA_PARTE, prima ? prima + '\n' + grezzo : grezzo);
+    daParte = localStorage.getItem(CHIAVE_DA_PARTE).includes(grezzo);
+  }
   catch (e) { /* manca lo spazio: l'originale resta comunque intatto, e chi chiama sa che la copia non c'è */ }
   return { esito: 'illeggibile', dati: null, grezzo, daParte, piuNuovi };
 }

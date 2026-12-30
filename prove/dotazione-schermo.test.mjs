@@ -24,7 +24,7 @@ giri('dotazione di faro', async ({ t, p, contesto, largo, tema, immagine }) => {
     await vai(p, 'impostazioni');
     const righe = await p.evaluate(() => [...document.querySelectorAll('#vista .voce')].map(v => [v.getAttribute('href'), v.querySelector('.nome').textContent, v.querySelector('.riassunto') ? v.querySelector('.riassunto').textContent : '']));
     const { versione, data_verifica } = await p.evaluate(() => DATABASE.meta);
-    assert.deepEqual(righe, [['#profilo', 'Profilo', 'Donna, 1974'], ['#promemoria', 'Promemoria', ''], ['#copia', 'Copia di sicurezza', 'nessuna'],
+    assert.deepEqual(righe, [['#profilo', 'Profilo', 'Femminile, 1974'], ['#promemoria', 'Promemoria', ''], ['#copia', 'Copia di sicurezza', 'nessuna'],
       ['#fonti', 'Consigli e fonti', versione + ' - ' + data_verifica.split('-').reverse().join('/')], ['#guida', 'Guida', '']]);
     // finché le loro chiavi sono vuote, di Dropbox e delle notifiche non si parla: con le chiavi lo prova dropbox-schermo.test.mjs
     assert.deepEqual(await p.evaluate(() => [DROPBOX, SERVIZIO]), ['', '']);
@@ -100,7 +100,7 @@ giri('dotazione di faro', async ({ t, p, contesto, largo, tema, immagine }) => {
     const prima = await dati();
     await importa(p, JSON.stringify(nelFile)); await finestraAperta(p);
     assert.deepEqual(await p.evaluate(() => Object.fromEntries([...document.querySelectorAll('dialog .dato')].map(e => [...e.children].map(c => c.textContent)))),
-      { File: 'copia.json', Dentro: '1 data, 2 documenti', Qui: '1 data, 1 documento', 'Porta di nuovo': '1 documento nuovo, 1 aggiornamento', 'Solo qui': '0 date, 0 documenti' });
+      { File: 'copia.json', Dentro: '1 data, 2 documenti', Qui: '1 data, 1 documento', 'Novità': '1 documento nuovo, 1 aggiornamento', 'Solo qui': '0 date, 0 documenti' });
     await composta(p, 'anteprima dell\'importazione');
     await p.click('dialog [data-i="importa"]');
     assert.equal(await p.textContent('.riquadro h3'), AIUTO.importa.titolo);
@@ -142,7 +142,7 @@ giri('dotazione di faro', async ({ t, p, contesto, largo, tema, immagine }) => {
     }
     const { file, ...senza } = nelFile;
     await importa(p, JSON.stringify(senza)); await finestraAperta(p);
-    assert.ok((await p.textContent('dialog .anteprima')).includes('Foto e PDF0 di 2'));
+    assert.ok((await p.textContent('dialog .confronto')).includes('Foto e PDF0 di 2'));
     await scegli('#sostituisci');
     await avvisoIntero(p, 'Dati sostituiti');
     assert.deepEqual(await legge(FOTO), ['image/jpeg', 'foto di prima'], 'il file che c\'era resta');

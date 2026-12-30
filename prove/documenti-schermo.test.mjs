@@ -255,13 +255,13 @@ giri('documenti', async ({ t, p, contesto, largo, tema, immagine }) => {
     await vai(p, 'documenti');
     await p.click('#fascicolo');
     await finche(p, () => document.getElementById('crea-pdf'));
-    assert.deepEqual(await p.evaluate(() => [document.querySelectorAll('.spunta').length, document.getElementById('altri-fascicolo').textContent]), [7, 'Altri 3']);
+    assert.deepEqual(await p.evaluate(() => [document.querySelectorAll('.spunta:not(:has(#porta-controlli))').length, document.getElementById('altri-fascicolo').textContent]), [7, 'Altri 3']);
     for (const titolo of ['Mammografia', 'Vecchia', 'Protetto', 'Smarrito']) await p.locator('.spunta', { hasText: titolo }).click();
     assert.equal(await testo('.fondo-fascicolo p'), '4 documenti scelti');
     await composta(p, 'fascicolo');
     await immagine('fascicolo');
     await p.click('#altri-fascicolo');
-    assert.deepEqual(await p.evaluate(() => [document.querySelectorAll('.spunta').length, document.querySelectorAll('.spunta input:checked').length]), [10, 4]);
+    assert.deepEqual(await p.evaluate(() => [document.querySelectorAll('.spunta:not(:has(#porta-controlli))').length, document.querySelectorAll('.spunta input:not(#porta-controlli):checked').length]), [10, 4]);
     await p.click('#crea-pdf');
     await finestraAperta(p);
     await composta(p, 'fascicolo pronto');
@@ -283,6 +283,46 @@ giri('documenti', async ({ t, p, contesto, largo, tema, immagine }) => {
     for (const parola of ['Documento informativo preparato da chi usa faro. Non è un referto medico.', 'Referto - Cuore e pressione', '(a\u00a0parte)', 'ogni 2 anni', '1 di 4']) assert.ok(parole.includes(parola), parola);
     assert.ok(parole.some(x => /^Creato il .* - profilo: femminile, \d+ anni$/.test(x)));
     await finestraChiusa(p);
+    await svuotaAvvisi(p);
+  });
+
+  await t.test('fascicolo: i controlli segnati si possono lasciare fuori', async () => {
+    await vai(p, 'fascicolo');
+    await p.click('#porta-controlli');
+    await p.click('#crea-pdf'); await finestraAperta(p);
+    assert.ok(!(await testo('dialog')).includes('controll'));
+    await p.goBack(); await finestraChiusa(p);
+    await p.click('#porta-controlli');
+  });
+
+  await t.test('pulizia dei file: va via solo ciò che è stato eliminato da più di un giorno', async () => {
+    const vecchio = '0aaaaaaa';   // un id di molti anni fa
+    const restano = await p.evaluate(async v => {
+      const file = new Blob(['x'], { type: 'image/png' }), ieri = Date.now() - 2 * 86400000;
+      for (const id of [v + '-ignoto', v + '-oggi', v + '-via', v + '-ripreso']) await mettiFile(id, file);
+      const prima = D;
+      D = { ...D, documenti: [...D.documenti, { id: v + '-ripreso' }], eliminati: [{ id: v + '-oggi', modificato: Date.now() }, { id: v + '-via', modificato: ieri }, { id: v + '-ripreso', modificato: ieri }] };
+      await pulisciFile();
+      await new Promise(ok => setTimeout(ok, 100));
+      D = prima;
+      return (await idDeiFile()).filter(id => id.startsWith(v)).map(id => id.slice(v.length + 1)).sort();
+    }, vecchio);
+    assert.deepEqual(restano, ['ignoto', 'oggi', 'ripreso']);
+    // se il browser chiude da solo l'archivio dei file, si riapre
+    assert.equal(await p.evaluate(async v => { (await apriDeposito()).close(); return !!(await prendiFile(v + '-oggi')); }, vecchio), true);
+  });
+
+  await t.test('il nome del file non copre quello del consiglio; una situazione non si propone di segnarla; il titolo non va nella cronologia', async () => {
+    await p.evaluate(() => nuovoDocumento({ voce: 'S04' })); await finestraAperta(p);
+    const proposto = await p.inputValue('#doc-titolo');
+    await scegli('#prendi-file', { name: 'DOC_00123.pdf', mimeType: 'application/pdf', buffer: VERO });
+    await finche(p, () => document.querySelector('.scelto').textContent.startsWith('DOC_00123'));
+    assert.equal(await p.inputValue('#doc-titolo'), proposto);
+    await p.click('dialog button[type="submit"]'); await finestraChiusa(p);
+    await avvisoIntero(p, 'Documento salvato');
+    assert.equal(await p.locator('.avviso.con-azione').count(), 0);
+    await vai(p, 'documento/' + await p.evaluate(() => D.documenti.at(-1).id));
+    assert.deepEqual(await p.evaluate(() => [document.title, document.getElementById('titolo').textContent]), ['faro', proposto]);
     await svuotaAvvisi(p);
   });
 

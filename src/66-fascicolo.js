@@ -1,5 +1,6 @@
 // FASCICOLO PER IL MEDICO: si scelgono i documenti, 26-pdf.js ne fa un PDF solo, e prima di condividerlo si vede com'è venuto.
 const sceltiPerMedico = new Set();   // la scelta resta finché l'app è aperta
+let conControlli = true;             // la prima pagina con i controlli segnati si può togliere
 
 function vistaFascicolo() {
   const documenti = [...D.documenti].sort(perRecenti), [mostrati, altri] = accorcia('fascicolo', documenti, 7);
@@ -10,7 +11,7 @@ function vistaFascicolo() {
   const aggiorna = () => { cifra.textContent = sceltiPerMedico.size; parole.textContent = sceltiPerMedico.size === 1 ? ' documento scelto' : ' documenti scelti'; };
   aggiorna();
   const crea = el('button.btn.principale', { type: 'button', id: 'crea-pdf', onclick: async () => {
-    if (!sceltiPerMedico.size && !D.fatti.length) { avviso('Scegli almeno un documento'); return; }
+    if (!sceltiPerMedico.size && !(conControlli && D.fatti.length)) { avviso('Scegli almeno un documento'); return; }
     crea.disabled = true;   // con molti documenti ci vuole qualche secondo
     try { mostraFascicolo(await preparaFascicolo(documenti.filter(d => sceltiPerMedico.has(d.id)))); }
     catch (e) { avviso('Il PDF non è riuscito'); }
@@ -18,6 +19,9 @@ function vistaFascicolo() {
   } }, icona('fascicolo'), 'Crea il PDF');
   return [
     el('div.testa', {}, el('p.cresce', { testo: documenti.length ? 'Scegli che cosa portare' : 'Senza documenti, il PDF contiene i controlli segnati.' }), info('fascicolo')),
+    documenti.length > 0 && D.fatti.length > 0 && el('div.gruppo', {}, el('label.voce.parole.spunta', {},
+      el('input', { type: 'checkbox', id: 'porta-controlli', checked: conControlli, onchange: e => { conControlli = e.target.checked; } }),
+      el('span.testi', {}, el('span.nome', { testo: 'Controlli segnati' }), el('span.sotto', { testo: 'Tutti, in prima pagina, con la data' })))),
     documenti.length > 0 && el('div.gruppo', {}, mostrati.map(d => el('label.voce.parole.spunta', {},
       el('input', { type: 'checkbox', id: 'porta-' + d.id, checked: sceltiPerMedico.has(d.id), onchange: e => { e.target.checked ? sceltiPerMedico.add(d.id) : sceltiPerMedico.delete(d.id); aggiorna(); } }),
       el('span.testi', {}, el('span.nome', { testo: d.titolo }), el('span.sotto', { testo: tipoECartella(d) })), el('span.mono', { testo: dataBreve(d.data) })))),
@@ -38,7 +42,7 @@ async function preparaFascicolo(documenti) {
     pronti.push({ d, blob, byte: new Uint8Array(await adatto.arrayBuffer()) });
   }
   // dei controlli segnati l'ultima volta, dal più recente; del profilo solo sesso ed età
-  const p = D.profilo, controlli = p ? rottaDi(p, D.fatti).spalle.reverse().map(({ consiglio, data }) => ({ nome: consiglio.nome_breve, ultima: dataBreve(data), ritmo: consiglio.ritmo_breve })) : [];
+  const p = D.profilo, controlli = p && (conControlli || !D.documenti.length) ? rottaDi(p, D.fatti).spalle.reverse().map(({ consiglio, data }) => ({ nome: consiglio.nome_breve, ultima: dataBreve(data), ritmo: ritmoDi(consiglio, p) })) : [];
   const { parti, pagine, aParte } = await creaFascicolo({ creato: dataBreve(giorno()), profilo: p && [{ F: 'femminile', M: 'maschile' }[p.sesso], etaDi(p) + ' anni'].filter(Boolean).join(', '),
     controlli, documenti: pronti.map(({ d, byte }) => ({ titolo: d.titolo, tipo: tipoECartella(d), data: dataBreve(d.data), byte })) });
   return { file: new File(parti, giorno() + ' Fascicolo per il medico.pdf', { type: 'application/pdf' }), pagine, controlli: controlli.length,

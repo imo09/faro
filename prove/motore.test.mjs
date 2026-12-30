@@ -114,6 +114,15 @@ test('archivio: se la copia da parte non si riesce a scrivere, lo dice', () => {
   assert.equal(deposito.mappa.get(CHIAVE), grezzo, 'l\'originale resta dov\'è');
 });
 
+test('archivio: un secondo guasto non cancella la copia messa da parte al primo', () => {
+  const deposito = depositoFinto();
+  for (const rotto of ['{"primo', '{"secondo', '{"secondo']) {
+    deposito.mappa.set(CHIAVE, rotto);
+    assert.equal(carica(MOTORE, { localStorage: deposito })('leggiArchivio')().daParte, true);
+  }
+  assert.equal(deposito.mappa.get(DA_PARTE), '{"primo\n{"secondo');
+});
+
 test('archivio: dati scritti da una versione più nuova non si toccano, e si riconoscono', () => {
   const m0 = carica(MOTORE), grezzo = JSON.stringify({ ...m0('datiNuovi')(), schema: 99 });
   const deposito = depositoFinto({ [CHIAVE]: grezzo }), m = carica(MOTORE, { localStorage: deposito });

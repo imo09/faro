@@ -45,10 +45,12 @@ function pianoSpecchio({ documenti, eliminati, cartelle, legami, remoti, locali 
       else if (qui !== undefined) azioni.push({ fai: 'carica', documento: d.id, path: libero(voluto) });
       continue;
     }
-    if (r.hash !== prima.hash || qui === undefined) azioni.push({ fai: 'scarica', documento: d.id, remoto: r });   // cambiato su Dropbox, o qui non c'è
+    // il peso scritto nei dati è quello dell'ultima versione: se è quello di Dropbox, qui c'è la vecchia
+    if (r.hash !== prima.hash || qui === undefined || (qui !== r.size && d.file && d.file.peso === r.size)) azioni.push({ fai: 'scarica', documento: d.id, remoto: r });   // cambiato su Dropbox, o qui non c'è
     else if (qui !== r.size) azioni.push({ fai: 'carica', documento: d.id, path: r.path, sopra: true });
-    if (senzaNumero(r.path) === voluto.toLowerCase()) { if (r.path !== prima.path) azioni.push({ fai: 'lega', documento: d.id, remoto: r }); continue; }
-    if (r.path !== prima.path && senzaNumero(prima.path) === voluto.toLowerCase()) azioni.push({ fai: 'segui', documento: d.id, remoto: r });
+    const alPosto = p => [p.toLowerCase(), senzaNumero(p)].includes(voluto.toLowerCase());
+    if (alPosto(r.path)) { if (r.path !== prima.path) azioni.push({ fai: 'lega', documento: d.id, remoto: r }); continue; }
+    if (r.path !== prima.path && alPosto(prima.path)) azioni.push({ fai: 'segui', documento: d.id, remoto: r });
     else azioni.push({ fai: 'sposta', documento: d.id, da: r.path, a: libero(voluto) });
   }
   for (const r of remoti) if (!presi.has(r.id) && daPercorso(r.path).tipo) azioni.push({ fai: 'adotta', remoto: r });

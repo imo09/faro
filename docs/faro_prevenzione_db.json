@@ -100,7 +100,7 @@
       "periodicita_minima": "annuale",
       "descrizione_breve": "Vaccino stagionale che riduce rischio e gravità dell'influenza.",
       "descrizione_lunga": {
-        "specialista": "MMG, farmacia (dove previsto), centro vaccinale.",
+        "specialista": "Medico di famiglia, farmacia (dove previsto), centro vaccinale.",
         "serve_a": "Proteggere dalle complicanze dell'influenza, soprattutto in anziani e fragili.",
         "svolgimento": "Iniezione intramuscolare; si ripete ogni anno perché il virus cambia.",
         "durata": "Pochi minuti.",
@@ -139,7 +139,7 @@
       "periodicita_minima": "ogni 3 anni in età adulta",
       "descrizione_breve": "Misura la forza del sangue sulle arterie; individua l'ipertensione, spesso silenziosa.",
       "descrizione_lunga": {
-        "specialista": "MMG; misurabile anche in farmacia o a casa con misuratore elettronico.",
+        "specialista": "Medico di famiglia; misurabile anche in farmacia o a casa con misuratore elettronico.",
         "serve_a": "Individuare l'ipertensione, principale fattore di rischio per infarto e ictus.",
         "svolgimento": "Rilevazione con bracciale (sfigmomanometro), da seduti e a riposo.",
         "durata": "Pochi minuti.",
@@ -393,7 +393,7 @@
       "periodicita_minima": "secondo circolare annuale",
       "descrizione_breve": "Richiamo stagionale che protegge dalle forme gravi di COVID-19.",
       "descrizione_lunga": {
-        "specialista": "MMG, farmacia (dove previsto), centro vaccinale.",
+        "specialista": "Medico di famiglia, farmacia (dove previsto), centro vaccinale.",
         "serve_a": "Ridurre ricoveri e forme gravi, soprattutto in anziani e fragili.",
         "svolgimento": "Iniezione, con formulazione aggiornata alle varianti circolanti; co-somministrabile con l'antinfluenzale.",
         "durata": "Pochi minuti.",
@@ -432,8 +432,8 @@
       "periodicita_minima": "una tantum (ciclo completo)",
       "descrizione_breve": "Recupero vaccinale per gli adulti non immuni a morbillo, parotite, rosolia e varicella.",
       "descrizione_lunga": {
-        "specialista": "MMG / centro vaccinale.",
-        "serve_a": "Proteggere gli adulti suscettibili e contribuire all'eliminazione di morbillo e rosolia.",
+        "specialista": "Medico di famiglia / centro vaccinale.",
+        "serve_a": "Proteggere gli adulti non immuni e contribuire all'eliminazione di morbillo e rosolia.",
         "svolgimento": "Vaccino MPR (ed eventuale varicella), 2 dosi a distanza di almeno 4 settimane se mai vaccinati e non immuni.",
         "durata": "Pochi minuti a dose.",
         "previene": "Morbillo, parotite, rosolia, varicella e loro complicanze.",
@@ -655,7 +655,7 @@
       "periodicita_minima": "una tantum",
       "descrizione_breve": "Vaccino che protegge dal fuoco di Sant'Antonio e dalle sue complicanze.",
       "descrizione_lunga": {
-        "specialista": "MMG / centro vaccinale.",
+        "specialista": "Medico di famiglia / centro vaccinale.",
         "serve_a": "Prevenire l'herpes zoster e la nevralgia post-erpetica (dolore cronico).",
         "svolgimento": "Vaccino ricombinante, ciclo di 2 dosi.",
         "durata": "Pochi minuti a dose.",
@@ -689,7 +689,7 @@
       "periodicita_minima": "una tantum",
       "descrizione_breve": "Vaccino che protegge da polmoniti e infezioni gravi da pneumococco.",
       "descrizione_lunga": {
-        "specialista": "MMG / centro vaccinale.",
+        "specialista": "Medico di famiglia / centro vaccinale.",
         "serve_a": "Ridurre polmonite, meningite e sepsi da pneumococco.",
         "svolgimento": "Iniezione; tipo di vaccino e numero di dosi li indica il centro vaccinale.",
         "durata": "Pochi minuti.",
@@ -722,7 +722,7 @@
       "periodicita_consigliata": "in valutazione (sperimentazione RISP)",
       "periodicita_minima": "in valutazione",
       "target_condizione": "forti fumatori ed ex (smesso da meno di 15 anni): in media 20 sigarette al giorno per 30 anni o 40 al giorno per 15 anni",
-      "fase_attuale_italia": "Programma sperimentale nei centri RISP, finanziato fino al 2027; non screening organizzato di popolazione e non nei LEA.",
+      "fase_attuale_italia": "Programma sperimentale nei centri RISP, finanziato fino al 2027; non screening organizzato di popolazione e non nei livelli essenziali di assistenza (LEA).",
       "descrizione_breve": "TC a bassa dose per individuare precocemente il tumore del polmone nei forti fumatori.",
       "descrizione_lunga": {
         "specialista": "Centri della Rete Italiana Screening Polmonare (RISP).",
@@ -759,7 +759,7 @@
       "fase_attuale_italia": "Valutazione tramite progetti pilota; non programma organizzato. Oggi il PSA si fa su iniziativa della persona o del medico.",
       "descrizione_breve": "Esame del sangue (PSA), eventualmente con risonanza, per il tumore della prostata.",
       "descrizione_lunga": {
-        "specialista": "Urologo / MMG.",
+        "specialista": "Urologo / medico di famiglia.",
         "serve_a": "Valutare il rischio di tumore della prostata.",
         "svolgimento": "Prelievo di sangue per il PSA; risonanza magnetica (RM) come secondo livello.",
         "durata": "Pochi minuti (prelievo).",
@@ -794,12 +794,12 @@
       "fase_attuale_italia": "Non attivo; previsto solo dove l'incidenza è elevata, in via di valutazione.",
       "descrizione_breve": "Ricerca del batterio Helicobacter pylori, legato al tumore dello stomaco.",
       "descrizione_lunga": {
-        "specialista": "Gastroenterologo / MMG.",
+        "specialista": "Gastroenterologo / medico di famiglia.",
         "serve_a": "Individuare e trattare l'infezione da H. pylori dove il rischio di tumore gastrico è elevato.",
         "svolgimento": "Test (respiro, feci o sangue) e trattamento se positivo; sorveglianza delle lesioni precancerose.",
         "durata": "Variabile per tipo di test.",
         "previene": "Alcune forme di tumore dello stomaco.",
-        "preparazione": "Dipende dal test (es. sospensione di alcuni farmaci per il breath test).",
+        "preparazione": "Dipende dal test (es. sospensione di alcuni farmaci per il test del respiro).",
         "focus": "Non attivo in Italia come programma; previsto solo dove l'incidenza è alta."
       },
       "fonte": "Consiglio UE 2022 (GU UE C 473 del 13 dicembre 2022)",
@@ -827,7 +827,7 @@
       "periodicita_minima": "una tantum (ciclo completo)",
       "descrizione_breve": "Recupero della vaccinazione anti-HPV per i giovani adulti non vaccinati.",
       "descrizione_lunga": {
-        "specialista": "MMG / centro vaccinale; per le donne, offerta attiva alla prima chiamata dello screening cervicale.",
+        "specialista": "Medico di famiglia / centro vaccinale; per le donne, offerta attiva alla prima chiamata dello screening cervicale.",
         "serve_a": "Prevenire i tumori HPV-correlati (cervice, altri genitali, cavo orale) e i condilomi.",
         "svolgimento": "Iniezione, ciclo di 3 dosi quando si inizia dai 15 anni in poi.",
         "durata": "Pochi minuti a dose.",
@@ -861,7 +861,7 @@
       "periodicita_minima": "in valutazione",
       "descrizione_breve": "Vaccino che protegge gli anziani dalle forme gravi da virus respiratorio sinciziale.",
       "descrizione_lunga": {
-        "specialista": "MMG / centro vaccinale.",
+        "specialista": "Medico di famiglia / centro vaccinale.",
         "serve_a": "Ridurre bronchiti e polmoniti gravi da VRS negli anziani e nei fragili.",
         "svolgimento": "Iniezione, in genere dose singola.",
         "durata": "Pochi minuti.",
@@ -895,7 +895,7 @@
       "periodicita_minima": "autopalpazione mensile",
       "descrizione_breve": "Conoscere il proprio seno per notare tempestivamente eventuali cambiamenti.",
       "descrizione_lunga": {
-        "specialista": "Autoesame a casa; in caso di dubbio, senologo o MMG.",
+        "specialista": "Autoesame a casa; in caso di dubbio, senologo o medico di famiglia.",
         "serve_a": "Familiarizzare con l'aspetto normale del seno e cogliere cambiamenti da approfondire.",
         "svolgimento": "Osservazione allo specchio e palpazione con i polpastrelli, a rotazione, in piedi e distese.",
         "durata": "Pochi minuti.",
@@ -948,7 +948,7 @@
       "nota_regionale": null,
       "note": "Nessun programma di screening organizzato; AIRC lo consiglia già dall'adolescenza.",
       "area": "autoascolto",
-      "nome_breve": "Autopalpazione testicoli",
+      "nome_breve": "Autopalpazione dei testicoli",
       "ritmo_breve": "ogni mese",
       "mesi": [
         {
@@ -1004,7 +1004,7 @@
       "id": "S01",
       "categoria": "screening",
       "nome": "Screening epatite C (HCV) per coorte di nascita",
-      "riguarda_se": "Nato tra il 1969 e il 1989 e mai testato/trattato per HCV; inoltre soggetti seguiti dai SerD e persone detenute (qualsiasi anno).",
+      "riguarda_se": "Nato tra il 1969 e il 1989 e mai testato/trattato per HCV; inoltre persone seguite dai servizi per le dipendenze (SerD) e persone detenute (qualsiasi anno).",
       "tipo_offerta": "I",
       "livello_evidenza": "forte",
       "periodicita_consigliata": "una tantum",
@@ -1080,7 +1080,7 @@
         "durata": "Variabile.",
         "previene": "Diagnosi tardiva nei soggetti ad alto rischio.",
         "preparazione": "Raccogliere la storia familiare oncologica.",
-        "focus": "Dal 30 ottobre 2026 i LEA prevedono un programma per le familiari di persone con variante BRCA1 o BRCA2: prima il test, poi la sorveglianza se positivo."
+        "focus": "Dal 30 ottobre 2026 i livelli essenziali di assistenza (LEA) prevedono un programma per le familiari di persone con variante BRCA1 o BRCA2: prima il test, poi la sorveglianza se positivo."
       },
       "fonte": "AIRC - Nuovi LEA: cosa cambia per l'oncologia (DPCM 7 agosto 2026)",
       "url_fonte": "https://www.airc.it/news/nuovi-lea-cosa-cambia-oncologia",
@@ -1104,7 +1104,7 @@
       "periodicita_minima": "secondo il piano di cura",
       "descrizione_breve": "Chi ha il diabete ha vaccinazioni e controlli dedicati.",
       "descrizione_lunga": {
-        "specialista": "Diabetologo / MMG.",
+        "specialista": "Diabetologo / medico di famiglia.",
         "serve_a": "Ridurre infezioni e complicanze.",
         "svolgimento": "Vaccinazioni consigliate e gratuite (tra cui influenza, pneumococco, Herpes Zoster, epatite B) e controlli metabolici e delle complicanze più ravvicinati.",
         "durata": "Variabile.",
@@ -1127,14 +1127,14 @@
       "id": "S05",
       "categoria": "vaccino",
       "nome": "Condizioni di rischio: offerta vaccinale ampliata",
-      "riguarda_se": "Patologie croniche (cardiovascolari, respiratorie come BPCO, epatiche, renali), immunodepressione, asplenia o altre condizioni previste dal calendario vaccinale.",
+      "riguarda_se": "Patologie croniche (cardiovascolari, respiratorie come BPCO, epatiche, renali), difese immunitarie basse, assenza della milza o altre condizioni previste dal calendario vaccinale.",
       "tipo_offerta": "I",
       "livello_evidenza": "forte",
       "periodicita_consigliata": "secondo il calendario vaccinale",
       "periodicita_minima": "secondo il calendario vaccinale",
       "descrizione_breve": "Alcune patologie danno diritto a vaccinazioni gratuite aggiuntive.",
       "descrizione_lunga": {
-        "specialista": "MMG / specialista di riferimento.",
+        "specialista": "Medico di famiglia / specialista di riferimento.",
         "serve_a": "Proteggere i soggetti più fragili dalle complicanze delle malattie infettive.",
         "svolgimento": "Offerta vaccinale ampliata e gratuita (es. epatite B, pneumococco, influenza, COVID-19, Herpes Zoster).",
         "durata": "Variabile.",
@@ -1164,7 +1164,7 @@
       "periodicita_minima": "su indicazione del medico",
       "descrizione_breve": "Valutazione della salute dell'osso (MOC) su indicazione.",
       "descrizione_lunga": {
-        "specialista": "MMG / specialista; MOC eseguita in radiologia.",
+        "specialista": "Medico di famiglia / specialista; MOC eseguita in radiologia.",
         "serve_a": "Individuare osteopenia e osteoporosi prima delle fratture.",
         "svolgimento": "Densitometria ossea (MOC), esame rapido e indolore.",
         "durata": "Circa 10-20 minuti.",
@@ -1194,7 +1194,7 @@
       "periodicita_minima": "dopo una possibile esposizione",
       "descrizione_breve": "Test per clamidia, gonorrea, sifilide e altre infezioni sessualmente trasmesse.",
       "descrizione_lunga": {
-        "specialista": "MMG, consultori, centri IST/malattie infettive.",
+        "specialista": "Medico di famiglia, consultori, centri IST/malattie infettive.",
         "serve_a": "Diagnosticare e trattare precocemente le IST, spesso asintomatiche, evitando complicanze (anche sulla fertilità).",
         "svolgimento": "Tampone e/o prelievo di sangue a seconda dell'infezione; rispettare i tempi di incubazione del test.",
         "durata": "Pochi minuti.",
@@ -1230,7 +1230,7 @@
       "periodicita_minima": "su indicazione del medico",
       "descrizione_breve": "Test per l'epatite B nelle persone a maggior rischio di infezione.",
       "descrizione_lunga": {
-        "specialista": "MMG, centri malattie infettive.",
+        "specialista": "Medico di famiglia, centri malattie infettive.",
         "serve_a": "Individuare l'infezione da HBV (spesso silente) e proteggere partner/conviventi; chi non è immune può vaccinarsi.",
         "svolgimento": "Prelievo di sangue (HBsAg ed eventuali altri marcatori).",
         "durata": "Pochi minuti.",
@@ -1256,33 +1256,33 @@
     "url_fonte": "https://choosingwiselyitaly.org/raccomandazione-prof/non-prescrivere-esami-di-routine-senza-una-precisa-ipotesi-diagnostica/",
     "voci": [
       {
-        "nome": "Marcatori tumorali nel sangue come screening (es. CA-125, PSA di massa indiscriminato, alfafetoproteina/beta-HCG)",
-        "perche": "Negli asintomatici senza rischio danno molti falsi positivi e sovradiagnosi; non anticipano utilmente la diagnosi.",
-        "eccezione": "Uso mirato su indicazione clinica o follow-up."
+        "nome": "Marcatori tumorali nel sangue per cercare un tumore senza sintomi (come CA-125, alfafetoproteina o PSA fatto a tutti)",
+        "perche": "In chi non ha sintomi né rischi particolari danno molti falsi allarmi e diagnosi di tumori che non avrebbero dato problemi; non anticipano in modo utile la diagnosi.",
+        "eccezione": "Quando li chiede il medico per un motivo preciso, o nei controlli dopo una cura."
       },
       {
-        "nome": "Dosaggio di routine della funzione tiroidea (TSH) in adulti asintomatici",
-        "perche": "In assenza di sintomi o fattori di rischio non ci sono prove sufficienti a favore di uno screening generale.",
+        "nome": "Esame della tiroide (TSH) di routine, senza sintomi",
+        "perche": "Senza sintomi o fattori di rischio non ci sono prove sufficienti per consigliarlo a tutti.",
         "eccezione": "Sintomi, gravidanza, fattori di rischio specifici."
       },
       {
-        "nome": "Imaging total-body ed ecografie 'di controllo' generalizzate senza quesito clinico",
-        "perche": "Alta probabilità di reperti incidentali che generano esami e ansia senza beneficio.",
-        "eccezione": "Quesito clinico definito."
+        "nome": "Esami per immagini di tutto il corpo ed ecografie 'di controllo', senza un motivo preciso",
+        "perche": "È facile trovare piccole anomalie senza importanza, che portano ad altri esami e ansia senza beneficio.",
+        "eccezione": "Quando c'è un dubbio preciso da chiarire."
       },
       {
-        "nome": "ECG ed ecocardiogramma di routine in adulti asintomatici a basso rischio",
-        "perche": "I check-up cardiologici strumentali in chi non ha sintomi né fattori di rischio non hanno ridotto infarti e ictus e possono dare falsi allarmi.",
+        "nome": "Elettrocardiogramma ed ecocardiogramma di routine, senza sintomi e con rischio basso",
+        "perche": "I controlli strumentali del cuore in chi non ha sintomi né fattori di rischio non hanno ridotto infarti e ictus e possono dare falsi allarmi.",
         "eccezione": "Idoneità sportiva agonistica, sintomi, rischio elevato."
       },
       {
-        "nome": "Rx torace come screening del tumore del polmone",
-        "perche": "Negli studi non ha ridotto la mortalità; per i forti fumatori lo strumento è la TC a bassa dose (B07), non l'Rx.",
-        "eccezione": "Indicazione clinica specifica."
+        "nome": "Radiografia del torace per cercare il tumore del polmone",
+        "perche": "Negli studi non ha ridotto la mortalità; per i forti fumatori lo strumento è la TAC a bassa dose (B07), non la radiografia.",
+        "eccezione": "Quando la chiede il medico per un motivo preciso."
       },
       {
-        "nome": "Pacchetti 'check-up completo' periodici non mirati",
-        "perche": "Molti test insieme aumentano falsi positivi e cascate diagnostiche senza beneficio dimostrato.",
+        "nome": "Pacchetti di 'check-up completo' periodici, non mirati",
+        "perche": "Molti test insieme aumentano i falsi allarmi e gli esami a catena, senza un beneficio dimostrato.",
         "eccezione": "Percorsi personalizzati definiti col medico."
       }
     ],

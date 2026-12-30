@@ -13,7 +13,7 @@ function rigaDocumento(d, sotto, quando) {
 // "Altri N": gli elenchi lunghi mostrano i primi (R8); quelli chiesti per intero si ricordano finché l'app è aperta
 const elenchiInteri = new Set();
 function accorcia(nome, elenco, primi) {
-  if (elenco.length <= primi) return [elenco, null];
+  if (elenco.length <= primi + 1) return [elenco, null];
   const aperto = elenchiInteri.has(nome);
   return [aperto ? elenco : elenco.slice(0, primi), el('button.btn.piatto.altri', { type: 'button', id: 'altri-' + nome, testo: aperto ? 'Mostra meno' : 'Altri ' + (elenco.length - primi),
     onclick: () => { aperto ? elenchiInteri.delete(nome) : elenchiInteri.add(nome); disegna(); } })];
@@ -113,7 +113,7 @@ function eliminaCartella(propria) {
   };
   if (!dentro.length) { elimina(); return; }
   const scelta = sceltaCartella('', { senza: propria.id });
-  const f = foglio('Elimina la cartella', el('p', { testo: dentro.length === 1 ? 'Dove va il documento che contiene?' : `Dove vanno i ${dentro.length} documenti che contiene?` }),
+  const f = foglio('Elimina la cartella', el('p', { testo: dentro.length === 1 ? 'Contiene 1 documento: dove va?' : `Contiene ${dentro.length} documenti: dove vanno?` }),
     scelta.nodo(), el('button.btn.principale.largo', { type: 'button', testo: 'Sposta ed elimina', onclick: () => { const altrove = scelta.leggi(); if (altrove) dopoIlFoglio(f, () => elimina(altrove)); } }));
 }
 // Chiude il foglio e aspetta che abbia restituito il suo passo di cronologia, prima di cambiare schermata.
@@ -163,12 +163,17 @@ function nuovoDocumento({ voce, data, titolo, cartella } = {}) {
 }
 
 function foglioDocumento(documento, nuovo, fuoco) {
-  let allegato = null, tipo = documento.tipo in TIPI ? documento.tipo : 'altro', proposto = nuovo ? documento.titolo : null;
+  let allegato = null, tipo = documento.tipo in TIPI ? documento.tipo : 'altro', proposto = { testo: nuovo ? documento.titolo : null, daFile: false };
   const titolo = el('input.casella', { id: 'doc-titolo', maxlength: 80, autocomplete: 'off', placeholder: 'Per esempio: Mammografia', value: documento.titolo });
   const data = el('input.casella.mono', { id: 'doc-data', type: 'date', value: documento.data, onchange: () => { if (dataValida(data.value)) cartella.anno(data.value.slice(0, 4)); } });
   const nota = el('textarea.casella', { id: 'doc-nota', maxlength: 1000, rows: 3 });
   nota.value = documento.nota || '';
-  const proponi = nome => { if (!titolo.value.trim() || titolo.value === proposto) { titolo.value = proposto = nome.slice(0, 80); } };   // ciò che si è scritto a mano non si tocca
+  // ciò che si è scritto a mano non si tocca, e il nome di un file non prende il posto di quello di un consiglio
+  const proponi = (nome, daFile) => {
+    if (titolo.value.trim() && (titolo.value !== proposto.testo || (daFile && !proposto.daFile))) return;
+    proposto = { testo: nome.slice(0, 80), daFile };
+    titolo.value = proposto.testo;
+  };
 
   const errore = el('p.errore', { id: 'errore-documento', role: 'alert' }), scelto = el('p.mono.scelto', { role: 'status', hidden: true });
   const prendi = async come => {
@@ -179,7 +184,7 @@ function foglioDocumento(documento, nuovo, fuoco) {
     scelto.hidden = false;
     scelto.textContent = `${come === 'foto' ? 'Foto pronta' : preso.nome} - ${inMega(preso.blob.size)}`;
     for (const b of fonti.children) b.setAttribute('aria-pressed', String(b.id === 'prendi-' + come));
-    if (come === 'file') proponi(preso.nome.replace(/\.[^.]*$/, '').replace(/_+/g, ' ').trim());   // una foto appena fatta ha un nome che non dice nulla
+    if (come === 'file') proponi(preso.nome.replace(/\.[^.]*$/, '').replace(/_+/g, ' ').trim(), true);   // una foto appena fatta ha un nome che non dice nulla
   };
   const fonti = el('div.fonti', {}, [['foto', 'Foto', 'foto'], ['file', 'File', 'referto']].map(([come, testo, disegno]) =>
     el('button.btn', { type: 'button', id: 'prendi-' + come, 'aria-pressed': 'false', onclick: () => prendi(come) }, icona(disegno), testo)));
@@ -191,7 +196,7 @@ function foglioDocumento(documento, nuovo, fuoco) {
     const c = consiglioDi(id);
     if (!c) return;
     cartella.metti(c.area);
-    if (nuovo) proponi(c.nome_breve);
+    if (nuovo) proponi(c.nome_breve, false);
   });
 
   const manda = el('button.btn.principale.largo', { type: 'submit', testo: 'Salva' });
@@ -224,7 +229,7 @@ function foglioDocumento(documento, nuovo, fuoco) {
 
 // Un documento con un consiglio di solito dice che il controllo è stato fatto: si propone di segnarlo, senza farlo da soli.
 function dopoIlDocumento({ voce, data }) {
-  if (!voce || data > giorno() || D.fatti.some(f => f.voce === voce && f.data === data)) { avviso('Documento salvato'); return; }
+  if (!voce || !siSegna(consiglioDi(voce)) || data > giorno() || D.fatti.some(f => f.voce === voce && f.data === data)) { avviso('Documento salvato'); return; }
   avviso('Documento salvato', { azione: { testo: 'Segna fatto', fai: () => {
     metti('fatti', { voce, data, nota: '' });
     const riuscito = salva();

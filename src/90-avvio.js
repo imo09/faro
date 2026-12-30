@@ -25,7 +25,9 @@ const VISTE = {
 };
 // Un indirizzo che non porta a nulla (un documento eliminato, un consiglio che non c'è più) riporta alla casa.
 const percorso = () => {
-  const [nome, chiave] = location.hash.slice(1).split('/').map(decodeURIComponent), v = VISTE[nome];
+  let pezzi = [''];
+  try { pezzi = location.hash.slice(1).split('/').map(decodeURIComponent); } catch (e) { /* indirizzo scritto male */ }
+  const [nome, chiave] = pezzi, v = Object.hasOwn(VISTE, nome) && VISTE[nome];
   return v && (!v.esiste || v.esiste(chiave)) ? [nome, chiave] : ['', undefined];
 };
 
@@ -51,7 +53,7 @@ function disegna() {
   const t = document.getElementById('titolo');
   t.textContent = titolo;
   t.classList.toggle('nome-app', !!basso);
-  document.title = nome === '' ? titolo : titolo + ' - {{NOME}}';
+  document.title = nome === '' || typeof scritto === 'function' ? '{{NOME}}' : titolo + ' - {{NOME}}';   // il nome di un esame o di un documento non finisce nella cronologia del browser
   document.getElementById('indietro').hidden = !!basso;
   navigazione(!inizio && basso && nome);
   document.getElementById('ingranaggio').hidden = nome === 'impostazioni' || nome === 'guida';   // dove non porterebbe altrove non c'è
@@ -79,6 +81,8 @@ function rotta() {
   const voce = nome === 'guida' && chiave && document.getElementById('guida-' + chiave);
   if (voce) voce.scrollIntoView(); else scrollTo(0, 0);
 }
+// Dopo un cambio di schermata il fuoco va sul titolo: chi usa la tastiera o un lettore di schermo riparte da lì
+function fuocoSulTitolo() { const t = document.getElementById('titolo'); t.tabIndex = -1; t.focus({ preventScroll: true }); }
 
 // Ogni passo dentro l'app porta il suo numero: "Indietro" in barra torna di un passo solo se quel passo esiste,
 // altrimenti porta alla schermata principale. Mai fuori dall'app.
@@ -98,7 +102,7 @@ function indietro(evento) {
 function parti() {
   applicaPreferenze();
   passo = history.state.passo;
-  addEventListener('hashchange', () => { segnaPasso(); rotta(); });
+  addEventListener('hashchange', () => { segnaPasso(); rotta(); if (document.activeElement === document.body) fuocoSulTitolo(); });
   document.getElementById('indietro').addEventListener('click', indietro);
   rotta();
   chiediProtezione();
@@ -121,7 +125,6 @@ function recupero({ grezzo, daParte, piuNuovi }) {
     if (adesso.esito === 'ok') D = adesso.dati; else {
       D = datiNuovi();
       salva();
-      try { localStorage.setItem(FILE_FERMI, giorno()); } catch (e) { /* vale comunque la copia messa da parte */ }
     }
     parti();
   };

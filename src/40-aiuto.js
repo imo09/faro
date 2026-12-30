@@ -29,7 +29,7 @@ const AIUTO = {
     titolo: 'Sesso alla nascita',
     breve: 'Alcuni consigli dipendono dal corpo, per esempio la mammografia. Con Entrambi si vedono tutti.',
     opzioni: 'Femminile e Maschile: i consigli dell\'uno o dell\'altro percorso, più quelli comuni. Entrambi: tutti e due i percorsi insieme.',
-    esempio: 'Con Entrambi, l\'autoascolto del mese comprende seno, testicoli e pelle.'
+    esempio: 'Con Entrambi, l\'autoascolto del mese comprende seno, pelle e, fino a 40 anni, testicoli.'
   },
   casa: {
     titolo: 'Quadro e Rotta',
@@ -196,7 +196,7 @@ const AIUTO = {
     titolo: 'Promemoria sul telefono',
     breve: 'Una notifica quando si avvicina una tappa, anche se {{NOME}} è chiusa. Non dice mai di quale esame si tratta.',
     serve: 'Avere il tempo di prenotare con calma.',
-    come: 'Escono dal telefono solo le date in cui avvisare e l\'indirizzo tecnico che il browser usa per le notifiche. Non escono il nome dell\'esame, il profilo o i documenti. Quale tappa è, lo vedi aprendo {{NOME}}.',
+    come: 'Escono dal telefono solo le date in cui avvisare e l\'indirizzo tecnico che il browser usa per le notifiche. Non escono il nome dell\'esame, il profilo o i documenti. Quale tappa è, lo vedi aprendo {{NOME}}. Se Dopo una visita è acceso, arriva una notifica anche per il referto.',
     attenzione: 'Le notifiche dipendono dal telefono: possono arrivare con qualche ora di ritardo. Spegnendole, le date si cancellano dal servizio.'
   },
   anticipo: {
@@ -207,7 +207,7 @@ const AIUTO = {
   dopoVisita: {
     titolo: 'Dopo una visita',
     breve: 'Una settimana dopo aver segnato una visita, {{NOME}} chiede se c\'è un referto da aggiungere.',
-    come: 'Lo chiede nella schermata principale e, se i promemoria sul telefono sono accesi, con una notifica. Se hai già aggiunto il documento non chiede nulla, e dopo due mesi smette.'
+    come: 'Lo chiede nella schermata principale, quando apri {{NOME}}. Se hai già aggiunto il documento non chiede nulla, e dopo due mesi smette.'
   },
 
   // ----- documenti -----
@@ -230,6 +230,6 @@ const AIUTO = {
     breve: 'Un PDF solo: in prima pagina i controlli segnati e l\'elenco dei documenti, poi i documenti scelti.',
     serve: 'Arrivare a una visita con ciò che serve in ordine, da mostrare, stampare o condividere.',
     come: 'Spunta i documenti e tocca Crea il PDF. Le foto occupano una pagina ciascuna, i PDF si uniscono pagina per pagina. Prima di condividerlo vedi quante pagine ha e che cosa contiene.',
-    attenzione: 'In prima pagina compaiono tutti i controlli segnati, con la data dell\'ultima volta; di te solo sesso ed età. Un PDF protetto da password non si può unire: viene condiviso o scaricato a parte. Il fascicolo si crea sul dispositivo ed esce solo se lo condividi.'
+    attenzione: 'In prima pagina, se resta la spunta su Controlli segnati, compaiono tutti, con la data dell\'ultima volta; di te solo sesso ed età. Un PDF protetto da password non si può unire: viene condiviso o scaricato a parte. Il fascicolo si crea sul dispositivo ed esce solo se lo condividi.'
   }
 };

@@ -49,6 +49,8 @@ function valePer(c, profilo, data = giorno()) {
     && (profilo.sesso === 'E' || c.sesso_target === 'tutti' || c.sesso_target === profilo.sesso);
 }
 function consigliPer(profilo, gruppo) { return tuttiIConsigli().filter(c => valePer(c, profilo) && (!gruppo || gruppoDi(c) === gruppo)); }
+// Si segna solo ciò che oggi è offerto ed è un esame: segnare una situazione direbbe qualcosa sulla salute di chi legge.
+const siSegna = c => (gruppoDi(c) === 'situazioni' ? ['screening', 'controllo'].includes(c.categoria) : gruppoDi(c) !== 'valutazione');
 // i consigli che si contano e si segnano nel tempo: ritmi e tappe
 const daSegnarePer = profilo => consigliPer(profilo).filter(c => ['ritmi', 'tappe'].includes(gruppoDi(c)));
 
@@ -64,13 +66,29 @@ function mesiDi(c, profilo, data = giorno()) {
 // ultimoDi(fatti, 'A03') -> la volta più recente, o undefined
 function ultimoDi(fatti, voce) { return fatti.filter(f => f.voce === voce).reduce((a, f) => (!a || f.data > a.data ? f : a), undefined); }
 
+// prossimaDi(...) -> la data della prossima volta, o null. Se con gli anni il ritmo si fa più stretto non si applica all'indietro: vale la data
+// che si vedeva prima oppure un ritmo nuovo contato dall'inizio della fascia, la prima delle due. Così nulla diventa "da riprendere" per un compleanno.
+function prossimaDi(c, profilo, ultima, oggi) {
+  const mesi = mesiDi(c, profilo, oggi), prima = mesiDi(c, profilo, ultima);
+  if (!mesi) return null;
+  if (!prima || prima <= mesi) return piuMesi(ultima, mesi);
+  let anno = +oggi.slice(0, 4);
+  while (mesiDi(c, profilo, anno - 1 + '-01-01') === mesi) anno--;
+  return [piuMesi(ultima, prima), piuMesi(anno + '-01-01', mesi)].sort()[0];
+}
+
+// ritmoDi(consiglio, profilo) -> il ritmo in poche parole; se cambia con l'età, quello dell'età di adesso
+function ritmoDi(c, profilo) {
+  const mesi = profilo && (c.mesi || []).length > 1 && mesiDi(c, profilo);
+  return !mesi || mesi % 12 ? c.ritmo_breve : mesi === 12 ? 'ogni anno' : `ogni ${mesi / 12} anni`;
+}
+
 // situazioneDi(consiglio, profilo, fatti, oggi) -> { stato, ultima, prossima }. Le date possono mancare (null).
 function situazioneDi(c, profilo, fatti, oggi = giorno()) {
   const fatto = ultimoDi(fatti, c.id), ultima = fatto ? fatto.data : null;
   if (c.asse === 'C') return { stato: ultima && ultima.slice(0, 7) === oggi.slice(0, 7) ? 'fatto' : 'quando', ultima, prossima: null };
   if (!ultima) return { stato: 'segnare', ultima, prossima: null };
-  const mesi = mesiDi(c, profilo, ultima > oggi ? ultima : oggi);
-  let prossima = mesi ? piuMesi(ultima, mesi) : null;
+  let prossima = prossimaDi(c, profilo, ultima, ultima > oggi ? ultima : oggi);
   if (prossima && c.eta_max && etaDi(profilo, prossima) > c.eta_max) prossima = null;   // la fascia d'età finisce prima: nessuna tappa
   if (!prossima) return { stato: 'regola', ultima, prossima };
   return { stato: prossima < oggi ? 'riprendere' : prossima < piuMesi(oggi, 3) ? 'presto' : 'regola', ultima, prossima };

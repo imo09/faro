@@ -169,7 +169,7 @@ giri('casa', async ({ t, p, contesto, largo, alto, immagine }) => {
   });
 
   await t.test('"Hai il referto?": Aggiungi passa i dati giusti; "No, grazie" non lo chiede più, e si annulla', async () => {
-    assert.match(await testo(p, '#vista'), /Hai il referto di Visita della pelle\?/);
+    assert.match(await testo(p, '#vista'), /Visita della pelle: hai il referto\?/);
     const passati = await p.evaluate(() => { let visti; nuovoDocumento = d => { visti = d; }; document.getElementById('referto-si').click(); return visti; });
     assert.deepEqual(passati, { voce: 'A06', data: giorniFa(20), titolo: 'Visita della pelle', cartella: 'pelle' });
     await p.click('#referto-no');
@@ -204,12 +204,12 @@ giri('casa', async ({ t, p, contesto, largo, alto, immagine }) => {
   await t.test('primo avvio: invito a segnare, trattini al posto degli zeri, anche nella rotta', async () => {
     await p.evaluate(() => { D.fatti = []; D.documenti = []; salva(); disegna(); });
     assert.deepEqual(await p.evaluate(() => [...document.querySelectorAll('.quadrato .cifra')].map(e => e.textContent)), ['-', '-', '-', '12']);
-    assert.match(await testo(p, '#vista'), /Parti da qui Segna quello che hai già fatto .* Vedi i 12 consigli .* Aggiungi il primo con il \+ 0/);
+    assert.match(await testo(p, '#vista'), /Parti da qui Segna quello che hai già fatto .* Vedi i consigli \(12\) .* Aggiungi il primo con il \+ 0/);
     assert.equal(await p.$('#autoascolto-fatto'), null);
     await immagine('casa-vuota');
     await guarda(p, 'casa vuota');
     await p.click('#casa-rotta');
-    assert.match(await testo(p, '#vista'), /Vedi i 12 consigli/);
+    assert.match(await testo(p, '#vista'), /Vedi i consigli \(12\)/);
     await guarda(p, 'rotta vuota');
     await p.click('.parti .btn');
     await finche(p, () => location.hash === '#consigli');
@@ -303,7 +303,7 @@ giri('consigli', async ({ t, p, contesto, largo, alto, immagine }) => {
     await p.fill('#segna-quando', giorniFa(-3));
     assert.equal(await p.isVisible('.prossima'), false);
     await p.click('#segna-conferma');
-    assert.match(await testo(p, 'dialog .errore'), /fino a oggi/);
+    assert.match(await testo(p, 'dialog .errore'), /fra la nascita e oggi/);
     await guarda(p, 'segna fatto con l\'avviso');
     await p.fill('#segna-quando', fa(1));
     assert.match(await prossima(), new RegExp(`${+fa(1).slice(0, 4) + 2}$`));
@@ -314,8 +314,17 @@ giri('consigli', async ({ t, p, contesto, largo, alto, immagine }) => {
     const messo = (await salvati(p)).fatti.find(f => f.nota === 'Tutto bene');
     assert.deepEqual([messo.voce, messo.data, (await p.evaluate(() => location.hash))], ['B03', fa(1), '#scheda/B03']);
     assert.match(await testo(p, '#vista'), /in regola/);
-    await annulla(p);
+    // lo stesso giorno non si segna due volte
+    await p.evaluate(() => segnaFatto('B03')); await finestraAperta(p);
+    await p.fill('#segna-quando', fa(1));
+    await p.click('#segna-conferma'); await finestraChiusa(p);
+    assert.deepEqual((await salvati(p)).fatti.filter(f => f.voce === 'B03' && f.data === fa(1)).map(f => f.nota), ['Tutto bene']);
+    await svuotaAvvisi(p);
+    await p.evaluate(id => { togli('fatti', id); salva(); disegna(); }, messo.id);
     assert.equal((await salvati(p)).fatti.length, 9);
+    // un indirizzo scritto male porta alla casa, e poi si torna qui
+    for (const storto of ['%E0', '100%', 'constructor']) { await p.evaluate(h => { location.hash = h; }, storto); await finche(p, h => location.hash === '#' + h && !!document.querySelector('#vista .segmenti, #vista .griglia'), storto); }
+    await vai(p, 'scheda/B03');
   });
 
   await t.test('segna fatto con il referto: prima il documento, poi la data; se non si salva il foglio resta aperto; Annulla toglie tutti e due', async () => {

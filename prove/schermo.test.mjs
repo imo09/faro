@@ -14,6 +14,9 @@ test('i file pronti da pubblicare sono la build dei sorgenti di adesso', () => {
   for (const f of ['index.html', 'sw.js', 'manifest.webmanifest']) assert.equal(leggi(f), costruito(f), f + ': rifai la build con node build.mjs');
 });
 
+// di ciò che è spento in versione.json la Guida non parla
+const SPENTE = ['dropbox', 'chiVede', 'riprendi', 'dropboxAuto', 'soloWifi', 'promemoria', 'anticipo'];
+
 giri('dotazione comune', async ({ t, p, contesto, ascolta, largo, alto, tema, schema, immagine }) => {
   const altro = tema === 'chiaro' ? 'scuro' : 'chiaro';
   const dati = () => p.evaluate(() => JSON.stringify(D));
@@ -58,6 +61,7 @@ giri('dotazione comune', async ({ t, p, contesto, ascolta, largo, alto, tema, sc
   });
 
   await t.test('ingranaggio vero in barra, unico accesso alle Impostazioni; tema a due tocchi; versione e firma in fondo', async () => {
+    await p.evaluate(() => { D.profilo = { anno: 1974, sesso: 'F', modificato: 1 }; salva(); disegna(); });   // durante le prime domande la barra non c'è: qui si è già risposto
     const aperte = await p.evaluate(() => document.querySelectorAll('.sezione[open]').length);
     const barra = await p.evaluate(() => {
       const legami = [...document.querySelectorAll('[href="#impostazioni"]')], g = legami[0], r = g.getBoundingClientRect(), n = document.getElementById('titolo').getBoundingClientRect();
@@ -156,7 +160,7 @@ giri('dotazione comune', async ({ t, p, contesto, ascolta, largo, alto, tema, sc
     assert.equal(g.testo.includes(AIUTO.avvio.breve), false, 'la frase appena letta nel riquadro non si ripete');
     delete g.testo;
     assert.deepEqual(g, { titolo: 'Guida', aperta: true, altreAperte: 0, ingranaggio: true, sottoLaBarra: true, paragrafi: ['Come funziona.', 'Opzioni.', 'Attenzione.'], primaRiga: 'Come funziona.' });
-    assert.equal(await p.locator('#vista details').count(), Object.keys(AIUTO).length);
+    assert.deepEqual(await p.evaluate(() => [...document.querySelectorAll('#vista details')].map(d => d.id.slice(6)).sort()), Object.keys(AIUTO).filter(n => !SPENTE.includes(n)).sort());
     await p.click('#guida-tema summary');
     assert.equal(await p.textContent('#guida-tema .sezione-corpo p'), AIUTO.tema.breve, 'aperta a mano, la voce comincia dalla frase breve');
     await p.click('#indietro');
@@ -365,7 +369,7 @@ giri('dotazione comune', async ({ t, p, contesto, ascolta, largo, alto, tema, sc
     nelFile.dati.imp.tema = altro;
     await importa(p, JSON.stringify(nelFile)); await finestraAperta(p);
     assert.deepEqual(await p.evaluate(() => [[...document.querySelectorAll('dialog .dato')].map(e => [...e.children].map(c => c.textContent)), [...document.querySelectorAll('dialog .azioni button')].map(b => b.textContent)]),
-      [[['File', 'copia.json'], ['Dentro', riassunto], ['Qui', riassunto], ['Porta di nuovo', 'nulla'], ['Solo qui', '0 date, 0 documenti']], ['Annulla', 'Sostituisci']]);
+      [[['File', 'copia.json'], ['Dentro', riassunto], ['Qui', riassunto], ['Novità', 'nulla'], ['Solo qui', '0 date, 0 documenti']], ['Annulla', 'Sostituisci']]);
     // pulsanti: su schermo stretto uno sotto l'altro a tutta larghezza, altrimenti su una riga
     const pulsanti = await p.evaluate(() => [...document.querySelectorAll('dialog .azioni button')].map(b => { const r = b.getBoundingClientRect(); return [Math.round(r.top), Math.round(r.left), Math.round(r.width)]; }));
     if (largo < 480) assert.deepEqual([new Set(pulsanti.map(b => b[0])).size, new Set(pulsanti.map(b => b[1])).size, new Set(pulsanti.map(b => b[2])).size], [2, 1, 1]);
@@ -547,6 +551,7 @@ giri('dotazione comune', async ({ t, p, contesto, ascolta, largo, alto, tema, sc
     assert.equal(await q.textContent('#striscia p'), 'Archivio negato: nulla resta salvato.');
     assert.deepEqual(await q.evaluate(() => [[...document.querySelectorAll('#striscia .azioni .btn')].map(b => b.textContent), document.getElementById('striscia').getBoundingClientRect().height <= 96]), [['Esporta', 'Riprova'], true]);
     await composta(q, 'archivio non disponibile');
+    await q.evaluate(() => { D.profilo = { anno: 1974, sesso: 'F', modificato: 1 }; disegna(); });
     await q.click('#ingranaggio');
     await q.click('#tema-' + altro);
     assert.equal(await temaDi(q), altro);

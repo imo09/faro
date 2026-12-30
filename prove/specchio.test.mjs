@@ -39,13 +39,19 @@ test('spostato a mano su Dropbox: l\'app lo segue; se sono cambiati tutti e due 
 });
 test('contenuto cambiato: vale chi l\'ha cambiato', () => {
   assert.deepEqual(nomi(piano({ documenti: [doc('a')], legami: L, remoti: [rem('r1', VIA, { hash: 'nuovo', size: 12 })], locali: new Map([['a', 10]]) })), ['scarica']);
-  const p = piano({ documenti: [doc('a')], legami: L, remoti: [rem('r1')], locali: new Map([['a', 15]]) });
+  const p = piano({ documenti: [doc('a', { file: { tipo: 'application/pdf', peso: 15 } })], legami: L, remoti: [rem('r1')], locali: new Map([['a', 15]]) });
   assert.deepEqual([p[0].fai, p[0].sopra], ['carica', true]);
+  // il documento dice che la versione buona pesa 10, come su Dropbox: qui c'è la vecchia, e non deve coprirla
+  assert.deepEqual(nomi(piano({ documenti: [doc('a')], legami: L, remoti: [rem('r1')], locali: new Map([['a', 15]]) })), ['scarica']);
 });
 test('eliminato nell\'app: si elimina su Dropbox; eliminato a mano su Dropbox: torna, i documenti non si perdono', () => {
   assert.deepEqual(nomi(piano({ eliminati: [{ id: 'a' }], legami: L, remoti: [rem('r1')] })), ['elimina']);
   assert.deepEqual(nomi(piano({ documenti: [doc('a')], eliminati: [{ id: 'a' }], legami: L, remoti: [rem('r1')], locali: new Map([['a', 10]]) })), [], 'ripreso con Annulla: non si tocca');
   assert.deepEqual(nomi(piano({ documenti: [doc('a')], legami: L, locali: new Map([['a', 10]]) })), ['carica']);
+});
+test('un titolo che finisce con un numero fra parentesi non fa rinominare il file a ogni giro', () => {
+  const via = VIA.replace('.pdf', ' (2).pdf');
+  assert.deepEqual(piano({ documenti: [doc('a', { titolo: 'Mammografia (2)' })], legami: { a: { id: 'r1', path: via, hash: 'h' } }, remoti: [rem('r1', via)], locali: new Map([['a', 10]]) }), []);
 });
 test('file messi a mano: si adottano solo foto e PDF', () => {
   assert.deepEqual(piano({ remoti: [rem('r1', '/Documenti/Visite/2024/cuore.pdf'), rem('r2', '/Documenti/appunti.docx')] }).map(a => a.remoto.id), ['r1']);

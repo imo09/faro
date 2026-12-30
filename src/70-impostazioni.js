@@ -4,7 +4,7 @@ const TEMI = [['auto', 'Automatico'], ['chiaro', 'Chiaro'], ['scuro', 'Scuro']];
 const AVVII = [['tempo', 'A tempo'], ['tocco', 'A tocco'], ['no', 'Spenta']];   // le tre scelte della Regola R1
 const TESTI = [['normale', 'Normale'], ['grande', 'Grande'], ['molto', 'Molto grande']];
 const ANTICIPI = { settimana: '1 settimana prima', mese: '1 mese prima', trimestre: '3 mesi prima' };
-const SESSI = { F: 'Donna', M: 'Uomo', E: 'Entrambi' };
+const SESSI = { F: 'Femminile', M: 'Maschile', E: 'Entrambi' };
 const nomeDi = (elenco, valore) => elenco.find(([v]) => v === valore)[1];
 
 // Dove si può sostenere faro. Finché è vuoto la riga nelle Impostazioni non compare: nella prima versione c'era un pulsante che non portava da nessuna parte.

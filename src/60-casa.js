@@ -16,7 +16,7 @@ function casaQuadro() {
     !D.fatti.length && partiDaQui(),
     el('div.griglia', {}, Object.keys(quadro).map(s => riquadroStato(s, quadro[s], s === acceso))),
     prossima && rigaConAzioni({ prima: tessera(prossima.consiglio.area, 'grande'), sopra: 'La prossima tappa', nome: prossima.consiglio.nome_breve,
-      sotto: meseBreve(prossima.data) + ' - ' + prossima.consiglio.ritmo_breve, href: '#scheda/' + prossima.consiglio.id },
+      sotto: meseBreve(prossima.data) + ' - ' + ritmoDi(prossima.consiglio, D.profilo), href: '#scheda/' + prossima.consiglio.id },
       el('button.btn', { type: 'button', id: 'segna-prossima', testo: 'Segna fatto', onclick: () => segnaFatto(prossima.consiglio.id) })),
     rigaReferto(),
     promemoriaCopia(),
@@ -42,7 +42,7 @@ function riquadroStato(stato, voci, acceso) {
 function partiDaQui() {
   return el('div.scheda.parti', {}, el('p.occhiello', { testo: 'Parti da qui' }), el('h2', { testo: 'Segna quello che hai già fatto' }),
     el('p.tenue', { testo: 'Con calma: il quadro si riempie da solo.' }),
-    el('a.btn.principale', { href: '#consigli', testo: `Vedi i ${daSegnarePer(D.profilo).length} consigli` }));
+    el('a.btn.principale', { href: '#consigli', testo: `Vedi i consigli (${daSegnarePer(D.profilo).length})` }));
 }
 
 // rigaConAzioni({ prima, sopra, nome, sotto, href | fai }, pulsanti...): a sinistra di che si tratta (si tocca per saperne di più), a destra che cosa si può fare
@@ -58,7 +58,7 @@ function rigaReferto() {
   const fatto = refertiAttesi(D.fatti, D.documenti).sort((a, b) => b.data.localeCompare(a.data))[0];
   if (!fatto) return null;
   const c = consiglioDi(fatto.voce);
-  return rigaConAzioni({ prima: tessera(c.area), nome: `Hai il ${nomeReferto(c)} di ${c.nome_breve}?`, sotto: el('span.mono', { testo: dataBreve(fatto.data) }), href: '#scheda/' + c.id },
+  return rigaConAzioni({ prima: tessera(c.area), nome: `${c.nome_breve}: hai il ${nomeReferto(c)}?`, sotto: el('span.mono', { testo: dataBreve(fatto.data) }), href: '#scheda/' + c.id },
     el('button.btn', { type: 'button', id: 'referto-no', testo: 'No, grazie', onclick: () => {
       metti('fatti', { ...fatto, senzaReferto: true });
       conAnnulla('Va bene così', () => metti('fatti', fatto));
@@ -70,7 +70,7 @@ function rigaReferto() {
 function rigaAutoascolto() {
   const gesti = consigliPer(D.profilo, 'autoascolto').map(c => puntoDi(c)), mancano = gesti.filter(g => g.stato !== 'fatto');
   if (!gesti.length) return null;
-  const parti = gesti.map(g => g.consiglio.nome_breve.replace(/^Auto\S+ (del |della )?/, '')).join(', ');   // "Autopalpazione del seno" -> "seno"
+  const parti = gesti.map(g => g.consiglio.nome_breve.replace(/^Auto\S+ (del |della |dei )?/, '')).join(', ');   // "Autopalpazione del seno" -> "seno"
   return rigaConAzioni({ prima: tessera('autoascolto'), nome: 'Autoascolto di ' + MESI[new Date().getMonth()], sotto: el('span.sotto', { testo: maiuscola(parti) }),
     fai: () => foglioConsigli('Autoascolto', gesti.map(rigaConsiglio)) },
     !mancano.length ? segnoStato('fatto') : el('button.btn', { type: 'button', id: 'autoascolto-fatto', testo: 'Fatto', onclick: () => {

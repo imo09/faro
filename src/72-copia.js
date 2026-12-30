@@ -96,14 +96,16 @@ function importa() {
   scelta.click();
 }
 
-function anteprima(nome, nuovi, file) {
+async function anteprima(nome, nuovi, file) {
+  // i file che qui mancano non possono entrare nella copia fatta prima di importare: si dice adesso, quando si può ancora scegliere
+  const ci = new Set(await idDeiFile()), miei = D.documenti.filter(d => d.file), persi = miei.filter(d => !ci.has(d.id)).length;
   const novita = novitaUnione(D, daImportare(D, nuovi)), conFile = nuovi.documenti.filter(d => d.file), senza = conFile.filter(d => !file[d.id]).length;
   const soloQui = lista => D[lista].filter(v => !nuovi[lista].some(n => n.id === v.id));
   const riga = (titolo, valore) => el('div.dato', {}, el('span', { testo: titolo }), el('span.mono', { testo: valore }));
   const scegli = sostituisci => () => { f.close(); applicaImportazione(nuovi, file, sostituisci); };
   const f = foglio('Importa una copia',
-    el('div.gruppo.anteprima', {}, riga('File', nome), riga('Dentro', riassuntoDati(nuovi)), senza > 0 && riga('Foto e PDF', `${conFile.length - senza} di ${conFile.length}`),
-      riga('Qui', riassuntoDati(D)), riga('Porta di nuovo', novita || 'nulla'), riga('Solo qui', riassuntoDati({ fatti: soloQui('fatti'), documenti: soloQui('documenti') }))),
+    el('div.gruppo.confronto', {}, riga('File', nome), riga('Dentro', riassuntoDati(nuovi)), senza > 0 && riga('Foto e PDF', `${conFile.length - senza} di ${conFile.length}`),
+      riga('Qui', riassuntoDati(D)), persi > 0 && riga('Foto e PDF qui', `${miei.length - persi} di ${miei.length}`), riga('Novità', novita || 'nulla'), riga('Solo qui', riassuntoDati({ fatti: soloQui('fatti'), documenti: soloQui('documenti') }))),
     el('div.campo-testa', {}, el('span.etichetta', { testo: novita ? 'Unisci o Sostituisci' : 'Sostituisci' }), info('importa')),
     el('div.azioni', {},
       el('button.btn', { type: 'button', testo: 'Annulla', onclick: () => f.close() }),
@@ -138,9 +140,10 @@ async function applicaImportazione(nuovi, file, sostituisci) {
     for (const nome of ['ultimaCopia', 'copiaRimandata']) if (!imp[nome]) delete imp[nome];
     // con Dropbox collegato la scelta deve valere anche là: ciò che resta fuori risulta eliminato, ciò che entra è la modifica più recente
     const adesso = Date.now(), pronti = { ...nuovi, imp };
-    if (collegato()) for (const nome of LISTE) {
-      pronti[nome] = nuovi[nome].map(v => ({ ...v, modificato: adesso }));
-      pronti.eliminati = [...pronti.eliminati, ...D[nome].filter(v => !nuovi[nome].some(n => n.id === v.id)).map(v => ({ id: v.id, modificato: adesso }))];
+    for (const nome of LISTE) {
+      if (collegato()) pronti[nome] = nuovi[nome].map(v => ({ ...v, modificato: adesso }));
+      const fuori = D[nome].filter(v => !nuovi[nome].some(n => n.id === v.id)).map(v => ({ id: v.id, modificato: adesso }));
+      pronti.eliminati = unisci(pronti.eliminati, fuori);   // così fra un giorno si liberano anche i loro file
     }
     return pronti;
   };
