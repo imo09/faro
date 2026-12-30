@@ -149,7 +149,7 @@ I mock che le mostrano si rigenerano da `docs/mock/` (vedi `docs/mock/LEGGIMI.md
 
 80. **Identità "quadro"** [deciso]: scelta fra sei proposte. Il nome sta in un quadrato di quattro lettere, due sopra e due sotto; il quadrato è anche la forma dei riquadri, delle tessere e del pulsante "+".
 81. **Marchio** [deciso]: ogni lettera occupa una cella quadrata uguale ed è allineata alle altre sui quattro lati. La "O" piena e accesa è l'elemento più evidente; le altre lettere sono a tratto più leggero.
-82. **Variante del marchio** [aperto]: la scelta è fra B1 (F, A ad arco, R maiuscole, tratto medio) e una revisione di A1 "dal cerchio" (f, a, r minuscole nate dal cerchio iscritto nella cella), in cui la "f" e la "r" vanno rese più armoniche. Prima di scegliere servono più versioni della revisione.
+82. **Variante del marchio** [deciso il 30/12/2026]: A7, minuscola "dal cerchio". "f" ad angolo tondo con la stanghetta che si ferma al centro del cerchio iscritto; "r" ad angolo tondo con in più l'asta dritta su tutto il lato sinistro; "a" ad anello con l'asta a destra; "O" piena; tratto 14 su cella 100. B1 e le revisioni da A3 ad A6 restano nei mock, se servisse ripensarci.
 83. **Nome scritto** [deciso, invariato]: in barra e nei testi resta "faro" minuscolo; le lettere grandi vivono solo nel marchio.
 84. **Colori** [proposto, nei mock]: un solo colore che si tocca, il giallo della "O".
 
@@ -200,3 +200,12 @@ I mock che le mostrano si rigenerano da `docs/mock/` (vedi `docs/mock/LEGGIMI.md
 101. **Consigli** [deciso]: due elenchi, per gruppo e per area, con un interruttore in alto come nei mock.
 102. **Dati e dispositivo** [deciso]: la scelta 45 diventa "i dati restano sul dispositivo; escono solo verso il Dropbox di chi usa l'app, se lo collega, e per i promemoria esce solo la data".
 
+### Scelte di realizzazione, versione 2.0.0
+
+103. **Dove sta la 1.0.0** [fatto]: non è su `main`; resta intera sul ramo `claude/funny-franklin-jiirjr`.
+104. **Archivio** [fatto]: i dati di testo stanno in localStorage, come nel guscio; foto e PDF in IndexedDB. Prima si scrive il file, poi il documento.
+105. **Copia di sicurezza** [fatto]: un solo file `.json` con dati, foto e PDF.
+106. **Consigli aggiornabili** [fatto, varia la scelta 94]: l'app li chiede al suo stesso sito, nel file `consigli.json`, e non a Cloudflare. Funziona da subito, senza account in più e senza un altro indirizzo a cui parlare. A Cloudflare restano promemoria e controllo dei link.
+107. **Parti spente** [fatto]: Dropbox e notifiche sono scritte e provate con servizi finti; si accendono scrivendo le chiavi in `versione.json`.
+108. **Pubblicazione** [fatto]: GitHub Pages pubblica la radice di `main`, quindi basta unire; non serve un'azione automatica.
+109. **Con "entrambi"** [fatto]: si vedono i consigli dei due e, se i ritmi sono diversi, vale il più largo.

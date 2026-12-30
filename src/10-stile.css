@@ -295,7 +295,8 @@ textarea.casella { min-height: 72px; padding: 10px 12px; resize: vertical; font:
 select.casella { appearance: none; }
 .dato { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 14px; }
 .dato > :first-child { width: 6em; flex: none; font-size: .875rem; color: var(--testo-2); }
-.dato > :last-child { flex: 1; min-width: 0; }
+.dato > :nth-child(2) { flex: 1; min-width: 0; }
+.dato > .i { flex: none; }
 .esterno { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--accento-testo); font-weight: 600; text-underline-offset: 3px; }
 .esterno .ic { width: 18px; height: 18px; }
 .recupero { padding: 20px; display: grid; gap: 12px; }

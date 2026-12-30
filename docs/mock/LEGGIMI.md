@@ -22,7 +22,8 @@ Il 30/12/2026 è stata scelta la proposta 5. Le pagine da A a G della tela ne ri
 3. **Schermate**: avvio e profilo, casa (vista Quadro e vista Rotta), consigli, documenti a cartelle, impostazioni, Dropbox, promemoria, guida, avvisi, dati illeggibili, primo avvio, situazioni, cosa non serve, copia di sicurezza, fonti, pagina del fascicolo.
 4. **Dropbox**: file in chiaro, con le stesse cartelle della sezione Documenti.
 5. **Per cambiare variante o spessore del marchio**: le due costanti `VAR` e `PESO` in cima alla parte "marchio" di `gen/q_base.py`.
-6. **Revisione di A1**: quattro versioni della "f" e della "r", da A3 ad A6, nella tavola "Marchio - revisione di A1" della pagina A. Le varianti si chiamano `cerchio-aperto`, `cerchio-spalla`, `cerchio-angolo` e `cerchio-croce`.
+6. **Marchio scelto**: A7, `cerchio-scelto`. Nasce da A5: la stanghetta della "f" si ferma al centro del cerchio e la "r" ha l'asta dritta su tutto il lato sinistro.
+7. **Alternative conservate**: B1 (`arco`) e le revisioni di A1, da A3 ad A6, nella tavola "Marchio - revisione di A1" della pagina A. Le varianti si chiamano `cerchio-aperto`, `cerchio-spalla`, `cerchio-angolo` e `cerchio-croce`.
 
 ## Cosa c'è qui
 

@@ -1,6 +1,6 @@
 # faro - istruzioni di sessione
 
-App di **nautargo**: prevenzione e archivio di documenti sanitari, per adulti 18+, mercato italiano. Si sta preparando la versione 2, che riparte dal guscio di fabbrica con l'identità "quadro".
+App di **nautargo**: prevenzione e archivio di documenti sanitari, per adulti 18+, mercato italiano. La versione 2 nasce dal guscio di fabbrica, con l'identità "quadro".
 
 ## Prima leggi
 
@@ -8,7 +8,7 @@ App di **nautargo**: prevenzione e archivio di documenti sanitari, per adulti 18
 2. `docs/da-fare.md`: piano di lavoro, punti ancora aperti, cose da fare di persona.
 3. `docs/mock/LEGGIMI.md`: i mock della versione 2 e come rigenerarli.
 4. Linee guida comuni: https://github.com/imo09/fabbrica, versione 0.5, file `linee-guida.md`, cartelle `guscio/` e `ricette/`.
-5. La 1.0.0 (`src/`, `scripts/`, `test/`, `package.json`) è archivio: serve per testi e database, non si corregge e non si pubblica. `docs/storico/` è superato.
+5. La 1.0.0 è archivio, sul ramo `claude/funny-franklin-jiirjr`: non si corregge e non si pubblica. `docs/storico/` è superato. Struttura e comandi della versione 2 sono in `README.md`.
 
 ## Come si lavora
 
