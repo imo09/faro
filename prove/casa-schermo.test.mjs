@@ -267,7 +267,9 @@ giri('consigli', async ({ t, p, contesto, largo, alto, immagine }) => {
     for (const parte of ['serve_a', 'svolgimento', 'preparazione', 'durata', 'previene', 'specialista']) assert.ok(v.includes(c.descrizione_lunga[parte]), parte);
     assert.ok(v.includes(c.nota_regionale), 'nota regionale');
     assert.deepEqual(await p.evaluate(() => { const a = document.querySelector('.fonte a'); return [a.getAttribute('href'), a.target, a.rel, document.querySelector('#vista a[href="#documento/d1"] .nome').textContent]; }), [c.url, '_blank', 'noopener noreferrer', 'Mammografia']);
-    assert.match(v, /Ultimo controllo: \d\d\/\d\d\/\d{4}/);
+    assert.match(v, /Ultimo controllo: \d\d\/\d\d\/\d{4}(?!,)/);
+    // chi non è stato letto sulla pagina lo dice
+    assert.deepEqual(await p.evaluate(() => ['pagina', 'estratto'].map(verifica => fonteDi({ ...consiglioDi('B03'), verifica }).textContent.includes('su estratti della pagina'))), [false, true]);
     await immagine('scheda');
     await guarda(p, 'scheda');
     await conTesto(p, 'molto', () => guarda(p, 'scheda, testo molto grande'));

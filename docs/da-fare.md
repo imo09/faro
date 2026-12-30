@@ -12,27 +12,32 @@ Situazione al 30/12/2026: la versione 2.0.0 è costruita. Le decisioni sono in `
 
 ## B. Database: da decidere o ricontrollare
 
-Il database 1.3 è verificato su estratti di ricerca, non sulle pagine aperte: ogni voce lo dichiara nel campo `verifica`.
+13 voci su 33 sono state lette sulla pagina della fonte. Le altre 20 sono confrontate con estratti di ricerca: lo dice il campo `verifica` e si legge nell'app, sotto la fonte.
 
-6. **Aprire le 24 pagine citate** e portare le voci a `"verifica": "pagina"`.
-7. **Mammografia**: lasciata a 50-69 anni con una nota. Da leggere il DPCM 7 agosto 2026 (Gazzetta n. 227 del 30/09/2026), che la porterebbe a 45-74.
-8. **Epatite C (S01)**: la proroga al 31/12/2027 ha per ora solo una fonte di stampa. Da ricontrollare quando esce il decreto.
-9. **Vista (A07)**: scegliere fra il documento pubblicato dall'Istituto Superiore di Sanità, usato ora, e il ritmo più stretto di IAPB.
-10. **Pressione (A03)**: "ogni anno dai 40" è una sintesi di due fonti.
-11. **Autoascolto**: il seno parte da 18 anni, mentre AIRC indica 20 o 25; quello della pelle è mensile per tutti.
+6. **Pagine da aprire a mano**: 8 siti non raggiunti, per le voci A03, A04, A05, A07, B07, B09, S02, S06, S07.
+7. **Voci aperte ma confermate solo in parte**: A08, A09, A11, B05, B06, B10, B11, C02, S01, S04, S08 e la sezione "Cosa non serve". Serve una pagina che riporti tutto: per i vaccini il testo del calendario 2026-2030, per i denti il PDF delle linee guida.
+8. **Mammografia**: a 50-69 anni, come la pagina del Ministero letta il 30/12/2026. Da leggere il DPCM 7 agosto 2026 (Gazzetta n. 227 del 30/09/2026), che la porterebbe a 45-74.
+9. **Epatite C (S01)**: la proroga al 31/12/2027 ha per ora solo una fonte di stampa. Da ricontrollare quando esce il decreto.
+10. **Vista (A07)**: scegliere fra il documento pubblicato dall'Istituto Superiore di Sanità, usato ora, e il ritmo più stretto di IAPB.
+11. **Pressione (A03)**: "ogni anno dai 40" è una sintesi di due fonti.
+12. **Autoesame della pelle (C03)**: resta mensile per tutti, con una frase che dice per chi vale di più. Da decidere se allargare il ritmo.
 
 ## C. Da decidere sull'app
 
-12. **Note mediche**: appunto del 22/12/2026, ancora da definire. Oggi c'è una nota per data segnata e una per documento.
-13. **Fascicolo**: la prima pagina elenca tutti i controlli segnati, compresi quelli più riservati, come il test HIV. Da decidere se poterne togliere qualcuno.
+13. **Note mediche**: appunto del 22/12/2026, ancora da definire. Oggi c'è una nota per data segnata e una per documento.
+14. **Fascicolo**: i controlli segnati si possono togliere tutti insieme. Da decidere se poterne togliere uno solo, come il test HIV.
+15. **Test HIV e vaccini MPR e varicella**: restano "da segnare" per tutti, anche per chi non ne ha bisogno.
+16. **PSA**: la voce non ha un'età minima.
+17. **Ritocchi**: "Che cosa previene" suona male con alcuni testi; "Aggiungi certificato" va su due righe a 360 pixel; con una "i" aperta, Indietro cambia schermata; ricollegando Dropbox si perdono le scelte su Wi-Fi e copia automatica.
+18. **Copie molto grandi**: oltre circa 500 MB la copia di sicurezza potrebbe non rileggersi. Non è provato.
 
 ## D. Dopo le chiavi
 
-14. **Dropbox**: prova con due dispositivi veri. Finora è provato con un servizio finto.
-15. **Notifiche**: prova con il servizio pubblicato e un telefono vero.
+19. **Dropbox**: prova con due dispositivi veri. Finora è provato con un servizio finto.
+20. **Notifiche**: prova con il servizio pubblicato e un telefono vero.
 
 ## E. Rimandato
 
-16. **Widget** per aggiungere subito un documento: serve l'app nativa.
-17. **App nativa Android**: dopo la versione web.
-18. **Più profili**: rimandati, come da scelta 24.
+21. **Widget** per aggiungere subito un documento: serve l'app nativa.
+22. **App nativa Android**: dopo la versione web.
+23. **Più profili**: rimandati, come da scelta 24.

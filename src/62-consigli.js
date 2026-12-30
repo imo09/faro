@@ -47,7 +47,7 @@ function piega(id, titolo, riassunto, ...contenuto) {
   return s;
 }
 const paragrafo = (titolo, testo) => testo && el('div', {}, el('h3.occhiello', { testo: titolo }), el('p', { testo: leggibile(testo) }));
-const fonteDi = v => el('div.fonte', {}, el('h3.occhiello', { testo: 'Fonte' }), collegamento(v.fonte, v.url_fonte), el('p.tenue', { testo: `Ultimo controllo: ${dataBreve(v.data_revisione)}` }));
+const fonteDi = v => el('div.fonte', {}, el('h3.occhiello', { testo: 'Fonte' }), collegamento(v.fonte, v.url_fonte), el('p.tenue', { testo: `Ultimo controllo: ${dataBreve(v.data_revisione)}${v.verifica === 'pagina' ? '' : ', su estratti della pagina'}` }));
 
 // conAnnulla('Data eliminata', () => ...): chiude una modifica. Salva, ridisegna e offre "Annulla"; se non si è salvato parla la striscia.
 function conAnnulla(testo, annulla) {

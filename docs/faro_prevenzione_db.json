@@ -44,7 +44,7 @@
       "estratto": "Dati confermati solo da estratti della pagina riportati da un motore di ricerca.",
       "da rileggere": "Fonte non riletta: vale la data di revisione precedente."
     },
-    "nota_verifica": "Al 30/12/2026 nessuna pagina è stata aperta, perché l'ambiente di lavoro non raggiungeva i siti delle fonti. Per tutte le 33 voci e per la sezione non_raccomandati_di_routine, età, ritmi e offerta sono stati confrontati con estratti di ricerca (verifica = estratto); i testi descrittivi (durata, preparazione) non sono stati ricontrollati uno per uno. Nessuna voce è rimasta da rileggere. I link vanno aperti prima del rilascio."
+    "nota_verifica": "Al 30/12/2026 sono state aperte 16 delle 24 pagine citate. Per 13 voci età, ritmo e offerta sono stati letti sulla pagina (verifica = pagina): A01, A02, A06, A10, B01, B02, B03, B04, B08, C01, C03, S03, S05. Per le altre 20 voci e per la sezione non_raccomandati_di_routine il confronto resta su estratti di ricerca (verifica = estratto): 9 voci hanno la pagina non raggiunta, le altre hanno una pagina che non riporta tutto quello che la voce dice. I testi descrittivi (durata, preparazione) non sono stati ricontrollati uno per uno."
   },
   "checks": [
     {
@@ -84,7 +84,7 @@
           "mesi": 120
         }
       ],
-      "verifica": "estratto"
+      "verifica": "pagina"
     },
     {
       "id": "A02",
@@ -123,7 +123,7 @@
           "mesi": 12
         }
       ],
-      "verifica": "estratto"
+      "verifica": "pagina"
     },
     {
       "id": "A03",
@@ -284,7 +284,7 @@
           "mesi": 24
         }
       ],
-      "verifica": "estratto"
+      "verifica": "pagina"
     },
     {
       "id": "A07",
@@ -450,7 +450,7 @@
       "ritmo_breve": "una volta, 2 dosi",
       "mesi": null,
       "una_volta": true,
-      "verifica": "estratto"
+      "verifica": "pagina"
     },
     {
       "id": "A11",
@@ -522,7 +522,7 @@
           "mesi": 36
         }
       ],
-      "verifica": "estratto"
+      "verifica": "pagina"
     },
     {
       "id": "B02",
@@ -561,7 +561,7 @@
           "mesi": 60
         }
       ],
-      "verifica": "estratto"
+      "verifica": "pagina"
     },
     {
       "id": "B03",
@@ -600,7 +600,7 @@
           "mesi": 24
         }
       ],
-      "verifica": "estratto"
+      "verifica": "pagina"
     },
     {
       "id": "B04",
@@ -639,7 +639,7 @@
           "mesi": 24
         }
       ],
-      "verifica": "estratto"
+      "verifica": "pagina"
     },
     {
       "id": "B05",
@@ -776,7 +776,7 @@
       "nome_breve": "PSA e prostata",
       "ritmo_breve": "in valutazione",
       "mesi": null,
-      "verifica": "estratto"
+      "verifica": "pagina"
     },
     {
       "id": "B09",
@@ -886,7 +886,7 @@
       "categoria": "consapevolezza",
       "nome": "Consapevolezza e autopalpazione del seno",
       "sesso_target": "F",
-      "eta_min": 18,
+      "eta_min": 25,
       "eta_max": null,
       "asse": "C",
       "tipo_offerta": "III",
@@ -907,18 +907,18 @@
       "url_fonte": "https://www.airc.it/cancro/prevenzione-tumore/prevenzione-donna/seno-autopalpazione-visita-senologica",
       "data_revisione": "2026-12-30",
       "nota_regionale": null,
-      "note": "È consapevolezza, non screening: da sola non ha dimostrato di ridurre la mortalità. AIRC indica l'inizio a 20 o 25 anni secondo la pagina.",
+      "note": "È consapevolezza, non screening: da sola non ha dimostrato di ridurre la mortalità. AIRC indica l'inizio a 25 anni.",
       "area": "autoascolto",
       "nome_breve": "Autopalpazione del seno",
       "ritmo_breve": "ogni mese",
       "mesi": [
         {
           "sesso": "F",
-          "da_eta": 18,
+          "da_eta": 25,
           "mesi": 1
         }
       ],
-      "verifica": "estratto"
+      "verifica": "pagina"
     },
     {
       "id": "C02",
@@ -979,7 +979,7 @@
         "durata": "Pochi minuti.",
         "previene": "Non è uno screening: aiuta a cogliere i cambiamenti da far valutare.",
         "preparazione": "Buona illuminazione; eventuale aiuto per le zone non visibili.",
-        "focus": "Regola ABCDE: Asimmetria, Bordi irregolari, Colore disomogeneo, Diametro oltre 6 mm, Evoluzione nel tempo."
+        "focus": "Regola ABCDE: Asimmetria, Bordi irregolari, Colore disomogeneo, Diametro oltre 6 mm, Evoluzione nel tempo. Il ritmo di ogni mese è pensato soprattutto per chi ha la pelle molto chiara o si è scottato spesso da piccolo; per gli altri basta un controllo ogni tanto."
       },
       "fonte": "AIRC - Anche la pelle va tenuta sott'occhio",
       "url_fonte": "https://www.airc.it/cancro/prevenzione-tumore/diagnosi-precoce/anche-la-pelle-va-tenuta-sottocchio",
@@ -996,7 +996,7 @@
           "mesi": 1
         }
       ],
-      "verifica": "estratto"
+      "verifica": "pagina"
     }
   ],
   "situazionali": [
@@ -1091,7 +1091,7 @@
       "nome_breve": "Familiarità seno e ovaio",
       "ritmo_breve": "personalizzato",
       "mesi": null,
-      "verifica": "estratto"
+      "verifica": "pagina"
     },
     {
       "id": "S04",
@@ -1151,7 +1151,7 @@
       "nome_breve": "Vaccini se a rischio",
       "ritmo_breve": "secondo il calendario",
       "mesi": null,
-      "verifica": "estratto"
+      "verifica": "pagina"
     },
     {
       "id": "S06",

@@ -209,3 +209,7 @@ I mock che le mostrano si rigenerano da `docs/mock/` (vedi `docs/mock/LEGGIMI.md
 107. **Parti spente** [fatto]: Dropbox e notifiche sono scritte e provate con servizi finti; si accendono scrivendo le chiavi in `versione.json`.
 108. **Pubblicazione** [fatto]: GitHub Pages pubblica la radice di `main`, quindi basta unire; non serve un'azione automatica.
 109. **Con "entrambi"** [fatto]: si vedono i consigli dei due e, se i ritmi sono diversi, vale il più largo.
+110. **Cambio di fascia d'età** [fatto]: un compleanno non rende scaduto un controllo; vale la data più vicina fra quella mostrata prima e il ritmo nuovo contato dall'inizio della fascia.
+111. **Fascicolo** [fatto]: la casella "Controlli segnati" decide se l'elenco dei controlli entra nel PDF; di partenza c'è.
+112. **Fonti** [fatto]: sotto ogni fonte si legge la data dell'ultimo controllo e, se la pagina non è stata letta per intero, "su estratti della pagina".
+113. **Autopalpazione del seno** [fatto]: parte da 25 anni, come la pagina AIRC citata; prima partiva da 18.

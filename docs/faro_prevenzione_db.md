@@ -2,7 +2,7 @@
 
 Verifica fonti: 30/12/2026. Versione leggibile di `faro_prevenzione_db.json`, che resta il riferimento.
 
-Al 30/12/2026 nessuna pagina è stata aperta, perché l'ambiente di lavoro non raggiungeva i siti delle fonti. Per tutte le 33 voci e per la sezione non_raccomandati_di_routine, età, ritmi e offerta sono stati confrontati con estratti di ricerca (verifica = estratto); i testi descrittivi (durata, preparazione) non sono stati ricontrollati uno per uno. Nessuna voce è rimasta da rileggere. I link vanno aperti prima del rilascio.
+Al 30/12/2026 sono state aperte 16 delle 24 pagine citate. Per 13 voci età, ritmo e offerta sono stati letti sulla pagina (verifica = pagina): A01, A02, A06, A10, B01, B02, B03, B04, B08, C01, C03, S03, S05. Per le altre 20 voci e per la sezione non_raccomandati_di_routine il confronto resta su estratti di ricerca (verifica = estratto): 9 voci hanno la pagina non raggiunta, le altre hanno una pagina che non riporta tutto quello che la voce dice. I testi descrittivi (durata, preparazione) non sono stati ricontrollati uno per uno.
 
 faro non è un medico e non sostituisce il parere del medico. App rivolta ai maggiorenni. Le periodicità di livello III e le voci di autoconsapevolezza sono orientative e vanno personalizzate col medico.
 
@@ -39,7 +39,7 @@ faro non è un medico e non sostituisce il parere del medico. App rivolta ai mag
 | B09 | Screening stomaco - Helicobacter pylori | stomaco | tutti | - | in valutazione | IV | moderata |
 | B10 | Vaccino HPV (recupero giovani adulti) | vaccini | tutti | 18-26 | ciclo di recupero (3 dosi) se non vaccinato | I | forte |
 | B11 | Vaccino VRS (virus respiratorio sinciziale) anziani | vaccini | tutti | 75+ | in valutazione: non ancora nel calendario nazionale per gli adulti | IV | moderata |
-| C01 | Consapevolezza e autopalpazione del seno | autoascolto | F | 18+ | autopalpazione mensile | III | limitata |
+| C01 | Consapevolezza e autopalpazione del seno | autoascolto | F | 25+ | autopalpazione mensile | III | limitata |
 | C02 | Autopalpazione dei testicoli | autoascolto | M | 18-40 | autopalpazione mensile (dall'adolescenza) | III | limitata |
 | C03 | Autoesame della pelle (regola ABCDE) | autoascolto | tutti | 18+ | autoesame mensile | III | limitata |
 | S01 | Screening epatite C (HCV) per coorte di nascita | sangue | - | - | una tantum | I | forte |
@@ -66,7 +66,7 @@ Richiamo vaccinale che mantiene la protezione contro tetano, difterite e pertoss
 - **Cosa previene**: Tetano (grave, da ferite), difterite e pertosse.
 - **Preparazione**: Nessuna; utile portare libretto/certificato per verificare l'ultima dose.
 - **Focus**: Consigliato a ogni gravidanza, tra la 27a e la 36a settimana. Un richiamo saltato non fa ricominciare il ciclo da capo.
-- **Fonte**: Calendario di vaccinazione e di immunizzazione passiva 2026-2030 (Ministero della Salute) - https://www.salute.gov.it/new/it/tema/vaccinazioni/calendario-di-vaccinazione-e-di-immunizzazione-passiva/ (revisione 2026-12-30, verifica: estratto)
+- **Fonte**: Calendario di vaccinazione e di immunizzazione passiva 2026-2030 (Ministero della Salute) - https://www.salute.gov.it/new/it/tema/vaccinazioni/calendario-di-vaccinazione-e-di-immunizzazione-passiva/ (revisione 2026-12-30, verifica: pagina)
 
 ### A02 - Vaccino antinfluenzale
 
@@ -83,7 +83,7 @@ Vaccino stagionale che riduce rischio e gravità dell'influenza.
 - **Focus**: Gratuito dai 60 anni e per categorie a rischio a ogni età.
 - **Nota regionale**: Alcune Regioni estendono l'offerta gratuita sotto i 60 anni.
 - **Nota**: A qualsiasi età per categorie a rischio.
-- **Fonte**: Circolare influenza 2026-2027 del 23 giugno 2026 - Calendario di vaccinazione e di immunizzazione passiva 2026-2030 (Ministero della Salute) - https://www.salute.gov.it/new/it/news-e-media/notizie/influenza-pubblicata-la-circolare-con-le-raccomandazioni-la-stagione-2026-2027/?tema=Influenza (revisione 2026-12-30, verifica: estratto)
+- **Fonte**: Circolare influenza 2026-2027 del 23 giugno 2026 - Calendario di vaccinazione e di immunizzazione passiva 2026-2030 (Ministero della Salute) - https://www.salute.gov.it/new/it/news-e-media/notizie/influenza-pubblicata-la-circolare-con-le-raccomandazioni-la-stagione-2026-2027/?tema=Influenza (revisione 2026-12-30, verifica: pagina)
 
 ### A03 - Misurazione pressione arteriosa
 
@@ -147,7 +147,7 @@ Controllo della pelle e dei nei per intercettare precocemente i tumori cutanei.
 - **Preparazione**: Presentarsi senza smalto e trucco; segnalare nei nuovi o cambiati.
 - **Focus**: Pelle chiara, capelli biondi o rossi, più di 50 nei o familiarità: controlli più ravvicinati, ogni anno o ogni 6 mesi, su indicazione del medico.
 - **Nota**: Opportunistico: AIRC ricorda che oggi uno screening della pelle per tutta la popolazione non è previsto. L'autoesame è nella voce C03.
-- **Fonte**: AIRC - Tumori della pelle - https://www.airc.it/cancro/informazioni-tumori/guida-ai-tumori/tumori-della-pelle (revisione 2026-12-30, verifica: estratto)
+- **Fonte**: AIRC - Tumori della pelle - https://www.airc.it/cancro/informazioni-tumori/guida-ai-tumori/tumori-della-pelle (revisione 2026-12-30, verifica: pagina)
 
 ### A07 - Controllo oculistico
 
@@ -211,7 +211,7 @@ Recupero vaccinale per gli adulti non immuni a morbillo, parotite, rosolia e var
 - **Preparazione**: Cercare il libretto vaccinale; il ricordo di aver avuto la malattia non basta, per la rosolia serve un esame del sangue.
 - **Focus**: Particolarmente importante per donne in età fertile non immuni (rosolia) e operatori sanitari. Controindicato in gravidanza (vaccino vivo).
 - **Nota**: Per gli adulti è un recupero di chi non è immune.
-- **Fonte**: EpiCentro-ISS, vaccinazioni per gruppi di popolazione - Calendario di vaccinazione e di immunizzazione passiva 2026-2030 (Ministero della Salute) - https://www.epicentro.iss.it/vaccini/gruppirischio (revisione 2026-12-30, verifica: estratto)
+- **Fonte**: EpiCentro-ISS, vaccinazioni per gruppi di popolazione - Calendario di vaccinazione e di immunizzazione passiva 2026-2030 (Ministero della Salute) - https://www.epicentro.iss.it/vaccini/gruppirischio (revisione 2026-12-30, verifica: pagina)
 
 ### A11 - Test HIV
 
@@ -246,7 +246,7 @@ Test che cerca alterazioni delle cellule del collo dell'utero.
 - **Preparazione**: Evitare rapporti, lavande e ovuli nei giorni precedenti; non durante le mestruazioni.
 - **Focus**: Fascia 25-29 anni; dai 30 si passa all'HPV test. Chi ha fatto due dosi di vaccino HPV prima dei 15 anni può ricevere il primo invito a 30 anni.
 - **Nota regionale**: L'inizio a 30 anni per chi è vaccinata non è uguale in tutte le Regioni.
-- **Fonte**: Ministero della Salute - FAQ Screening tumori - https://www.salute.gov.it/new/it/faq/faq-screening-tumori/ (revisione 2026-12-30, verifica: estratto)
+- **Fonte**: Ministero della Salute - FAQ Screening tumori - https://www.salute.gov.it/new/it/faq/faq-screening-tumori/ (revisione 2026-12-30, verifica: pagina)
 
 ### B02 - Screening cervice uterina - HPV-DNA test
 
@@ -262,7 +262,7 @@ Test che cerca il papillomavirus (HPV) ad alto rischio nel collo dell'utero.
 - **Preparazione**: Come per il Pap test.
 - **Focus**: Dai 30 ai 64 anni, ogni 5 anni.
 - **Nota regionale**: Dove l'HPV test non è ancora attivo resta il Pap test ogni 3 anni.
-- **Fonte**: Ministero della Salute - FAQ Screening tumori - https://www.salute.gov.it/new/it/faq/faq-screening-tumori/ (revisione 2026-12-30, verifica: estratto)
+- **Fonte**: Ministero della Salute - FAQ Screening tumori - https://www.salute.gov.it/new/it/faq/faq-screening-tumori/ (revisione 2026-12-30, verifica: pagina)
 
 ### B03 - Screening mammella - mammografia
 
@@ -279,7 +279,7 @@ Radiografia del seno per individuare tumori molto piccoli.
 - **Focus**: 50-69 ogni 2 anni; complementare alla consapevolezza del seno (C01).
 - **Nota regionale**: L'invito si sta estendendo a 45-49 e 70-74 anni, con tempi diversi tra Regioni. Dove è attivo, di solito è ogni anno tra 45 e 49 e ogni 2 anni tra 70 e 74.
 - **Nota**: La legge di bilancio 2026 finanzia l'estensione a 45-49 e 70-74 anni in tutte le Regioni; il Ministero la descrive come progressiva.
-- **Fonte**: Ministero della Salute - FAQ Screening tumori - Legge di bilancio 2026 (legge 199/2025) - https://www.salute.gov.it/new/it/faq/faq-screening-tumori/ (revisione 2026-12-30, verifica: estratto)
+- **Fonte**: Ministero della Salute - FAQ Screening tumori - Legge di bilancio 2026 (legge 199/2025) - https://www.salute.gov.it/new/it/faq/faq-screening-tumori/ (revisione 2026-12-30, verifica: pagina)
 
 ### B04 - Screening colon-retto - sangue occulto fecale (FIT)
 
@@ -296,7 +296,7 @@ Test che cerca tracce di sangue nascoste nelle feci.
 - **Focus**: Se positivo, si esegue la colonscopia.
 - **Nota regionale**: L'invito si sta estendendo a 70-74 anni, con tempi diversi tra Regioni.
 - **Nota**: La legge di bilancio 2026 finanzia l'estensione a 70-74 anni in tutte le Regioni.
-- **Fonte**: Ministero della Salute - FAQ Screening tumori - Legge di bilancio 2026 (legge 199/2025) - https://www.salute.gov.it/new/it/faq/faq-screening-tumori/ (revisione 2026-12-30, verifica: estratto)
+- **Fonte**: Ministero della Salute - FAQ Screening tumori - Legge di bilancio 2026 (legge 199/2025) - https://www.salute.gov.it/new/it/faq/faq-screening-tumori/ (revisione 2026-12-30, verifica: pagina)
 
 ### B05 - Vaccino Herpes Zoster (ricombinante)
 
@@ -365,7 +365,7 @@ Esame del sangue (PSA), eventualmente con risonanza, per il tumore della prostat
 - **Focus**: Il PSA fatto a tutti senza distinzione non è consigliato; la decisione è individuale, col medico.
 - **Fase attuale**: Valutazione tramite progetti pilota; non programma organizzato. Oggi il PSA si fa su iniziativa della persona o del medico.
 - **Nota**: Beneficio dibattuto: bilanciare diagnosi precoce e sovradiagnosi.
-- **Fonte**: Ministero della Salute - Consiglio UE 2022 - https://www.salute.gov.it/new/it/tema/tumori-e-screening/nuovo-approccio-ue-ai-tumori-tumore-polmonare-e-prostata/ (revisione 2026-12-30, verifica: estratto)
+- **Fonte**: Ministero della Salute - Consiglio UE 2022 - https://www.salute.gov.it/new/it/tema/tumori-e-screening/nuovo-approccio-ue-ai-tumori-tumore-polmonare-e-prostata/ (revisione 2026-12-30, verifica: pagina)
 
 ### B09 - Screening stomaco - Helicobacter pylori
 
@@ -426,7 +426,7 @@ Vaccino che protegge gli anziani dalle forme gravi da virus respiratorio sincizi
 Conoscere il proprio seno per notare tempestivamente eventuali cambiamenti.
 
 - **Periodicità**: consigliata autopalpazione mensile; minima autopalpazione mensile
-- **In breve**: Autopalpazione del seno, ogni mese (area autoascolto; prossima data: dai 18 anni ogni 1 mese (F))
+- **In breve**: Autopalpazione del seno, ogni mese (area autoascolto; prossima data: dai 25 anni ogni 1 mese (F))
 - **Specialista**: Autoesame a casa; in caso di dubbio, senologo o medico di famiglia.
 - **A cosa serve**: Familiarizzare con l'aspetto normale del seno e cogliere cambiamenti da approfondire.
 - **Come si svolge**: Osservazione allo specchio e palpazione con i polpastrelli, a rotazione, in piedi e distese.
@@ -434,8 +434,8 @@ Conoscere il proprio seno per notare tempestivamente eventuali cambiamenti.
 - **Cosa previene**: Non è uno screening: aiuta la diagnosi precoce riconoscendo i cambiamenti.
 - **Preparazione**: In età fertile tra il 7° e il 14° giorno dall'inizio delle mestruazioni; dopo la menopausa in qualunque giorno.
 - **Focus**: Da sola non basta e non sostituisce visita ed esami strumentali; segnalare noduli, retrazioni, secrezioni o cambiamenti della pelle.
-- **Nota**: È consapevolezza, non screening: da sola non ha dimostrato di ridurre la mortalità. AIRC indica l'inizio a 20 o 25 anni secondo la pagina.
-- **Fonte**: AIRC - Autopalpazione ed esami - https://www.airc.it/cancro/prevenzione-tumore/prevenzione-donna/seno-autopalpazione-visita-senologica (revisione 2026-12-30, verifica: estratto)
+- **Nota**: È consapevolezza, non screening: da sola non ha dimostrato di ridurre la mortalità. AIRC indica l'inizio a 25 anni.
+- **Fonte**: AIRC - Autopalpazione ed esami - https://www.airc.it/cancro/prevenzione-tumore/prevenzione-donna/seno-autopalpazione-visita-senologica (revisione 2026-12-30, verifica: pagina)
 
 ### C02 - Autopalpazione dei testicoli
 
@@ -465,9 +465,9 @@ Osservare nei e macchie della pelle per notare cambiamenti sospetti.
 - **Durata**: Pochi minuti.
 - **Cosa previene**: Non è uno screening: aiuta a cogliere i cambiamenti da far valutare.
 - **Preparazione**: Buona illuminazione; eventuale aiuto per le zone non visibili.
-- **Focus**: Regola ABCDE: Asimmetria, Bordi irregolari, Colore disomogeneo, Diametro oltre 6 mm, Evoluzione nel tempo.
+- **Focus**: Regola ABCDE: Asimmetria, Bordi irregolari, Colore disomogeneo, Diametro oltre 6 mm, Evoluzione nel tempo. Il ritmo di ogni mese è pensato soprattutto per chi ha la pelle molto chiara o si è scottato spesso da piccolo; per gli altri basta un controllo ogni tanto.
 - **Nota**: Complementare alla visita dermatologica (A06). AIRC indica il ritmo mensile soprattutto per chi ha pelle molto chiara o molte scottature da piccolo; per gli altri parla di controllo periodico.
-- **Fonte**: AIRC - Anche la pelle va tenuta sott'occhio - https://www.airc.it/cancro/prevenzione-tumore/diagnosi-precoce/anche-la-pelle-va-tenuta-sottocchio (revisione 2026-12-30, verifica: estratto)
+- **Fonte**: AIRC - Anche la pelle va tenuta sott'occhio - https://www.airc.it/cancro/prevenzione-tumore/diagnosi-precoce/anche-la-pelle-va-tenuta-sottocchio (revisione 2026-12-30, verifica: pagina)
 
 ## In base alla tua situazione
 
@@ -521,7 +521,7 @@ Percorso dedicato a chi ha forte familiarità o mutazioni note (es. BRCA).
 - **Preparazione**: Raccogliere la storia familiare oncologica.
 - **Focus**: Dal 30 ottobre 2026 i livelli essenziali di assistenza (LEA) prevedono un programma per le familiari di persone con variante BRCA1 o BRCA2: prima il test, poi la sorveglianza se positivo.
 - **Nota regionale**: L'avvio del programma dipende dalle Regioni.
-- **Fonte**: AIRC - Nuovi LEA: cosa cambia per l'oncologia (DPCM 7 agosto 2026) - https://www.airc.it/news/nuovi-lea-cosa-cambia-oncologia (revisione 2026-12-30, verifica: estratto)
+- **Fonte**: AIRC - Nuovi LEA: cosa cambia per l'oncologia (DPCM 7 agosto 2026) - https://www.airc.it/news/nuovi-lea-cosa-cambia-oncologia (revisione 2026-12-30, verifica: pagina)
 
 ### S04 - Diabete: vaccini e controlli dedicati
 
@@ -554,7 +554,7 @@ Alcune patologie danno diritto a vaccinazioni gratuite aggiuntive.
 - **Preparazione**: Verificare la propria condizione col medico.
 - **Focus**: L'elenco delle condizioni è sul sito del Ministero; l'offerta può variare per Regione.
 - **Nota regionale**: Offerta variabile per Regione.
-- **Fonte**: Ministero della Salute - Persone a rischio per patologia - https://www.salute.gov.it/new/it/tema/vaccinazioni/persone-rischio-patologia/ (revisione 2026-12-30, verifica: estratto)
+- **Fonte**: Ministero della Salute - Persone a rischio per patologia - https://www.salute.gov.it/new/it/tema/vaccinazioni/persone-rischio-patologia/ (revisione 2026-12-30, verifica: pagina)
 
 ### S06 - Salute dell'osso (osteoporosi, MOC)
 
