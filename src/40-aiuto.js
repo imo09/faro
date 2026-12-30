@@ -11,25 +11,51 @@
 const PARAGRAFI = [['serve', 'A cosa serve'], ['come', 'Come funziona'], ['opzioni', 'Opzioni'], ['esempio', 'Esempio'], ['attenzione', 'Attenzione']];
 
 const AIUTO = {
-  // ----- voci della schermata di esempio: DA SOSTITUIRE con quelle dell'app vera -----
-  esempio: {
-    titolo: 'Schermata di esempio',
-    breve: 'Questa schermata mostra i componenti di partenza con dati finti. Va sostituita con le schermate dell\'app vera.',
-    serve: 'Far vedere, in poco spazio, come sono fatti i pezzi comuni: la risposta in alto, le sezioni che si chiudono, gli elenchi corti, le scelte su una riga.',
-    come: 'In alto c\'è la frase che risponde, sotto i numeri che la spiegano. Subito dopo viene l\'azione più comune, aggiungere una voce. Le sezioni si aprono e si chiudono con un tocco sulla testata, che riassume il contenuto anche da chiusa.',
-    attenzione: 'Le voci che vedi alla prima apertura sono dati di esempio: puoi eliminarle o sostituirle importando una copia. Dopo un\'eliminazione l\'avviso in basso offre Annulla per 6 secondi; più eliminazioni di fila si annullano insieme.'
+  // ----- casa e consigli -----
+  profilo: {
+    titolo: 'Prima di cominciare',
+    breve: 'faro non è un medico e non prende il suo posto. Le risposte restano su questo dispositivo.',
+    serve: 'Le tre domande scelgono quali consigli mostrare: contano solo l\'età e il sesso alla nascita. Non ne arrivano altre, né sulla salute né sulle abitudini.',
+    come: 'Per un\'altra persona: per chi segue la prevenzione di chi assiste, per esempio un genitore. Le domande restano le stesse, con le risposte di quella persona.',
+    attenzione: 'Il profilo si cambia quando si vuole dalle Impostazioni. Le date segnate e i documenti restano dove sono.'
   },
-  ordine: {
-    titolo: 'Ordine delle voci',
-    breve: 'Sceglie in che ordine compaiono le voci nell\'elenco. Il totale non cambia.',
-    opzioni: 'Recenti: prima le ultime aggiunte. Nome: in ordine alfabetico. Importo: dalla più alta alla più bassa.',
-    esempio: 'Con Importo, la voce da 650,00 € sale in cima all\'elenco.'
+  anno: {
+    titolo: 'Anno di nascita',
+    breve: 'Serve a scegliere i consigli adatti all\'età. Basta l\'anno: giorno e mese non servono.',
+    come: 'L\'età è quella che si compie nell\'anno. Quando passa una soglia, i consigli si aggiornano da soli.',
+    attenzione: 'faro è pensato dai 18 anni in su, perché tutti i suoi consigli valgono per gli adulti.'
   },
-  importo: {
-    titolo: 'Importo',
-    breve: 'Scrivi la cifra con la virgola o con il punto: 12,5 e 12.5 valgono 12,50.',
-    come: 'L\'importo si salva sempre con due decimali. Il punto delle migliaia è facoltativo.',
-    esempio: '1.234,5 diventa 1.234,50 €.'
+  sesso: {
+    titolo: 'Sesso alla nascita',
+    breve: 'Alcuni consigli dipendono dal corpo, per esempio la mammografia. Con Entrambi si vedono tutti.',
+    opzioni: 'Femminile e Maschile: i consigli dell\'uno o dell\'altro percorso, più quelli comuni. Entrambi: tutti e due i percorsi insieme.',
+    esempio: 'Con Entrambi, l\'autoascolto del mese comprende seno, testicoli e pelle.'
+  },
+  casa: {
+    titolo: 'Quadro e Rotta',
+    breve: 'Due modi di vedere le stesse date: Quadro le conta per stato, Rotta le mette in fila nel tempo.',
+    come: 'Ogni riquadro del Quadro apre l\'elenco dei suoi consigli. Nella Rotta, alle spalle c\'è l\'ultima volta di ogni consiglio segnato, davanti le prossime tappe.',
+    opzioni: 'In regola: la prossima volta è lontana. Presto da rifare: mancano meno di tre mesi. Da riprendere: il tempo è passato, si riprende quando si può. Da segnare: non c\'è ancora una data.',
+    attenzione: 'Le tappe sono calcolate sul ritmo della fonte. L\'autoascolto non è mai in ritardo: a ogni mese si ricomincia.'
+  },
+  consigli: {
+    titolo: 'Come sono divisi i consigli',
+    breve: 'Ritmi e tappe dell\'età sono i consigli che si segnano nel tempo, e il numero in alto conta questi. Gli altri si leggono quando si vuole.',
+    opzioni: 'Ritmi: si ripetono per tutta la vita adulta. Tappe dell\'età: valgono in una certa fascia d\'età. Autoascolto: gesti da fare da soli, una volta al mese. Ti riguarda?: situazioni che interessano solo alcune persone. In valutazione in Europa: esami e vaccini non ancora offerti a tutti in Italia. Cosa non serve di routine: esami che, senza un motivo, danno più dubbi che risposte.',
+    come: 'Per gruppo e Per area mostrano gli stessi consigli in due ordini diversi. Toccando un consiglio si apre la sua scheda, con la fonte.'
+  },
+  ritmo: {
+    titolo: 'Ritmo ed età',
+    breve: 'Sono quelli indicati dalla fonte in fondo alla scheda, per chi non ha disturbi. I tempi giusti per te li sa il tuo medico.',
+    come: 'La prossima tappa è l\'ultima data segnata più il ritmo. Se la fonte dà un intervallo, per esempio ogni 1-2 anni, l\'app conta il tempo più lungo, così l\'avviso non arriva mai in anticipo.',
+    esempio: 'Una mammografia segnata a marzo 2025, con ritmo di 2 anni, torna a marzo 2027.',
+    attenzione: 'I consigli che si fanno una volta sola non hanno una prossima tappa. Quelli in valutazione non si segnano: la scheda dice a che punto siamo.'
+  },
+  situazioni: {
+    titolo: 'Ti riguarda?',
+    breve: 'Situazioni che interessano solo alcune persone. faro non chiede e non registra se ti riguardano.',
+    come: 'Ogni voce dice a chi si rivolge e da dove arriva l\'indicazione. Se ti ci riconosci, è un buon argomento per la prossima visita.',
+    attenzione: 'Nella scheda si può segnare la data solo per gli esami. Le altre voci sono solo da leggere.'
   },
 
   // ----- voci comuni a tutte le app: da tenere, adattando le parole -----
