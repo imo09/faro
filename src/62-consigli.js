@@ -27,17 +27,8 @@ function rigaConsiglio({ consiglio: c, stato, prossima }) {
     el('span.testi', {}, el('span.nome', { testo: c.nome_breve }), el('span.sotto', { testo: (prossima ? meseBreve(prossima) + ' - ' : '') + c.ritmo_breve })), stato && segnoStato(stato)));
 }
 
-// foglio con un elenco di consigli. Un collegamento prende il posto del foglio nella cronologia: Indietro torna alla schermata, non a un passo vuoto.
-function foglioConsigli(titolo, righe, ...altro) {
-  const f = foglio(titolo, el('div.gruppo', {}, righe), ...altro);
-  f.addEventListener('click', e => {
-    const legame = e.target.closest('a[href^="#"]');
-    if (!legame) return;
-    e.preventDefault();
-    location.replace(legame.getAttribute('href'));
-    f.close();
-  });
-}
+// foglio con un elenco di consigli
+function foglioConsigli(titolo, righe, ...altro) { foglio(titolo, el('div.gruppo', {}, righe), ...altro); }
 
 // elencoCorto('davanti', 'Altre', righe, i => i < 5) -> [righe da mostrare, pulsante "Altre N" oppure null]. Un elenco aperto resta aperto finché l'app è aperta.
 const elenchiAperti = new Set();

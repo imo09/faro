@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- Niente dalla rete (Buona prassi B28): la pagina esegue solo il proprio codice, riconosciuto dall'impronta che la build scrive qui. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jo6To8uDiopu4Qcvlqa/tSLugnb725P6Ksl3aocSOPg=' 'sha256-kgGTthY57qt32IvKno9rrlMkGqEECN1t8uYfw4NMNUU='; style-src 'sha256-BRrW9hFK2jDjzKjBojlrs/+4tgGW8U36wKHn1kqtX5o='; font-src data:; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jo6To8uDiopu4Qcvlqa/tSLugnb725P6Ksl3aocSOPg=' 'sha256-cyP4se5gg8bsHIzODbkniNhPC2hN0kOPl21BTnPrVEw='; style-src 'sha256-KtiPesY32U0oz998iCP9oMgvkCTov1GHNZJSwL/cifU='; font-src data:; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>faro</title>
 <meta name="description" content="Una luce sulla tua prevenzione: consigli per età con la loro fonte e archivio dei documenti sanitari">
 <meta name="theme-color" content="#F2F2EE">
@@ -310,7 +310,8 @@ textarea.casella { min-height: 72px; padding: 10px 12px; resize: vertical; font:
 select.casella { appearance: none; }
 .dato { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 14px; }
 .dato > :first-child { width: 6em; flex: none; font-size: .875rem; color: var(--testo-2); }
-.dato > :last-child { flex: 1; min-width: 0; }
+.dato > :nth-child(2) { flex: 1; min-width: 0; }
+.dato > .i { flex: none; }
 .esterno { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--accento-testo); font-weight: 600; text-underline-offset: 3px; }
 .esterno .ic { width: 18px; height: 18px; }
 .recupero { padding: 20px; display: grid; gap: 12px; }
@@ -341,6 +342,80 @@ select.casella { appearance: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* CASA, PROFILO E CONSIGLI: ciò che si aggiunge ai componenti di 10-stile.css. Solo ruoli del tema, nessun colore scritto qui. */
+
+/* ---------- nome e stato: lo stato passa sotto il nome quando manca il posto (schermi stretti, testo grande) ---------- */
+.nome-e-stato { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; column-gap: 10px; row-gap: 2px; }
+.nome-e-stato > :first-child { flex: 1 1 8.5rem; }
+.tappa .nome-e-stato > :first-child { flex-basis: 7rem; }
+
+/* ---------- casa ---------- */
+.quadrato { font: inherit; }
+.parti { padding: 14px; display: grid; gap: 4px; justify-items: start; }
+.parti h2 { font-size: 1.25rem; line-height: 1.25; }
+.parti .btn { margin-top: 8px; }
+.con-azioni { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 12px; }
+.con-azioni .azioni { margin-left: auto; }
+.con-azioni .btn { padding: 0 12px; }
+.chi { flex: 1 1 10rem; min-width: 0; min-height: 44px; display: flex; align-items: center; gap: 10px; padding: 0; border: 0; background: none; color: var(--testo); text-align: left; text-decoration: none; }
+.chi .testi { flex: 1; min-width: 0; display: grid; }
+.chi .nome { font-weight: 600; line-height: 1.25; }
+.chi .occhiello + .nome { font-size: 1.125rem; }
+.chi .mono, .chi .testi { font-size: .75rem; color: var(--testo-2); }
+.chi .nome { font-size: 1rem; color: var(--testo); }
+.chi .sotto { font-size: .8125rem; }
+.rotta .btn.altre-righe { padding-left: 40px; }
+.oggi .mono { font-size: .8125rem; letter-spacing: .06em; text-transform: uppercase; }
+
+/* ---------- profilo ---------- */
+:root:has(.profilo.inizio) .barra { display: none; }   /* prima apertura: le domande a tutto schermo; la striscia degli avvisi resta */
+:root:has(.profilo.inizio) .testata { border: 0; }
+.profilo { display: flex; flex-direction: column; min-height: calc(100vh - 100px); min-height: calc(100dvh - 100px); }
+.profilo.inizio { min-height: calc(100vh - 40px); min-height: calc(100dvh - 40px); }
+.domanda h2 { flex: 1; min-width: 0; font: inherit; overflow-wrap: normal; }
+.scelte { flex-wrap: wrap; }
+.scelta { flex: 1 1 6.25rem; }
+.avanti { display: flex; gap: 8px; margin-top: auto; padding-top: 24px; }
+.avanti .btn { min-height: 52px; }
+.avanti .principale { flex: 1; }
+.gia-dati { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 24px; }
+
+/* ---------- consigli ---------- */
+.btn.altre-righe { width: 100%; justify-content: flex-start; padding: 0 14px; text-decoration: underline; text-underline-offset: 3px; }
+.gruppo > .sezione > summary { border-radius: 0; padding-left: 12px; }
+.sezione > summary .tessera .ic { color: inherit; transform: none; }
+.gruppo :focus-visible { outline-offset: -2px; }   /* il gruppo taglia ciò che esce dai suoi angoli */
+.elenco, .elenco > * + * { border-top: 1px solid var(--linea); }
+.piega { padding: 0 12px 14px; display: grid; gap: 10px; justify-items: start; }
+.piega > * { min-width: 0; max-width: 100%; }
+.piega > .voce { width: calc(100% + 24px); max-width: none; margin: 0 -12px; }
+.area { min-width: 0; min-height: 96px; padding: 10px 12px; display: grid; align-content: space-between; justify-items: start; gap: 4px; border: 1px solid var(--linea); border-radius: 6px; background: var(--carta); color: var(--testo); text-align: left; }
+.area .capo { width: 100%; display: flex; align-items: center; justify-content: space-between; }
+.area .capo .mono { color: var(--testo-2); }
+.area .nome { font-size: .9375rem; font-weight: 600; line-height: 1.2; }
+.finestra .gruppo { background: var(--rialzo); }
+
+/* ---------- scheda e "Segna fatto" ---------- */
+.scheda-testa { gap: 12px; }
+.date { padding: 12px 14px; }
+.date > .mono { font-size: .8125rem; color: var(--testo-2); }
+.date > .due + .mono { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--linea); }
+.viva { color: var(--accento-testo); }
+.finestra .pari { flex-direction: row; }
+.pari > .btn { flex: 1 1 8rem; padding: 0 10px; }
+.fonte { display: grid; justify-items: start; }
+.fonte .tenue { font-size: .8125rem; }
+.date-segnate { width: 100%; list-style: none; }
+.date-segnate li { display: flex; align-items: center; min-height: 44px; }
+.date-segnate .testi { flex: 1; min-width: 0; display: grid; }
+.date-segnate .bi { margin-right: -12px; }
+.segna, .segna .campo { grid-template-columns: minmax(0, 1fr); }   /* il nome lungo di un file non allarga il foglio */
+.segna { display: grid; gap: 10px; }
+.segna input[type="date"] { font-family: "Space Mono", ui-monospace, monospace; }
+.prossima { display: flex; align-items: baseline; gap: 8px; }
+.pari > .btn { min-width: 0; max-width: 100%; }
+.nome-allegato { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* DROPBOX: le cartelle come si vedono là, rientrate per livello */
 .albero { list-style: none; margin: 0; padding: 6px 12px; font-size: .875rem; }
@@ -956,25 +1031,51 @@ function daTesto(indirizzo) {
 const PARAGRAFI = [['serve', 'A cosa serve'], ['come', 'Come funziona'], ['opzioni', 'Opzioni'], ['esempio', 'Esempio'], ['attenzione', 'Attenzione']];
 
 const AIUTO = {
-  // ----- voci della schermata di esempio: DA SOSTITUIRE con quelle dell'app vera -----
-  esempio: {
-    titolo: 'Schermata di esempio',
-    breve: 'Questa schermata mostra i componenti di partenza con dati finti. Va sostituita con le schermate dell\'app vera.',
-    serve: 'Far vedere, in poco spazio, come sono fatti i pezzi comuni: la risposta in alto, le sezioni che si chiudono, gli elenchi corti, le scelte su una riga.',
-    come: 'In alto c\'è la frase che risponde, sotto i numeri che la spiegano. Subito dopo viene l\'azione più comune, aggiungere una voce. Le sezioni si aprono e si chiudono con un tocco sulla testata, che riassume il contenuto anche da chiusa.',
-    attenzione: 'Le voci che vedi alla prima apertura sono dati di esempio: puoi eliminarle o sostituirle importando una copia. Dopo un\'eliminazione l\'avviso in basso offre Annulla per 6 secondi; più eliminazioni di fila si annullano insieme.'
+  // ----- casa e consigli -----
+  profilo: {
+    titolo: 'Prima di cominciare',
+    breve: 'faro non è un medico e non prende il suo posto. Le risposte restano su questo dispositivo.',
+    serve: 'Le tre domande scelgono quali consigli mostrare: contano solo l\'età e il sesso alla nascita. Non ne arrivano altre, né sulla salute né sulle abitudini.',
+    come: 'Per un\'altra persona: per chi segue la prevenzione di chi assiste, per esempio un genitore. Le domande restano le stesse, con le risposte di quella persona.',
+    attenzione: 'Il profilo si cambia quando si vuole dalle Impostazioni. Le date segnate e i documenti restano dove sono.'
   },
-  ordine: {
-    titolo: 'Ordine delle voci',
-    breve: 'Sceglie in che ordine compaiono le voci nell\'elenco. Il totale non cambia.',
-    opzioni: 'Recenti: prima le ultime aggiunte. Nome: in ordine alfabetico. Importo: dalla più alta alla più bassa.',
-    esempio: 'Con Importo, la voce da 650,00 € sale in cima all\'elenco.'
+  anno: {
+    titolo: 'Anno di nascita',
+    breve: 'Serve a scegliere i consigli adatti all\'età. Basta l\'anno: giorno e mese non servono.',
+    come: 'L\'età è quella che si compie nell\'anno. Quando passa una soglia, i consigli si aggiornano da soli.',
+    attenzione: 'faro è pensato dai 18 anni in su, perché tutti i suoi consigli valgono per gli adulti.'
   },
-  importo: {
-    titolo: 'Importo',
-    breve: 'Scrivi la cifra con la virgola o con il punto: 12,5 e 12.5 valgono 12,50.',
-    come: 'L\'importo si salva sempre con due decimali. Il punto delle migliaia è facoltativo.',
-    esempio: '1.234,5 diventa 1.234,50 €.'
+  sesso: {
+    titolo: 'Sesso alla nascita',
+    breve: 'Alcuni consigli dipendono dal corpo, per esempio la mammografia. Con Entrambi si vedono tutti.',
+    opzioni: 'Femminile e Maschile: i consigli dell\'uno o dell\'altro percorso, più quelli comuni. Entrambi: tutti e due i percorsi insieme.',
+    esempio: 'Con Entrambi, l\'autoascolto del mese comprende seno, testicoli e pelle.'
+  },
+  casa: {
+    titolo: 'Quadro e Rotta',
+    breve: 'Due modi di vedere le stesse date: Quadro le conta per stato, Rotta le mette in fila nel tempo.',
+    come: 'Ogni riquadro del Quadro apre l\'elenco dei suoi consigli. Nella Rotta, alle spalle c\'è l\'ultima volta di ogni consiglio segnato, davanti le prossime tappe.',
+    opzioni: 'In regola: la prossima volta è lontana. Presto da rifare: mancano meno di tre mesi. Da riprendere: il tempo è passato, si riprende quando si può. Da segnare: non c\'è ancora una data.',
+    attenzione: 'Le tappe sono calcolate sul ritmo della fonte. L\'autoascolto non è mai in ritardo: a ogni mese si ricomincia.'
+  },
+  consigli: {
+    titolo: 'Come sono divisi i consigli',
+    breve: 'Ritmi e tappe dell\'età sono i consigli che si segnano nel tempo, e il numero in alto conta questi. Gli altri si leggono quando si vuole.',
+    opzioni: 'Ritmi: si ripetono per tutta la vita adulta. Tappe dell\'età: valgono in una certa fascia d\'età. Autoascolto: gesti da fare da soli, una volta al mese. Ti riguarda?: situazioni che interessano solo alcune persone. In valutazione in Europa: esami e vaccini non ancora offerti a tutti in Italia. Cosa non serve di routine: esami che, senza un motivo, danno più dubbi che risposte.',
+    come: 'Per gruppo e Per area mostrano gli stessi consigli in due ordini diversi. Toccando un consiglio si apre la sua scheda, con la fonte.'
+  },
+  ritmo: {
+    titolo: 'Ritmo ed età',
+    breve: 'Sono quelli indicati dalla fonte in fondo alla scheda, per chi non ha disturbi. I tempi giusti per te li sa il tuo medico.',
+    come: 'La prossima tappa è l\'ultima data segnata più il ritmo. Se la fonte dà un intervallo, per esempio ogni 1-2 anni, l\'app conta il tempo più lungo, così l\'avviso non arriva mai in anticipo.',
+    esempio: 'Una mammografia segnata a marzo 2025, con ritmo di 2 anni, torna a marzo 2027.',
+    attenzione: 'I consigli che si fanno una volta sola non hanno una prossima tappa. Quelli in valutazione non si segnano: la scheda dice a che punto siamo.'
+  },
+  situazioni: {
+    titolo: 'Ti riguarda?',
+    breve: 'Situazioni che interessano solo alcune persone. faro non chiede e non registra se ti riguardano.',
+    come: 'Ogni voce dice a chi si rivolge e da dove arriva l\'indicazione. Se ti ci riconosci, è un buon argomento per la prossima visita.',
+    attenzione: 'Nella scheda si può segnare la data solo per gli esami. Le altre voci sono solo da leggere.'
   },
 
   // ----- voci comuni a tutte le app: da tenere, adattando le parole -----
@@ -1232,7 +1333,12 @@ function sezione(nome, titolo, riassunto, ...contenuto) {
 // finché è aperta tiene un passo in più nella cronologia, e lo restituisce quando si chiude in un altro modo.
 function finestra(etichetta, ...contenuto) {
   const f = el('dialog.finestra', { 'aria-label': etichetta,
-    onclick: e => { if (e.target === f) f.close(); },
+    onclick: e => {
+      // un collegamento a un'altra schermata prende il posto della finestra nella cronologia: Indietro torna alla schermata, non a un passo vuoto
+      const legame = e.target.closest('a[href^="#"]');
+      if (legame) { e.preventDefault(); location.replace(legame.getAttribute('href')); }
+      if (legame || e.target === f) f.close();
+    },
     onclose: () => { f.remove(); if (history.state && history.state.finestra) history.back(); } }, el('div', {}, contenuto));
   document.body.append(f);
   f.showModal();
@@ -1364,13 +1470,6 @@ function chiediProtezione() {
 // ---- 58-provvisorio.js ----
 // PROVVISORIO: segnaposto delle schermate, finché ogni modulo non porta la sua. Le funzioni scritte nei file dopo prendono il posto di queste.
 const daFare = nome => [el('p', { testo: nome + ': in lavorazione' })];
-function vistaCasa() { return daFare('Casa'); }
-function vistaProfilo() { return daFare('Profilo'); }
-function vistaConsigli() { return daFare('Consigli'); }
-function vistaScheda() { return daFare('Scheda'); }
-function vistaSituazioni() { return daFare('Ti riguarda?'); }
-function vistaNonServe() { return daFare('Cosa non serve'); }
-function segnaFatto() { avviso('In lavorazione'); }
 function vistaDocumenti() { return daFare('Documenti'); }
 function vistaCartella() { return daFare('Cartella'); }
 function vistaDocumento() { return daFare('Documento'); }
@@ -1381,6 +1480,381 @@ async function salvaDocumento() { return null; }
 function vistaCopia() { return daFare('Copia'); }
 function vistaFonti() { return daFare('Consigli e fonti'); }
 function vistaSostieni() { return daFare('Sostieni'); }
+
+// ---- 60-casa.js ----
+// CASA: due viste degli stessi dati, con l'interruttore in alto. "Quadro" conta i consigli per stato, "Rotta" li mette in fila nel tempo.
+
+function vistaCasa() {
+  return [segmenti('casa', 'Vista', [['quadro', 'Quadro'], ['rotta', 'Rotta']], D.imp.casa, v => imposta('casa', v)),
+    ...(D.imp.casa === 'rotta' ? casaRotta() : casaQuadro())];
+}
+
+// ---------- quadro ----------
+const RIQUADRI_VUOTI = { riprendere: 'nulla da riprendere', presto: 'nulla in arrivo', regola: 'ancora niente', segnare: 'tutto segnato' };
+
+function casaQuadro() {
+  const quadro = quadroDi(D.profilo, D.fatti), prossima = rottaDi(D.profilo, D.fatti).davanti[0];
+  const acceso = ['riprendere', 'presto', 'segnare'].find(s => quadro[s].length);   // un riquadro solo ha il colore: il primo che propone qualcosa
+  const documenti = [...D.documenti].sort((a, b) => b.data.localeCompare(a.data)), ultimo = documenti[0];
+  return [
+    !D.fatti.length && partiDaQui(),
+    el('div.griglia', {}, Object.keys(quadro).map(s => riquadroStato(s, quadro[s], s === acceso))),
+    prossima && rigaConAzioni({ prima: tessera(prossima.consiglio.area, 'grande'), sopra: 'La prossima tappa', nome: prossima.consiglio.nome_breve,
+      sotto: meseBreve(prossima.data) + ' - ' + prossima.consiglio.ritmo_breve, href: '#scheda/' + prossima.consiglio.id },
+      el('button.btn', { type: 'button', id: 'segna-prossima', testo: 'Segna fatto', onclick: () => segnaFatto(prossima.consiglio.id) })),
+    rigaReferto(),
+    el('div.gruppo', {}, voce({ prima: icona('cartella'), nome: 'Documenti', sotto: ultimo ? `Ultimo: ${ultimo.titolo}, ${dataBreve(ultimo.data)}` : 'Aggiungi il primo con il +',
+      dopo: el('span.mono', { testo: String(documenti.length) }), href: '#documenti', freccia: true, parole: true })),
+    D.fatti.length > 0 && rigaAutoascolto()
+  ];
+}
+
+// un riquadro: lo stato, quanti sono, i primi nomi. Toccandolo si apre l'elenco; se è vuoto non si tocca.
+function riquadroStato(stato, voci, acceso) {
+  const nomi = voci.map(v => v.consiglio.nome_breve);
+  const sotto = !nomi.length ? RIQUADRI_VUOTI[stato] : nomi.length < 4 ? nomi.join(', ') : `${nomi[0]}, ${nomi[1]} e altri ${nomi.length - 2}`;
+  const segno = segnoStato(stato);
+  segno.lastChild.data = maiuscola(STATI[stato]);
+  return el((nomi.length ? 'button' : 'div') + '.quadrato' + (acceso ? '.acceso' : ''), { type: nomi.length ? 'button' : null, id: 'quadro-' + stato,
+    onclick: nomi.length ? () => foglioConsigli(maiuscola(STATI[stato]), voci.map(v => rigaConsiglio({ ...v, stato: null })),
+      el('a.btn', { href: '#consigli', testo: 'Vedi tutti i consigli' })) : null },
+    segno, el('span.cifra', { testo: nomi.length ? String(nomi.length) : '-' }), el('span.sotto', { testo: sotto }));
+}
+
+// prima apertura: niente è ancora segnato
+function partiDaQui() {
+  return el('div.scheda.parti', {}, el('p.occhiello', { testo: 'Parti da qui' }), el('h2', { testo: 'Segna quello che hai già fatto' }),
+    el('p.tenue', { testo: 'Con calma: il quadro si riempie da solo.' }),
+    el('a.btn.principale', { href: '#consigli', testo: `Vedi i ${daSegnarePer(D.profilo).length} consigli` }));
+}
+
+// rigaConAzioni({ prima, sopra, nome, sotto, href | fai }, pulsanti...): a sinistra di che si tratta (si tocca per saperne di più), a destra che cosa si può fare
+function rigaConAzioni({ prima, sopra, nome, sotto, href, fai }, ...pulsanti) {
+  return el('div.scheda.con-azioni', {},
+    el(href ? 'a.chi' : 'button.chi', { href, type: href ? null : 'button', onclick: fai || null }, prima,
+      el('span.testi', {}, sopra && el('span.occhiello', { testo: sopra }), el('span.nome', { testo: nome }), sotto)),
+    el('div.azioni', {}, pulsanti));
+}
+
+// "Hai il referto?": uno alla volta, il più recente. "No, grazie" vale per quella volta soltanto.
+function rigaReferto() {
+  const fatto = refertiAttesi(D.fatti, D.documenti).sort((a, b) => b.data.localeCompare(a.data))[0];
+  if (!fatto) return null;
+  const c = consiglioDi(fatto.voce);
+  return rigaConAzioni({ prima: tessera(c.area), nome: `Hai il ${nomeReferto(c)} di ${c.nome_breve}?`, sotto: el('span.mono', { testo: dataBreve(fatto.data) }), href: '#scheda/' + c.id },
+    el('button.btn', { type: 'button', id: 'referto-no', testo: 'No, grazie', onclick: () => {
+      metti('fatti', { ...fatto, senzaReferto: true });
+      conAnnulla('Va bene così', () => metti('fatti', fatto));
+    } }),
+    el('button.btn', { type: 'button', id: 'referto-si', testo: 'Aggiungi', onclick: () => nuovoDocumento({ voce: c.id, data: fatto.data, titolo: c.nome_breve, cartella: c.area }) }));
+}
+
+// l'autoascolto del mese: "Fatto" segna insieme i gesti che mancano
+function rigaAutoascolto() {
+  const gesti = consigliPer(D.profilo, 'autoascolto').map(c => puntoDi(c)), mancano = gesti.filter(g => g.stato !== 'fatto');
+  if (!gesti.length) return null;
+  const parti = gesti.map(g => g.consiglio.nome_breve.replace(/^Auto\S+ (del |della )?/, '')).join(', ');   // "Autopalpazione del seno" -> "seno"
+  return rigaConAzioni({ prima: tessera('autoascolto'), nome: 'Autoascolto di ' + MESI[new Date().getMonth()], sotto: el('span.sotto', { testo: maiuscola(parti) }),
+    fai: () => foglioConsigli('Autoascolto', gesti.map(rigaConsiglio)) },
+    !mancano.length ? segnoStato('fatto') : el('button.btn', { type: 'button', id: 'autoascolto-fatto', testo: 'Fatto', onclick: () => {
+      const nuovi = mancano.map(g => metti('fatti', { voce: g.consiglio.id, data: giorno(), nota: '' }));
+      conAnnulla('Autoascolto segnato', () => nuovi.forEach(f => togli('fatti', f.id)));
+    } }));
+}
+
+// ---------- rotta: alle spalle, oggi, davanti a te ----------
+function casaRotta() {
+  const { spalle, davanti } = rottaDi(D.profilo, D.fatti), oggi = giorno();
+  if (!spalle.length) return [partiDaQui()];
+  const tappa = (t, vuota) => el('a.tappa', { href: '#scheda/' + t.consiglio.id }, tessera(t.consiglio.area, vuota ? 'piccola.vuota' : 'piccola'),
+    el('span.mono', { testo: meseBreve(t.data) }), el('span.nome-e-stato', {}, el('span.nome', { testo: t.consiglio.nome_breve }), t.stato && t.stato !== 'regola' && segnoStato(t.stato)));
+  // delle passate si vedono le ultime quattro e quelle da riprendere, delle prossime le prime cinque
+  const [passate, altrePassate] = elencoCorto('spalle', 'Altre', spalle.map(t => tappa(t, t.stato)), i => spalle[i].stato || i >= spalle.length - 4);
+  const [prossime, altreProssime] = elencoCorto('davanti', 'Altre', davanti.map(t => tappa(t, true)), i => i < 5);
+  return [el('div.rotta', {},
+    el('h2.occhiello', { testo: 'Alle spalle' }), altrePassate, passate,
+    el('p.oggi', {}, el('span.mono', { testo: `Oggi - ${+oggi.slice(8)} ${meseBreve(oggi)}` })),
+    davanti.length > 0 && el('h2.occhiello', { testo: 'Davanti a te' }), prossime, altreProssime)];
+}
+
+// ---- 61-profilo.js ----
+// PROFILO: tre domande, una per volta. Alla prima apertura occupano tutto lo schermo; da Impostazioni cambiano il profilo che c'è.
+// Date e documenti non si toccano mai. Ogni passo sta nella cronologia, così anche il tasto Indietro del telefono torna alla domanda prima.
+
+let risposte = null;   // ciò che si sta rispondendo: { perAltri, anno, sesso }. Resta passando da una domanda all'altra; si salva solo alla fine
+const ETA_MASSIMA = 120;
+
+function vistaProfilo() {
+  const inizio = !D.profilo, stato = history.state || {}, n = stato.domanda || 1;
+  risposte = risposte || stato.risposte || { perAltri: false, ...D.profilo };
+  const errore = el('p.errore', { id: 'profilo-errore', role: 'alert' });
+  const zitto = () => { errore.textContent = ''; };   // appena si cambia qualcosa l'avviso va via
+  const [domanda, aiuto, corpo, controlla] = [domandaPersona, domandaAnno, domandaSesso][n - 1]();
+  return [el('form.profilo' + (inizio ? '.inizio' : ''), { novalidate: true, onclick: zitto, oninput: zitto, onsubmit: e => {
+    e.preventDefault();
+    errore.textContent = controlla();
+    if (errore.textContent) return;
+    if (n === 3) { salvaProfilo(inizio); return; }
+    history.pushState({ ...history.state, domanda: n + 1, risposte }, '');
+    mostraDomanda();
+  } },
+    el('div.passo-testa', {}, inizio ? marchio(40) : el('span'),
+      el('span.quadretti', {}, [1, 2, 3].map(i => el('i' + (i <= n ? '.pieno' : ''))), el('span.mono', { testo: n + ' di 3' }))),
+    el('div.domanda', {}, el('h2', { tabindex: '-1', testo: domanda }), aiuto),
+    corpo, errore,
+    el('div.avanti', {}, n > 1 && el('button.btn', { type: 'button', id: 'domanda-prima', testo: 'Indietro', onclick: () => history.back() }),
+      el('button.btn.principale', { id: 'avanti', testo: n < 3 ? 'Avanti' : inizio ? 'Accendi il faro' : 'Salva' })),
+    inizio && n === 1 && el('div.gia-dati', {}, DROPBOX && el('a.rimando', { href: '#sincronizzazione', testo: 'Ho già i dati su Dropbox' }), el('a.rimando', { href: '#copia', testo: 'Ho già una copia' })))];
+}
+
+// ogni domanda: testo, "i", controllo, e una verifica che dà le parole da mostrare quando manca qualcosa (vuote se va bene)
+function domandaPersona() {
+  return ['Per chi accendiamo la luce?', info('profilo'), scelteProfilo('perAltri', [[false, 'Per me', 'persona'], [true, 'Per un\'altra persona', 'persona']]), () => ''];
+}
+function domandaSesso() {
+  return ['Sesso alla nascita', info('sesso'), scelteProfilo('sesso', [['F', 'Femminile'], ['M', 'Maschile'], ['E', 'Entrambi']]),
+    () => (risposte.sesso ? '' : 'Scegli una delle tre: con "Entrambi" vedi i consigli di tutti e due.')];
+}
+function domandaAnno() {
+  const questo = new Date().getFullYear();
+  const casella = el('input.casella', { inputmode: 'numeric', maxlength: 4, autocomplete: 'off', placeholder: 'anno', 'aria-label': 'Anno di nascita', 'aria-describedby': 'profilo-errore',
+    value: risposte.anno || null, oninput: () => { risposte.anno = +casella.value; } });
+  const sposta = di => { risposte.anno = (risposte.anno || questo - 40) + di; casella.value = risposte.anno; };
+  return ['Anno di nascita', info('anno'), el('div.anno', {},
+    el('button.btn', { type: 'button', 'aria-label': 'Un anno prima', onclick: () => sposta(-1) }, icona('meno')), casella,
+    el('button.btn', { type: 'button', 'aria-label': 'Un anno dopo', onclick: () => sposta(1) }, icona('piu'))), () => {
+    const eta = questo - risposte.anno;
+    return eta >= DATABASE.meta.eta_minima_app && eta <= ETA_MASSIMA ? ''
+      : eta >= 0 && eta < DATABASE.meta.eta_minima_app ? `faro è pensato dai ${DATABASE.meta.eta_minima_app} anni in su: i suoi consigli valgono per gli adulti.`
+      : 'Scrivi l\'anno con quattro cifre, per esempio 1974.';
+  }];
+}
+function scelteProfilo(campo, scelte) {
+  return el('div.scelte', {}, scelte.map(([valore, testo, disegno]) => el('button.scelta', { type: 'button', id: `${campo}-${valore}`, 'aria-pressed': String(risposte[campo] === valore),
+    onclick: () => { risposte[campo] = valore; disegna(); } }, disegno && icona(disegno), el('span', { testo }))));
+}
+
+function mostraDomanda() {
+  disegna();
+  scrollTo(0, 0);
+  const domanda = document.querySelector('.domanda h2');
+  if (domanda) domanda.focus();   // chi usa la voce o la tastiera riparte dalla domanda
+}
+addEventListener('popstate', () => { if (document.querySelector('.profilo')) mostraDomanda(); });
+addEventListener('hashchange', () => { if (D && D.profilo) risposte = null; });   // uscire senza finire non cambia nulla
+
+function salvaProfilo(inizio) {
+  const { anno, sesso, perAltri } = risposte;
+  D.profilo = { ...D.profilo, anno, sesso, perAltri, modificato: Date.now() };
+  risposte = null;
+  const riuscito = salva();
+  if (!inizio && riuscito) avviso('Profilo salvato');
+  // si restituiscono i passi delle domande, più quello che porta alla schermata di prima quando c'è
+  if (inizio) history.go(-2); else if (passo > 0) history.go(-3); else location.replace('#');
+}
+
+// ---- 62-consigli.js ----
+// CONSIGLI: l'elenco per gruppo e per area, la scheda di ognuno, "Segna fatto", le situazioni e ciò che non serve.
+// I testi arrivano tutti dal database (24-consigli.js): qui si decide solo dove metterli.
+
+const UNO_DEL_GRUPPO = { ritmi: 'ritmo', tappe: 'tappa dell\'età', autoascolto: 'una volta al mese', situazioni: 'situazione', valutazione: 'in valutazione' };
+// le sezioni della scheda, nell'ordine in cui compaiono: si mostrano solo quelle che hanno un testo
+const PARTI_SCHEDA = [['riguarda_se', 'Ti riguarda?'], ['target_condizione', 'A chi è rivolto'], ['fase', 'A che punto siamo'], ['serve_a', 'A cosa serve'], ['previene', 'Che cosa previene'],
+  ['svolgimento', 'Come si svolge'], ['preparazione', 'Come prepararsi'], ['durata', 'Quanto dura'], ['specialista', 'A chi rivolgersi'], ['focus', 'Da sapere'], ['nota_regionale', 'Da Regione a Regione']];
+sezioniAperte.add('gruppo-ritmi');
+
+// ---------- pezzi comuni a casa e consigli ----------
+const maiuscola = t => t[0].toUpperCase() + t.slice(1);
+// un rimando del database, come "vedi C03", si legge con il nome del consiglio
+const leggibile = t => maiuscola(t.replace(/\b[ABCS]\d\d\b/g, id => (consiglioDi(id) || { nome_breve: id }).nome_breve));
+const nomeReferto = c => (c.categoria === 'vaccino' ? 'certificato' : 'referto');
+const testiDi = c => ({ ...c, ...c.descrizione_lunga, fase: c.fase_attuale || c.fase_attuale_italia });
+
+// puntoDi(consiglio) -> { consiglio, stato, ultima, prossima }. Stato e prossima solo per ciò che vale per il profilo ed è offerto oggi:
+// situazioni e voci in valutazione tengono la data segnata, ma nessuno stato.
+function puntoDi(c, fatti = D.fatti) {
+  const s = situazioneDi(c, D.profilo, fatti);
+  return c.asse && gruppoDi(c) !== 'valutazione' && valePer(c, D.profilo) ? { consiglio: c, ...s } : { consiglio: c, stato: null, ultima: s.ultima, prossima: null };
+}
+const inOrdine = consigli => consigli.map(c => puntoDi(c)).sort((a, b) => (a.prossima || '9').localeCompare(b.prossima || '9'));
+
+function rigaConsiglio({ consiglio: c, stato, prossima }) {
+  return el('a.voce', { href: '#scheda/' + c.id }, tessera(c.area), el('span.nome-e-stato', {},
+    el('span.testi', {}, el('span.nome', { testo: c.nome_breve }), el('span.sotto', { testo: (prossima ? meseBreve(prossima) + ' - ' : '') + c.ritmo_breve })), stato && segnoStato(stato)));
+}
+
+// foglio con un elenco di consigli
+function foglioConsigli(titolo, righe, ...altro) { foglio(titolo, el('div.gruppo', {}, righe), ...altro); }
+
+// elencoCorto('davanti', 'Altre', righe, i => i < 5) -> [righe da mostrare, pulsante "Altre N" oppure null]. Un elenco aperto resta aperto finché l'app è aperta.
+const elenchiAperti = new Set();
+function elencoCorto(nome, parola, righe, inVista) {
+  const prime = righe.filter((r, i) => inVista(i)), aperto = elenchiAperti.has(nome);
+  if (righe.length - prime.length < 2) return [righe, null];   // per una riga sola il pulsante occuperebbe lo stesso posto
+  return [aperto ? righe : prime, el('button.btn.piatto.altre-righe', { type: 'button', id: 'altri-' + nome, testo: aperto ? 'Mostra meno' : `${parola} ${righe.length - prime.length}`,
+    onclick: () => { aperto ? elenchiAperti.delete(nome) : elenchiAperti.add(nome); disegna(); } })];
+}
+
+// piega('id', titolo, riassunto, contenuto...): una sezione chiudibile come riga di un gruppo, con testi da leggere dentro
+function piega(id, titolo, riassunto, ...contenuto) {
+  const s = sezione(id, titolo, riassunto, ...contenuto);
+  s.classList.remove('scheda');
+  s.lastChild.className = 'piega';
+  return s;
+}
+const paragrafo = (titolo, testo) => testo && el('div', {}, el('h3.occhiello', { testo: titolo }), el('p', { testo: leggibile(testo) }));
+const fonteDi = v => el('div.fonte', {}, el('h3.occhiello', { testo: 'Fonte' }), collegamento(v.fonte, v.url_fonte), el('p.tenue', { testo: `Ultimo controllo: ${dataBreve(v.data_revisione)}` }));
+
+// conAnnulla('Data eliminata', () => ...): chiude una modifica. Salva, ridisegna e offre "Annulla"; se non si è salvato parla la striscia.
+function conAnnulla(testo, annulla) {
+  const riuscito = salva();
+  disegna();
+  if (riuscito) avviso(testo, { azione: { testo: 'Annulla', fai: () => { annulla(); salva(); disegna(); } } });
+}
+
+// ---------- elenco ----------
+function vistaConsigli() {
+  const { profilo } = D, situazioni = consigliPer(profilo, 'situazioni').length, quanti = t => el('span.tenue', { testo: String(t) });
+  const gruppo = g => {
+    const righe = inOrdine(consigliPer(profilo, g)).map(rigaConsiglio), [viste, altre] = elencoCorto(g, 'Altri', righe, i => i < 4);
+    if (!righe.length) return null;
+    const s = piega('gruppo-' + g, GRUPPI[g], String(righe.length), ...viste, altre);
+    s.lastChild.className = 'elenco';
+    return s;
+  };
+  const riguarda = voce({ nome: GRUPPI.situazioni, dopo: quanti(conta(situazioni, 'situazione', 'situazioni')), href: '#situazioni', freccia: true });
+  const nonServe = voce({ nome: 'Cosa non serve di routine', dopo: quanti(DATABASE.non_raccomandati_di_routine.voci.length), href: '#non-serve', freccia: true });
+  return [
+    el('div.testa', {}, el('h2', { testo: 'Consigli' }), el('span.conta', { testo: daSegnarePer(profilo).length + (profilo.perAltri ? ' in tutto' : ' per te') }), el('span.cresce'), info('consigli')),
+    segmenti('consigli', 'Ordine dei consigli', [['gruppo', 'Per gruppo'], ['area', 'Per area']], D.imp.consigli, v => imposta('consigli', v)),
+    ...(D.imp.consigli === 'area' ? [el('div.griglia', {}, Object.keys(AREE).map(riquadroArea)), el('div.gruppo', {}, riguarda, nonServe)]
+      : [el('div.gruppo', {}, gruppo('ritmi'), gruppo('tappe'), gruppo('autoascolto'), riguarda, gruppo('valutazione'), nonServe)])
+  ];
+}
+
+// un'area: icona, quanti consigli, lo stato che viene prima. Toccandola si apre l'elenco.
+function riquadroArea(area) {
+  const voci = inOrdine(consigliPer(D.profilo).filter(c => c.asse && c.area === area));
+  if (!voci.length) return null;
+  const stato = ['riprendere', 'presto', 'segnare', 'regola'].find(s => voci.some(v => v.stato === s));
+  return el('button.area', { type: 'button', id: 'area-' + area, onclick: () => foglioConsigli(AREE[area], voci.map(rigaConsiglio)) },
+    el('span.capo', {}, tessera(area), el('span.mono', { testo: String(voci.length) })), el('span.nome', { testo: AREE[area] }),
+    stato ? segnoStato(stato) : el('span.stato', { testo: voci[0].consiglio.ritmo_breve }));
+}
+
+// ---------- scheda ----------
+function vistaScheda(id) {
+  if (!D.profilo) return vistaProfilo();
+  const c = consiglioDi(id), gruppo = gruppoDi(c), testi = testiDi(c), { stato, ultima, prossima } = puntoDi(c);
+  const perData = (a, b) => b.data.localeCompare(a.data), fatti = D.fatti.filter(f => f.voce === id).sort(perData), documenti = D.documenti.filter(d => d.voce === id).sort(perData);
+  // Non si segna ciò che oggi non è offerto, né le situazioni che non sono un esame: segnarle direbbe qualcosa sulla salute di chi legge.
+  const siSegna = gruppo === 'situazioni' ? ['screening', 'controllo'].includes(c.categoria) : gruppo !== 'valutazione';
+  const eta = c.eta_min && c.eta_max ? `da ${c.eta_min} a ${c.eta_max} anni` : c.eta_min ? `da ${c.eta_min} anni` : c.eta_max ? `fino a ${c.eta_max} anni` : '';
+  const data = (titolo, testo, viva) => el('div', {}, el('p.occhiello', { testo: titolo }), el('p.data-grande' + (viva ? '.viva' : ''), { testo }));
+  return [
+    el('div.testa.scheda-testa', {}, tessera(c.area, 'grande'), el('div.cresce', {}, el('p.tenue', { testo: AREE[c.area] + ' - ' + UNO_DEL_GRUPPO[gruppo] }), stato && segnoStato(stato)), info('ritmo')),
+    el('div.scheda.date', {},
+      (siSegna || ultima) && el('div.due', {}, data('Ultima volta', ultima ? dataBreve(ultima) : 'non segnata'),
+        prossima && data(stato === 'riprendere' ? 'Da riprendere da' : 'Prossima', meseLungo(prossima), stato !== 'regola')),
+      el('p.mono', { testo: [c.periodicita_consigliata, eta].filter(Boolean).join(' - ') })),
+    el('p.testo-lungo', { testo: leggibile(c.descrizione_breve) }),
+    el('div.azioni.pari', {},
+      siSegna && el('button.btn.principale', { type: 'button', id: 'segna', testo: 'Segna fatto', onclick: () => segnaFatto(id) }),
+      c.asse !== 'C' && el('button.btn', { type: 'button', id: 'aggiungi-referto', testo: 'Aggiungi ' + nomeReferto(c), onclick: () => nuovoDocumento({ voce: id, titolo: c.nome_breve, cartella: c.area }) })),
+    documenti.length + fatti.length > 0 && el('div.gruppo', {},
+      documenti.length > 0 && piega(id + '-documenti', 'Documenti collegati', String(documenti.length),
+        ...documenti.map(d => voce({ nome: d.titolo, sotto: dataBreve(d.data) + ' - ' + TIPI[d.tipo], href: '#documento/' + d.id, freccia: true }))),
+      fatti.length > 0 && piega(id + '-date', 'Date segnate', String(fatti.length), el('ul.date-segnate', {}, fatti.map(rigaData))),
+      fatti.length > 0 && notaDi(fatti[0])),
+    el('div.gruppo', {}, PARTI_SCHEDA.filter(([chiave]) => testi[chiave]).map(([chiave, titolo]) => piega(id + '-' + chiave, titolo, '', el('p', { testo: leggibile(testi[chiave]) })))),
+    fonteDi(c),
+    el('p.tenue', { testo: 'faro non è un medico: per i tuoi tempi senti il tuo.' })
+  ];
+}
+
+function rigaData(f, i) {
+  return el('li', {}, el('span.testi', {}, el('span.mono', { testo: dataBreve(f.data) }), i > 0 && f.nota && el('span', { testo: f.nota })),   // la nota dell'ultima volta ha la sua sezione
+    el('button.bi', { type: 'button', 'aria-label': 'Elimina la data ' + dataBreve(f.data), onclick: () => { const tolta = togli('fatti', f.id); conAnnulla('Data eliminata', () => metti('fatti', tolta)); } }, icona('cestino')));
+}
+
+// La nota sta con l'ultima data segnata e si salva mentre si scrive: niente da confermare, niente da perdere.
+function notaDi(fatto) {
+  const riassunto = t => (t.trim() ? 'scritta' : 'nessuna');
+  const casella = el('textarea.casella', { 'aria-label': 'Nota del ' + dataBreve(fatto.data), placeholder: 'Facoltativa', oninput: () => {
+    fatto = metti('fatti', { ...fatto, nota: casella.value });
+    salva();
+    s.querySelector('.sezione-riassunto').textContent = riassunto(casella.value);
+  } });
+  casella.value = fatto.nota || '';
+  const s = piega(fatto.voce + '-nota', 'Nota', riassunto(casella.value), casella);
+  return s;
+}
+
+// ---------- segna fatto ----------
+function segnaFatto(id) {
+  const c = consiglioDi(id), oggi = giorno(), nascita = D.profilo.anno + '-01-01';
+  let allegato = null;
+  const quando = el('input.casella', { type: 'date', id: 'segna-quando', 'aria-label': 'Quando', value: oggi, min: nascita, max: oggi, oninput: () => aggiorna() });
+  const nota = el('input.casella', { id: 'segna-nota', 'aria-label': 'Nota', placeholder: 'Facoltativa', autocomplete: 'off' });
+  const errore = el('p.errore', { role: 'alert' }), prossima = el('output.mono'), quandoProssima = el('p.prossima', {}, el('span.tenue', { testo: 'Prossima' }), prossima);
+  const allegati = el('div.azioni.pari'), segna = el('button.btn.principale.largo', { id: 'segna-conferma', testo: 'Segna' });
+  // aggiorna() -> true se la data va bene; intanto riscrive la prossima
+  const aggiorna = () => {
+    const bene = dataValida(quando.value) && quando.value >= nascita && quando.value <= oggi, s = bene && puntoDi(c, [...D.fatti, { voce: id, data: quando.value }]);
+    quandoProssima.hidden = !(s && s.prossima);
+    prossima.textContent = s && s.prossima ? meseLungo(s.prossima) : '';
+    errore.textContent = '';
+    return bene;
+  };
+  const mostraAllegato = () => allegati.replaceChildren(...(allegato
+    ? [el('button.btn', { type: 'button', id: 'togli-allegato', 'aria-label': 'Togli ' + allegato.nome, onclick: () => { allegato = null; mostraAllegato(); } }, el('span.nome-allegato', { testo: allegato.nome }), icona('chiudi'))]
+    : [['foto', 'Foto', 'foto'], ['file', 'File', 'referto']].map(([tipo, testo, disegno]) =>
+      el('button.btn', { type: 'button', id: 'allega-' + tipo, onclick: async () => { allegato = await scegliAllegato(tipo); if (allegato) mostraAllegato(); } }, icona(disegno), testo))));
+  const conferma = async e => {
+    e.preventDefault();
+    if (!aggiorna()) { errore.textContent = 'Scegli un giorno fino a oggi.'; quando.focus(); return; }
+    const data = quando.value;
+    let documento = null;
+    if (allegato) {   // prima il documento: se non si salva il foglio resta aperto, con tutto ciò che si è scritto
+      segna.disabled = true;
+      documento = await salvaDocumento({ titolo: c.nome_breve, tipo: c.categoria === 'vaccino' ? 'vaccino' : 'referto', data, cartella: c.area, voce: id, nota: '' }, allegato.blob);
+      segna.disabled = false;
+      if (!documento) { errore.textContent = 'Il documento non si è salvato: riprova, oppure toglilo e segna solo la data.'; return; }
+    }
+    const fatto = metti('fatti', { voce: id, data, nota: nota.value.trim() });
+    f.close();
+    conAnnulla('Segnato: ' + c.nome_breve, () => { togli('fatti', fatto.id); if (documento) togli('documenti', documento.id); });
+  };
+  mostraAllegato();
+  aggiorna();
+  const f = foglio('Segna fatto', el('div.testa', {}, tessera(c.area), el('b', { testo: c.nome_breve })), el('form.segna', { novalidate: true, onsubmit: conferma },
+    campo('Quando', null, quando), c.asse !== 'C' && campo(maiuscola(nomeReferto(c)), null, allegati), campo('Nota', null, nota), errore, quandoProssima, segna));
+}
+
+// ---------- situazioni e cosa non serve ----------
+// Nessuna domanda: chi legge sa se lo riguardano. Con una chiave (#situazioni/S01) quella voce è già aperta.
+function vistaSituazioni(aperta) {
+  if (!D.profilo) return vistaProfilo();
+  if (aperta) sezioniAperte.add('situazione-' + aperta);
+  return [
+    el('div.testa', {}, el('p.tenue.cresce', { testo: 'Sai tu se ti riguardano: apri e leggi con calma.' }), info('situazioni')),
+    el('div.gruppo', {}, consigliPer(D.profilo, 'situazioni').map(c => {
+      const s = piega('situazione-' + c.id, c.nome_breve, '', el('p', { testo: leggibile(c.descrizione_breve) }), paragrafo('Ti riguarda?', c.riguarda_se),
+        paragrafo('A che punto siamo', c.fase_attuale), fonteDi(c), el('a.btn', { href: '#scheda/' + c.id, testo: 'Apri la scheda' }));
+      s.firstChild.prepend(tessera(c.area));
+      return s;
+    }))
+  ];
+}
+
+function vistaNonServe() {
+  const elenco = DATABASE.non_raccomandati_di_routine;
+  return [
+    el('p', { testo: 'Senza sintomi e senza un motivo preciso, questi esami fatti di routine non sono consigliati.' }),
+    el('div.gruppo', {}, elenco.voci.map((v, i) => piega('non-serve-' + i, v.nome, '', paragrafo('Perché', v.perche), paragrafo('Quando invece serve', v.eccezione)))),
+    fonteDi(elenco)
+  ];
+}
 
 // ---- 70-impostazioni.js ----
 // IMPOSTAZIONI E GUIDA. Le Impostazioni si aprono solo dall'ingranaggio in barra (Regola R3); la Guida dalle Impostazioni e dalle "i" (R5).
@@ -1727,7 +2201,7 @@ function alberoDropbox() {
 function vistaSincronizzazione() {
   if (!DROPBOX) return [el('p.testo-lungo', { testo: 'La copia su Dropbox non è ancora attiva in questa versione.' })];
   if (!collegato()) return [
-    el('div.riga', {}, el('span.tessera.grande', {}, icona('nuvola')), el('h2.cresce', { testo: 'Una copia nel tuo Dropbox' }), info('dropbox')),
+    el('div.testa', {}, el('span.tessera.grande', {}, icona('nuvola')), el('h2.cresce', { testo: 'Una copia nel tuo Dropbox' }), info('dropbox')),
     alberoDropbox(),
     el('button.btn.principale.largo', { type: 'button', id: 'collega', testo: 'Collega Dropbox', onclick: collega }),
     el('div.gruppo', {}, voce({ id: 'chi-vede', nome: 'Chi può vedere i file', href: '#guida/chiVede', freccia: true }), voce({ id: 'riprendi', nome: 'Ho già i dati su Dropbox', href: '#guida/riprendi', freccia: true }))
@@ -1738,7 +2212,7 @@ function vistaSincronizzazione() {
     problema && el('section.scheda.blocco', { role: 'status' }, el('p', { testo: sincro.testo }),
       el('div.azioni', {}, el('button.btn', { type: 'button', id: 'riprova', testo: sincro.scaduto ? 'Collega di nuovo' : 'Riprova', onclick: sincro.scaduto ? collega : sincronizza }))),
     el('section.gruppo', {},
-      el('div.riga.dato', {}, el('span', { testo: 'Stato' }), el('b', { id: 'stato-dropbox', testo: lavora ? 'Al lavoro' : problema ? 'In attesa' : 'Sincronizzato' }), info('dropbox')),
+      el('div.dato', {}, el('span', { testo: 'Stato' }), el('b', { id: 'stato-dropbox', testo: lavora ? 'Al lavoro' : problema ? 'In attesa' : 'Sincronizzato' }), info('dropbox')),
       el('div.dato', {}, el('span', { testo: 'Ultima' }), el('span.mono', { testo: quandoSincro() })),
       el('div.dato', {}, el('span', { testo: 'Contenuto' }), el('span.mono', { testo: conta(D.documenti.length, 'documento', 'documenti') + ', ' + pesoTotale() }))),
     el('section.scheda.blocco', {}, scelta('auto', 'Sincronizza da sola', info('dropboxAuto')),

@@ -156,7 +156,12 @@ function sezione(nome, titolo, riassunto, ...contenuto) {
 // finché è aperta tiene un passo in più nella cronologia, e lo restituisce quando si chiude in un altro modo.
 function finestra(etichetta, ...contenuto) {
   const f = el('dialog.finestra', { 'aria-label': etichetta,
-    onclick: e => { if (e.target === f) f.close(); },
+    onclick: e => {
+      // un collegamento a un'altra schermata prende il posto della finestra nella cronologia: Indietro torna alla schermata, non a un passo vuoto
+      const legame = e.target.closest('a[href^="#"]');
+      if (legame) { e.preventDefault(); location.replace(legame.getAttribute('href')); }
+      if (legame || e.target === f) f.close();
+    },
     onclose: () => { f.remove(); if (history.state && history.state.finestra) history.back(); } }, el('div', {}, contenuto));
   document.body.append(f);
   f.showModal();

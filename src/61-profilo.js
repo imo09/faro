@@ -24,7 +24,7 @@ function vistaProfilo() {
     corpo, errore,
     el('div.avanti', {}, n > 1 && el('button.btn', { type: 'button', id: 'domanda-prima', testo: 'Indietro', onclick: () => history.back() }),
       el('button.btn.principale', { id: 'avanti', testo: n < 3 ? 'Avanti' : inizio ? 'Accendi il {{NOME}}' : 'Salva' })),
-    inizio && n === 1 && el('div.gia-dati', {}, el('a.rimando', { href: '#sincronizzazione', testo: 'Ho già i dati su Dropbox' }), el('a.rimando', { href: '#copia', testo: 'Ho già una copia' })))];
+    inizio && n === 1 && el('div.gia-dati', {}, DROPBOX && el('a.rimando', { href: '#sincronizzazione', testo: 'Ho già i dati su Dropbox' }), el('a.rimando', { href: '#copia', testo: 'Ho già una copia' })))];
 }
 
 // ogni domanda: testo, "i", controllo, e una verifica che dà le parole da mostrare quando manca qualcosa (vuote se va bene)

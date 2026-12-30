@@ -2,7 +2,7 @@
 // La memoria porta nome, versione e impronta del contenuto, scritti dalla build: a ogni pubblicazione questo file cambia,
 // il browser se ne accorge e prepara la versione nuova accanto a quella in uso. La nuova entra solo quando l'app lo chiede
 // (pulsante "Aggiorna") oppure quando l'app è stata chiusa del tutto: pagina e memoria restano sempre della stessa versione.
-const MEMORIA = 'faro-2.0.0-1a6a60e9';
+const MEMORIA = 'faro-2.0.0-aa7027fd';
 const FILE = ['./', 'manifest.webmanifest', 'icone/icona.svg', 'icone/icona-192.png', 'icone/icona-512.png', 'icone/icona-maschera-512.png'];
 
 // installazione: i file si leggono dalla rete saltando la copia del browser, così non entra una pagina vecchia (errore E1)
