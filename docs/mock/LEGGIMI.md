@@ -13,14 +13,15 @@ Sei proposte di identità per faro, con le stesse schermate e gli stessi dati di
 | 5 | quadro | fa sopra, ro sotto, la "o" accesa | Quadro: quattro riquadri |
 | 6 | giro | un anello e un punto che gira | Anno: quadrante dei mesi |
 
-## Identità scelta: quadro, seconda stesura
+## Identità scelta: quadro
 
-Il 30/12/2026 è stata scelta la proposta 5. La seconda stesura ne ridisegna il marchio e completa le schermate.
+Il 30/12/2026 è stata scelta la proposta 5. Le pagine da A a G della tela ne ridisegnano il marchio e completano le schermate. Le decisioni sono in `docs/riepilogo-scelte.md`, sezione 15.
 
-1. **Marchio**: quattro lettere in celle quadrate uguali, allineate sui quattro lati. Tre alternative per la "a" (tonda con asta, ad arco, a punta), ognuna anche con bordo spesso.
-2. **Icone**: un segno a tratto per ogni area, lo stesso per i consigli e per le cartelle dei documenti.
-3. **Schermate**: avvio e profilo, casa (vista Quadro e vista Rotta), consigli, documenti a cartelle, impostazioni, Dropbox, promemoria, guida, avvisi, dati illeggibili.
+1. **Marchio**: quattro lettere in celle quadrate uguali, allineate sui quattro lati; la "O" piena è l'elemento più evidente. Due famiglie a confronto, ognuna in due spessori: B con la A ad arco, e "dal cerchio" con f, a, r minuscole.
+2. **Icone**: un segno a tratto e una tinta tenue per ogni area, gli stessi per i consigli e per le cartelle dei documenti.
+3. **Schermate**: avvio e profilo, casa (vista Quadro e vista Rotta), consigli, documenti a cartelle, impostazioni, Dropbox, promemoria, guida, avvisi, dati illeggibili, primo avvio, situazioni, cosa non serve, copia di sicurezza, fonti, pagina del fascicolo.
 4. **Dropbox**: file in chiaro, con le stesse cartelle della sezione Documenti.
+5. **Per cambiare variante o spessore del marchio**: le due costanti `VAR` e `PESO` in cima alla parte "marchio" di `gen/q_base.py`.
 
 ## Cosa c'è qui
 
@@ -31,7 +32,8 @@ Il 30/12/2026 è stata scelta la proposta 5. La seconda stesura ne ridisegna il 
 | `gen/case.py` | le sei schermate di casa |
 | `gen/tavole.py` | tavola d'identità e tavola di confronto |
 | `gen/q_base.py` | quadro: marchio a quattro lettere, icone delle aree, telefono, dati di esempio |
-| `gen/q_schermi.py` | quadro: tutte le schermate |
+| `gen/q_schermi.py` | quadro: schermate principali |
+| `gen/q_altre.py` | quadro: schermate di completamento |
 | `gen/q_tavole.py` | quadro: tavole di marchio, identità e icone |
 | `gen/gen.py` | scrive le tavole e un'anteprima locale |
 | `gen/foto.cjs` | fotografa l'anteprima e segnala testi fuori tavola |

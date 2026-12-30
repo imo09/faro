@@ -4,10 +4,10 @@ from q_base import *
 F = lambda nome_file: f'q-{nome_file}.dc.html'
 
 # ================================================================ B. avvio e profilo
-def avvio_q(cornice=False):
+def avvio_q(cornice=False, variante=VAR):
     fondo, segno, luce, tenue = '#17181C', '#F1F0EA', '#F5C443', '#B4B6BC'
     lato = 268 if cornice else 220
-    m = marchio_q(lato, segno, luce, 'tonda', cornice=cornice)
+    m = marchio_q(lato, segno, luce, variante, cornice=cornice)
     return (f'<a href="{F("profilo-1")}" aria-label="Entra in faro" style="display: block; width: 390px; height: 844px; box-sizing: border-box; background: {fondo}; color: {segno}; {FONT}; position: relative; overflow: hidden; text-decoration: none">'
             f'<div style="position: absolute; left: {(390 - lato) / 2:.0f}px; top: {250 if not cornice else 226}px">{m}</div>'
             f'<div style="position: absolute; left: 0; bottom: 40px; width: 390px; display: flex; flex-direction: column; align-items: center; gap: 6px">'
@@ -91,12 +91,7 @@ def casa_quadro(tema='chiaro', sopra='', striscia='', fab=True, autoascolto=True
     return tel(tema, _viste(t, 'quadro', vivo) + griglia + prossima + docs + auto, attiva='casa', fab=fab, sopra=sopra, striscia=striscia, vivo=vivo)
 
 def _tappa(t, quando, cosa, area, st=None, href=None, fatta=False):
-    if fatta:
-        nodo = (f'<span style="width: 30px; height: 30px; border-radius: {RQ}px; background: {t["testo2"]}; box-sizing: border-box; display: flex; align-items: center; justify-content: center; flex: none">{ico(area, 18, t["fondo"])}</span>')
-    elif st == 'da riprendere':
-        nodo = (f'<span style="width: 30px; height: 30px; border-radius: {RQ}px; background: {t["fondo"]}; border: 2px solid {t["accento_testo"]}; box-sizing: border-box; display: flex; align-items: center; justify-content: center; flex: none">{ico(area, 18, t["accento_testo"])}</span>')
-    else:
-        nodo = (f'<span style="width: 30px; height: 30px; border-radius: {RQ}px; background: {t["fondo"]}; border: 1.5px solid {t["contorno"]}; box-sizing: border-box; display: flex; align-items: center; justify-content: center; flex: none">{ico(area, 18, t["testo"])}</span>')
+    nodo = tessera(area, t, 30, vuoto=not fatta)
     dx = stato(st, t, 12) if st else ''
     tag = 'a' if href else 'div'
     h = f' href="{href}"' if href else ''
@@ -153,8 +148,8 @@ def consigli(vista='gruppi'):
                         f'{i_(t)}<span style="flex: 1"></span><span style="{MONO}; font-size: 14px; color: {t["testo2"]}">9</span>{ico("su", 20, t["testo2"])}</div>'
                         + ''.join(_riga_consiglio(t, c) for c in ritmi)
                         + f'<a href="#" style="display: flex; align-items: center; min-height: 44px; padding: 0 14px; color: {t["accento_testo"]}; font-size: 15px; font-weight: 600; text-decoration: underline">Altri 5</a>')
-        chiuse = gruppo(t, chiusa(t, 'Tappe dell’età', '3') + chiusa(t, 'Autoascolto', '2') + chiusa(t, 'Ti riguarda?', '8 situazioni')
-                        + chiusa(t, 'In valutazione in Europa', '2') + chiusa(t, 'Cosa non serve di routine', '6', ultimo=True))
+        chiuse = gruppo(t, chiusa(t, 'Tappe dell’età', '3') + chiusa(t, 'Autoascolto', '2') + chiusa(t, 'Ti riguarda?', '7 situazioni', href=F('situazioni'))
+                        + chiusa(t, 'In valutazione in Europa', '2') + chiusa(t, 'Cosa non serve di routine', '6', ultimo=True, href=F('non-serve')))
         corpo = aperta + chiuse
     else:
         dati = [('cuore', 1, 'presto da rifare'), ('sangue', 3, 'in regola'), ('seno', 1, 'presto da rifare'), ('intestino', 1, 'da riprendere'),
@@ -212,7 +207,8 @@ def _cima_documenti(t, vivo=True):
             f'<label style="display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 12px; box-sizing: border-box; border: 1px solid {t["contorno"]}; border-radius: {RB}px; background: {t["rialzo"]}; color: {t["testo2"]}; flex: none">{ico("cerca", 20, t["testo2"])}'
             f'<input type="text" placeholder="Cerca per nome, area o anno" aria-label="Cerca nei documenti" style="flex: 1; min-width: 0; border: 0; outline: 0; background: none; {FONT}; font-size: 16px; color: {t["testo"]}"></label>')
 
-def documenti(tema='chiaro', vista='aree', sopra=''):
+def documenti(tema='chiaro', sopra=''):
+    vista = 'aree'
     t = TQ(tema)
     vivo = tema == 'chiaro'
     L = (lambda h: h) if vivo else (lambda h: '#')
@@ -242,7 +238,7 @@ def documenti(tema='chiaro', vista='aree', sopra=''):
                           f'<span style="{MONO}; font-size: 14px; color: {t["testo2"]}">{n}</span>', href='#', ultimo=k == len(lista) - 1, alta=56)
         corpo = gruppo(t, righe)
     coda = f'<div style="padding-right: 72px">{tasto("Fascicolo per il medico", t, href=L(F("fascicolo")), icona="fascicolo")}</div>'
-    return tel(tema, _cima_documenti(t, vivo) + seg + corpo + coda, attiva='documenti', fab=True, sopra=sopra, vivo=vivo)
+    return tel(tema, _cima_documenti(t, vivo) + corpo + coda, attiva='documenti', fab=True, sopra=sopra, vivo=vivo)
 
 def _riga_doc(t, titolo_d, tipo, data, href='#', ultimo=False, sin=''):
     icona = {'Referto': 'referto', 'Vaccino': 'vaccini', 'Ricevuta': 'ricevuta'}.get(tipo, 'altro')
@@ -284,7 +280,7 @@ def aggiungi():
               + segmenti(t, [('Referto', True, None), ('Vaccino', False, None), ('Ricevuta', False, None), ('Altro', False, None)]) + '</div>'
               + gruppo(t, chiusa(t, 'Cartella', 'Seno / 2026', href='#') + chiusa(t, 'Consiglio', 'Mammografia', ultimo=True, href='#'), f'; background: {t["rialzo"]}')
               + tasto('Salva', t, True, F('documenti'), largo=True, extra='; min-height: 48px'))
-    return documenti('chiaro', 'aree', sopra=foglio(t, 'Nuovo documento', dentro, chiudi=F('documenti')))
+    return documenti('chiaro', sopra=foglio(t, 'Nuovo documento', dentro, chiudi=F('documenti')))
 
 def fascicolo():
     t = TQ()
@@ -303,7 +299,7 @@ def fascicolo():
                   f'<span style="{MONO}; font-size: 12px; color: {t["testo2"]}">{d[4]}/{d[3]}</span></label>')
     cima = (f'<div style="display: flex; align-items: center; gap: 8px"><span style="font-size: 15px; color: {t["testo2"]}">Scegli che cosa portare</span><span style="flex: 1"></span>{i_(t)}</div>')
     piede = (f'<div style="flex: 1"></div><div style="display: flex; align-items: center; gap: 12px; padding-top: 12px; border-top: 1px solid {t["linea"]}">'
-             f'<span style="flex: 1"><span style="{MONO}; font-size: 20px">3</span> <span style="font-size: 14px; color: {t["testo2"]}">documenti scelti</span></span>{tasto("Crea il PDF", t, True, icona="fascicolo")}</div>')
+             f'<span style="flex: 1"><span style="{MONO}; font-size: 20px">3</span> <span style="font-size: 14px; color: {t["testo2"]}">documenti scelti</span></span>{tasto("Crea il PDF", t, True, F("fascicolo-pdf"), icona="fascicolo")}</div>')
     return tel('chiaro', cima + gruppo(t, righe) + f'<a href="#" style="display: inline-flex; align-items: center; min-height: 44px; margin: -8px 0; color: {t["accento_testo"]}; font-size: 15px; font-weight: 600; text-decoration: underline">Altri 2</a>' + piede,
                titolo='Fascicolo per il medico', indietro=F('documenti'))
 
@@ -311,10 +307,10 @@ def fascicolo():
 def impostazioni():
     t = TQ()
     g1 = gruppo(t, chiusa(t, 'Profilo', 'Donna, 1974', ultimo=True, href='#', icona='persona'))
-    g2 = gruppo(t, chiusa(t, 'Aspetto', 'Automatico') + chiusa(t, 'Avvio', 'A tempo') + chiusa(t, 'Testo', 'Normale') + chiusa(t, 'Spiegazioni', 'Accese', ultimo=True))
+    g2 = gruppo(t, chiusa(t, 'Aspetto', 'Automatico', href=F('aspetto')) + chiusa(t, 'Avvio', 'A tempo', href=F('aspetto')) + chiusa(t, 'Testo', 'Normale', href=F('aspetto')) + chiusa(t, 'Spiegazioni', 'Accese', ultimo=True, href=F('aspetto')))
     g3 = gruppo(t, chiusa(t, 'Promemoria', '1 mese prima', href=F('promemoria'), icona='promemoria') + chiusa(t, 'Sincronizzazione', 'oggi 08:42', href=F('dropbox'), icona='nuvola')
-                + chiusa(t, 'Copia di sicurezza', '12/12/2026', ultimo=True, href='#', icona='condividi'))
-    g4 = gruppo(t, chiusa(t, 'Consigli e fonti', '1.2 - 11/07/2026', href='#', icona='fonti') + chiusa(t, 'Guida', '', href=F('guida'), icona='guida') + chiusa(t, 'Sostieni faro', '', ultimo=True, href='#', icona='cuore'))
+                + chiusa(t, 'Copia di sicurezza', '12/12/2026', ultimo=True, href=F('copia'), icona='condividi'))
+    g4 = gruppo(t, chiusa(t, 'Consigli e fonti', '1.2 - 11/07/2026', href=F('fonti'), icona='fonti') + chiusa(t, 'Guida', '', href=F('guida'), icona='guida') + chiusa(t, 'Sostieni faro', '', ultimo=True, href='#', icona='cuore'))
     firma = (f'<div style="flex: 1"></div><div style="display: flex; align-items: center; justify-content: center; gap: 12px; padding-bottom: 4px">{marchio_q(28, t["testo"], t["accento"])}'
              f'<span style="{MONO}; font-size: 13px; color: {t["testo2"]}">faro {VERSIONE_APP}</span><span style="{NOME}; font-size: 14px; font-weight: 700"><b>nautargo</b></span></div>')
     return tel('chiaro', g1 + g2 + g3 + g4 + firma, titolo='Impostazioni')

@@ -64,14 +64,16 @@ for v in ORDINE:
 # ---- identità scelta, seconda stesura: pagine da qa a qf
 import q_schermi as qs
 import q_tavole as qt
-PAGINE_Q = [('qa', 'A - marchio e icone'), ('qb', 'B - avvio e profilo'), ('qc', 'C - casa'), ('qd', 'D - consigli'), ('qe', 'E - documenti'), ('qf', 'F - impostazioni, Dropbox, promemoria')]
+import q_altre as qx
+PAGINE_Q = [('qa', 'A - marchio e icone'), ('qb', 'B - avvio e profilo'), ('qc', 'C - casa'), ('qd', 'D - consigli'), ('qe', 'E - documenti'), ('qf', 'F - impostazioni, Dropbox, promemoria'), ('qg', 'G - altre schermate')]
 T = lambda nome_file, titolo, pag, corpo, inter=True, w=390, h=844: (f'q-{nome_file}.dc.html', titolo, pag, w, h, corpo, inter)
 nuove = [
-    T('marchio', 'Marchio - tre alternative', 'qa', qt.tavola_marchio(), False, 1500, 640),
+    T('marchio', 'Marchio - seconda prova', 'qa', qt.tavola_marchio(), False, 1620, 800),
     T('identita', 'Identità quadro', 'qa', qt.tavola_identita(), False, 1200, 844),
-    T('icone', 'Icone delle aree', 'qa', qt.tavola_icone(), False, 1200, 600),
+    T('icone', 'Icone delle aree', 'qa', qt.tavola_icone(), False, 1200, 790),
     T('avvio', 'Avvio', 'qb', qs.avvio_q()),
     T('avvio-cornice', 'Avvio - alternativa con bordo', 'qb', qs.avvio_q(True)),
+    T('avvio-cerchio', 'Avvio - alternativa dal cerchio', 'qb', qs.avvio_q(False, 'cerchio')),
     T('profilo-1', 'Profilo 1 - per chi', 'qb', qs.profilo_1()),
     T('profilo-2', 'Profilo 2 - anno di nascita', 'qb', qs.profilo_2()),
     T('profilo-3', 'Profilo 3 - sesso alla nascita', 'qb', qs.profilo_3()),
@@ -86,7 +88,6 @@ nuove = [
     T('scheda-i', 'Scheda - spiegazione aperta', 'qd', qs.scheda_i()),
     T('segna', 'Scheda - segna fatto', 'qd', qs.segna()),
     T('documenti', 'Documenti - cartelle per area', 'qe', qs.documenti()),
-    T('documenti-anni', 'Documenti - alternativa per anno', 'qe', qs.documenti('chiaro', 'anni')),
     T('cartella', 'Cartella aperta', 'qe', qs.cartella()),
     T('documento', 'Documento', 'qe', qs.documento()),
     T('aggiungi', 'Nuovo documento', 'qe', qs.aggiungi()),
@@ -100,6 +101,13 @@ nuove = [
     T('guida', 'Guida', 'qf', qs.guida()),
     T('avvisi', 'Avvisi - memoria piena e versione nuova', 'qf', qs.avvisi()),
     T('recupero', 'Dati illeggibili', 'qf', qs.recupero()),
+    T('casa-vuota', 'Casa al primo avvio', 'qg', qx.casa_vuota()),
+    T('situazioni', 'Ti riguarda?', 'qg', qx.situazioni()),
+    T('non-serve', 'Cosa non serve di routine', 'qg', qx.non_serve()),
+    T('aspetto', 'Aspetto e avvio', 'qg', qx.aspetto()),
+    T('copia', 'Copia di sicurezza', 'qg', qx.copia()),
+    T('fonti', 'Consigli e fonti', 'qg', qx.fonti()),
+    T('fascicolo-pdf', 'Fascicolo - pagina del PDF', 'qg', qx.fascicolo_pdf(), False, 596, 842),
 ]
 tavole += nuove
 

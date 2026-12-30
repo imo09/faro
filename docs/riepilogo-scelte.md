@@ -1,6 +1,6 @@
 # faro - riepilogo delle scelte fino alla 1.0.0
 
-App **nautargo** di prevenzione e archivio di documenti sanitari. Riepilogo al 29/12/2026.
+App **nautargo** di prevenzione e archivio di documenti sanitari. Riepilogo al 29/12/2026, con le decisioni del 30/12/2026 per la versione 2 nella sezione 15.
 
 Legenda: **[deciso]** scelta confermata. **[fatto]** presente nella 1.0.0. **[non fatto]** deciso ma assente nella 1.0.0. **[proposto]** realizzato o suggerito, mai confermato esplicitamente. **[aperto]** da decidere.
 
@@ -124,13 +124,73 @@ Legenda: **[deciso]** scelta confermata. **[fatto]** presente nella 1.0.0. **[no
 
 ## 13. Punti aperti
 
-70. **Logo e splash**: (a) confermare il faro dall'alto, (b) vedere varianti, (c) rifarli sull'immagine di riferimento, mai arrivata.
+70. **Logo e splash**: chiuso il 30/12/2026, vedi 80-82.
 71. **Indirizzo**: `faro.nautargo.com` è già collegato lato DNS e GitHub, ma il sito non risponde ancora. Cambiarlo dopo l'uso reale farebbe ripartire i dati da zero.
-72. **Prossimo passo**: (a) correzioni all'interfaccia, (b) progetto Android con Capacitor, (c) specifica v2.
-73. **Sincronizzazione**: (a) restare solo sul dispositivo, (b) cloud personale dell'utente, facoltativo e cifrato.
+72. **Prossimo passo**: chiuso il 30/12/2026, vedi 77 e 99.
+73. **Sincronizzazione**: chiuso il 30/12/2026, vedi 90-93.
 
 ## 14. Verifiche del 30/12/2026
 
 74. **Archivio pieno**: se il salvataggio non riesce, la 1.0.0 conferma comunque e il dato va perso. Provato.
 75. **Dati illeggibili**: la 1.0.0 riparte dall'avvio e poi sovrascrive i dati precedenti. Provato.
-76. **Strada tecnica** [aperto]: (a) correggere la 1.0.0 in React, (b) ripartire dal guscio di fabbrica portandoci database e schermate.
+76. **Strada tecnica**: chiuso il 30/12/2026, vedi 77.
+
+## 15. Decisioni del 30/12/2026: verso la versione 2
+
+I mock che le mostrano si rigenerano da `docs/mock/` (vedi `docs/mock/LEGGIMI.md`). Il piano di lavoro è in `docs/da-fare.md`.
+
+### Strada
+
+77. **Si riparte dal guscio di fabbrica** [deciso]: la versione 2 nasce dal guscio, con database e schermate rifatti. La 1.0.0 non si corregge.
+78. **La 1.0.0 resta in archivio** [deciso]: è sul ramo di lavoro con le prove superate; non va su `main` e non si pubblica, per i due difetti del punto 74 e 75.
+79. **Prima i mock, poi l'app** [deciso]: i mock si chiudono qui; l'app si realizza per intero in una sessione nuova.
+
+### Identità
+
+80. **Identità "quadro"** [deciso]: scelta fra sei proposte. Il nome sta in un quadrato di quattro lettere, due sopra e due sotto; il quadrato è anche la forma dei riquadri, delle tessere e del pulsante "+".
+81. **Marchio** [deciso]: ogni lettera occupa una cella quadrata uguale ed è allineata alle altre sui quattro lati. La "O" piena e accesa è l'elemento più evidente; le altre lettere sono a tratto più leggero.
+82. **Variante del marchio** [aperto]: preferita la B, con F, A ad arco, R maiuscole e tratto alleggerito. A confronto la variante "dal cerchio", con f, a, r minuscole nate dal cerchio iscritto nella cella. Da scegliere anche lo spessore (medio o sottile) e se usare il bordo quadrato.
+83. **Nome scritto** [deciso, invariato]: in barra e nei testi resta "faro" minuscolo; le lettere grandi vivono solo nel marchio.
+84. **Colori** [proposto, nei mock]: un solo colore che si tocca, il giallo della "O".
+
+| Ruolo | Tema chiaro | Tema scuro |
+|---|---|---|
+| fondo | #F2F2EE | #101114 |
+| carta | #FAFAF7 | #17181C |
+| rialzo | #FFFFFF | #1F2126 |
+| testo | #17181C | #F1F0EA |
+| testo secondario | #51545C | #B4B6BC |
+| linea | #DADAD3 | #2C2E35 |
+| contorno | #73767D | #8A8D95 |
+| accento | #F0BB3A | #F5C443 |
+| testo sull'accento | #17181C | #17181C |
+| accento per scrivere | #765300 | #F5C443 |
+
+85. **Contrasti misurati**: testi da 6,22 nel chiaro e da 7,94 nello scuro (soglia 4,50); contorni da 4,05 e da 4,85 (soglia 3,00).
+86. **Icone** [deciso]: a tratto, una per area medica, dentro una tessera quadrata. Ogni area ha una tinta tenue e distintiva, al massimo due colori per icona. La stessa icona vale per i consigli e per le cartelle dei documenti. È una deroga dichiarata alla buona prassi B15 di fabbrica.
+87. **Aree** [deciso]: Cuore e pressione, Sangue, Pelle, Occhi, Denti, Vaccini, Seno, Ginecologia, Intestino, Polmoni, Urologia, Stomaco, Ossa, Autoascolto. Seno è un nastro; Ginecologia e Urologia sono i simboli femminile e maschile.
+
+### Schermate
+
+88. **Casa a due viste** [deciso]: "Quadro", con quattro riquadri per stato, e "Rotta", con alle spalle, oggi e davanti a te. La posizione del passaggio fra le due è [aperto]: interruttore in alto, come nei mock, oppure quarta voce nel menu in basso.
+89. **Documenti a cartelle** [deciso]: una cartella per area e, dentro, una per anno. Se si possano creare cartelle proprie è [aperto].
+
+### Dati fuori dal dispositivo
+
+90. **Dropbox** [deciso]: sincronizzazione facoltativa sul Dropbox di chi usa l'app. Modifica la scelta 45.
+91. **Stesse cartelle** [deciso]: su Dropbox i documenti stanno nelle stesse cartelle e sottocartelle della sezione Documenti, e si aprono anche senza faro.
+92. **Niente cifratura** [deciso]: i file vanno in chiaro, perché file cifrati non sarebbero leggibili nelle cartelle. Modifica la scelta 47 per la parte Dropbox; l'app dice chiaramente chi può vedere i file.
+93. **Nomi dei file** [proposto]: `AAAA-MM-GG Titolo.pdf`, più un file di dati dell'app accanto alla cartella Documenti.
+94. **Cloudflare** [deciso]: sì per tre usi: promemoria veri con notifiche, database prevenzione aggiornabile senza nuova versione, controllo periodico dei link delle fonti.
+95. **Promemoria** [deciso]: il testo non nomina l'esame ("C'è una tappa in arrivo"); dal dispositivo esce solo la data. Resta il promemoria di caricare il referto dopo una visita (scelta 36).
+
+### Database
+
+96. **Rilettura completa** [deciso]: tutte le voci vanno rilette sulle fonti prima della versione 2.
+97. **Vista e denti restano** [deciso]: oggi hanno come fonte "orientamento clinico", senza link; vanno cercate fonti autorevoli nuove.
+98. **Area per ogni voce** [proposto]: ogni voce porta la sua area, da cui vengono icona, tinta e cartella.
+
+### Dopo i mock
+
+99. **Sessione di realizzazione**: parte da `docs/da-fare.md`. Prima di scrivere codice va aggiornato `CLAUDE.md`, perché le voci 12, 15, 16 e 17 descrivono ancora la 1.0.0.
+

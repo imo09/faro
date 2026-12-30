@@ -11,32 +11,47 @@ VELO = '#0A0B0DB3'     # velo dietro i fogli: nero trasparente, come nel guscio
 
 # ---------------------------------------------------------------- marchio
 # Ogni lettera sta in una cella quadrata di lato 100; fra le celle 22; il tutto è un quadrato di lato 222.
-C, G, W = 100, 22, 22
+C, G = 100, 22
 LATO = 2 * C + G
+VAR, PESO = 'arco', 14     # variante e spessore usati nelle schermate
 
-def _lettere(variante, segno, luce):
-    f = f'<path d="M0 0 H100 V22 H22 V39 H78 V61 H22 V100 H0 Z" fill="{segno}"></path>'
-    r = (f'<g transform="translate(0 {C + G})"><path fill-rule="evenodd" d="M0 0 H71 A29 29 0 0 1 71 58 H22 V100 H0 Z M22 22 V36 H71 A7 7 0 0 0 71 22 Z" fill="{segno}"></path>'
-         f'<path d="M44 58 H72 L100 100 H72 Z" fill="{segno}"></path></g>')
-    if variante == 'maiuscole':
-        a = (f'<g transform="translate({C + G} 0)"><path fill-rule="evenodd" d="M0 100 L39 0 H61 L100 100 H75 L67.2 80 H32.8 L25 100 Z M50 35.9 L39.82 62 H60.18 Z" fill="{segno}"></path></g>')
-    elif variante == 'arco':
-        a = (f'<g transform="translate({C + G} 0)"><path fill-rule="evenodd" d="M0 100 V50 A50 50 0 0 1 100 50 V100 H78 V82 H22 V100 Z M22 60 V50 A28 28 0 0 1 78 50 V60 Z" fill="{segno}"></path></g>')
-    else:  # tonda: anello largo come la O, più l'asta a destra
-        a = (f'<g transform="translate({C + G} 0)"><circle cx="50" cy="50" r="39" fill="none" stroke="{segno}" stroke-width="22"></circle>'
-             f'<rect x="78" y="0" width="22" height="100" fill="{segno}"></rect></g>')
+def _lettere(variante, segno, luce, w=PESO):
+    """Le quattro lettere. w = spessore del tratto su una cella di 100."""
+    h = w / 2
+    dx = f'translate({C + G} 0)'
+    giu = f'translate(0 {C + G})'
+    if variante == 'cerchio':
+        # tutte dal cerchio iscritto nella cella: asta a metà lato, poi l'arco
+        rr = 50 - h
+        f = (f'<path d="M{h} 100 V50 A{rr} {rr} 0 0 1 {100 - h} 50" fill="none" stroke="{segno}" stroke-width="{w}"></path>'
+             f'<rect x="0" y="{50 - h}" width="64" height="{w}" fill="{segno}"></rect>')
+        a = (f'<g transform="{dx}"><circle cx="50" cy="50" r="{rr}" fill="none" stroke="{segno}" stroke-width="{w}"></circle>'
+             f'<rect x="{100 - w}" y="0" width="{w}" height="100" fill="{segno}"></rect></g>')
+        r = f'<g transform="{giu}"><path d="M{h} 100 V50 A{rr} {rr} 0 0 1 50 {h}" fill="none" stroke="{segno}" stroke-width="{w}"></path></g>'
+    else:
+        f = f'<path d="M0 0 H100 V{w} H{w} V{48 - h} H78 V{48 + h} H{w} V100 H0 Z" fill="{segno}"></path>'
+        wl = round(w * 1.28, 1)
+        r = (f'<g transform="{giu}"><path fill-rule="evenodd" d="M0 0 H71 A29 29 0 0 1 71 58 H{w} V100 H0 Z M{w} {w} V{58 - w} H71 A{29 - w} {29 - w} 0 0 0 71 {w} Z" fill="{segno}"></path>'
+             f'<path d="M44 58 H{44 + wl} L100 100 H{100 - wl} Z" fill="{segno}"></path></g>')
+        if variante == 'maiuscole':
+            a = (f'<g transform="{dx}"><path fill-rule="evenodd" d="M0 100 L39 0 H61 L100 100 H75 L67.2 80 H32.8 L25 100 Z M50 35.9 L39.82 62 H60.18 Z" fill="{segno}"></path></g>')
+        elif variante == 'tonda':
+            a = (f'<g transform="{dx}"><circle cx="50" cy="50" r="{50 - h}" fill="none" stroke="{segno}" stroke-width="{w}"></circle>'
+                 f'<rect x="{100 - w}" y="0" width="{w}" height="100" fill="{segno}"></rect></g>')
+        else:  # arco: maiuscola con la testa tonda, larga come la O
+            cb = 62
+            a = (f'<g transform="{dx}"><path fill-rule="evenodd" d="M0 100 V50 A50 50 0 0 1 100 50 V100 H{100 - w} V{cb + w} H{w} V100 Z M{w} {cb} V50 A{50 - w} {50 - w} 0 0 1 {100 - w} 50 V{cb} Z" fill="{segno}"></path></g>')
     o = f'<circle cx="{C + G + 50}" cy="{C + G + 50}" r="50" fill="{luce}"></circle>'
     return f + a + r + o
 
-def marchio_q(px, segno, luce, variante='tonda', cornice=False, guide=None, extra=''):
-    """Marchio in un quadrato di lato px. cornice: bordo spesso, staccato dalle lettere. guide: colore dei righelli."""
+def marchio_q(px, segno, luce, variante=VAR, cornice=False, guide=None, extra='', w=PESO):
+    """Marchio in un quadrato di lato px. cornice: bordo staccato dalle lettere. guide: colore dei righelli."""
     if cornice:
-        stacco, spess = 30, 18
+        stacco, spess = 30, w
         m = stacco + spess
         lato = LATO + 2 * m
         dentro = (f'<rect x="{spess / 2}" y="{spess / 2}" width="{lato - spess}" height="{lato - spess}" fill="none" stroke="{segno}" stroke-width="{spess}"></rect>'
-                  f'<g transform="translate({m} {m})">{_lettere(variante, segno, luce)}</g>')
-        vb = f'0 0 {lato} {lato}'
+                  f'<g transform="translate({m} {m})">{_lettere(variante, segno, luce, w)}</g>')
     else:
         m = 26 if guide else 0
         lato = LATO + 2 * m
@@ -44,11 +59,14 @@ def marchio_q(px, segno, luce, variante='tonda', cornice=False, guide=None, extr
         if guide:
             for q in (0, C, C + G, LATO):
                 righe += (f'<path d="M{q + m} 0 V{lato}" stroke="{guide}" stroke-width="1.2"></path><path d="M0 {q + m} H{lato}" stroke="{guide}" stroke-width="1.2"></path>')
-        dentro = f'<g transform="translate({m} {m})">{_lettere(variante, segno, luce)}</g>{righe}'
-        vb = f'0 0 {lato} {lato}'
-    return (f'<svg width="{px}" height="{px}" viewBox="{vb}" role="img" aria-label="marchio faro" style="display: block; flex: none{extra}">{dentro}</svg>')
+            if variante == 'cerchio':
+                for cx in (50, C + G + 50):
+                    for cy in (50, C + G + 50):
+                        righe += f'<circle cx="{cx + m}" cy="{cy + m}" r="50" fill="none" stroke="{guide}" stroke-width="1.2" stroke-dasharray="3 4"></circle>'
+        dentro = f'<g transform="translate({m} {m})">{_lettere(variante, segno, luce, w)}</g>{righe}'
+    return (f'<svg width="{px}" height="{px}" viewBox="0 0 {lato} {lato}" role="img" aria-label="marchio faro" style="display: block; flex: none{extra}">{dentro}</svg>')
 
-def piastrella_q(px, tema='scuro', variante='tonda'):
+def piastrella_q(px, tema='scuro', variante=VAR, w=PESO):
     """Icona dell'app: quadrato pieno, lettere dentro."""
     if tema == 'scuro':
         fondo, segno, luce = '#17181C', '#F2F2EE', '#F5C443'
@@ -57,7 +75,7 @@ def piastrella_q(px, tema='scuro', variante='tonda'):
         fondo, segno, luce = '#F2F2EE', '#17181C', '#F0BB3A'
         bordo = '; box-shadow: inset 0 0 0 1px #00000014'
     return (f'<div style="width: {px}px; height: {px}px; border-radius: {round(px * 0.225)}px; background: {fondo}; display: flex; align-items: center; justify-content: center; flex: none{bordo}">'
-            + marchio_q(round(px * 0.56), segno, luce, variante) + '</div>')
+            + marchio_q(round(px * 0.56), segno, luce, variante, w=w) + '</div>')
 
 # ---------------------------------------------------------------- icone: aree, tipi di documento, comandi (tratto 1,7 su 24)
 def _ico(dentro, px, colore, sw=1.7):
@@ -109,10 +127,36 @@ def ico(chiave, px=24, colore='currentColor', sw=1.7):
         return _ico(ICONE[chiave], px, colore, sw)
     return ic(chiave, px, colore, sw)
 
-def tessera(chiave, t, lato=40, acceso=False):
-    """Icona di un'area dentro un quadratino: il quadro in piccolo."""
+# Ogni area ha una tinta sua: fondo tenue e segno più scuro della stessa tinta (in tema scuro si invertono).
+import colorsys
+TINTE = {'cuore': (355, 1), 'sangue': (15, 1), 'stomaco': (32, 1), 'intestino': (48, 1), 'pelle': (75, 1), 'autoascolto': (112, 1), 'denti': (160, 1),
+         'polmoni': (185, 1), 'occhi': (205, 1), 'urologia': (228, 1), 'vaccini': (255, 1), 'ginecologia': (285, 1), 'seno': (322, 1), 'ossa': (40, 0.2)}
+
+def _hsl(hh, ss, ll):
+    r, g, b = colorsys.hls_to_rgb(hh / 360, ll, ss)
+    return '#%02X%02X%02X' % (round(r * 255), round(g * 255), round(b * 255))
+
+def tinta(chiave, tema='chiaro'):
+    """(fondo, bordo, segno) dell'area. None se la chiave non è un'area."""
+    if chiave not in TINTE:
+        return None
+    hh, q = TINTE[chiave]
+    if tema == 'chiaro':
+        return _hsl(hh, 0.62 * q, 0.92), _hsl(hh, 0.45 * q, 0.80), _hsl(hh, 0.58 * q, 0.29)
+    return _hsl(hh, 0.36 * q, 0.19), _hsl(hh, 0.32 * q, 0.31), _hsl(hh, 0.62 * q, 0.80)
+
+def tema_di(t):
+    return 'chiaro' if lum(t['fondo']) > 0.5 else 'scuro'
+
+def tessera(chiave, t, lato=40, acceso=False, vuoto=False, neutro=False):
+    """Icona dentro un quadratino: il quadro in piccolo. Le aree portano la loro tinta. vuoto: solo contorno (tappa ancora da fare)."""
+    tt = None if neutro else tinta(chiave, tema_di(t))
     if acceso:
         st, c = f'background: {t["accento"]}; border: 1px solid {t["accento_testo"]}', t['su_accento']
+    elif tt and vuoto:
+        st, c = f'background: {t["fondo"]}; border: 1.5px solid {tt[1]}', tt[2]
+    elif tt:
+        st, c = f'background: {tt[0]}; border: 1px solid {tt[1]}', tt[2]
     else:
         st, c = f'background: {t["rialzo"]}; border: 1px solid {t["linea"]}', t['testo']
     return (f'<span style="width: {lato}px; height: {lato}px; border-radius: {RQ}px; {st}; box-sizing: border-box; display: flex; align-items: center; justify-content: center; flex: none">'
