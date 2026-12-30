@@ -13,7 +13,7 @@ VELO = '#0A0B0DB3'     # velo dietro i fogli: nero trasparente, come nel guscio
 # Ogni lettera sta in una cella quadrata di lato 100; fra le celle 22; il tutto è un quadrato di lato 222.
 C, G = 100, 22
 LATO = 2 * C + G
-VAR, PESO = 'arco', 14     # variante e spessore usati nelle schermate
+VAR, PESO = 'cerchio-scelto', 14     # variante e spessore usati nelle schermate
 
 def _lettere(variante, segno, luce, w=PESO):
     """Le quattro lettere. w = spessore del tratto su una cella di 100."""
@@ -41,6 +41,10 @@ def _lettere(variante, segno, luce, w=PESO):
         elif tipo == 'angolo':    # un quarto di giro, poi dritto fino al lato destro
             r = f'<path d="{giro} 50 {h} H100" {tratto}></path>'
             f = r + stanga(70)
+        elif tipo == 'scelto':    # il marchio scelto: angolo tondo, stanghetta fino al centro del cerchio, "r" con l'asta su tutto il lato
+            r = f'<path d="{giro} 50 {h} H100" {tratto}></path>'
+            f = r + stanga(50)
+            r += f'<rect x="0" y="0" width="{w}" height="100" fill="{segno}"></rect>'
         elif tipo == 'croce':     # il cerchio della "f" scivola a destra e il lato della cella lo taglia; la "r" è quella di spalla
             r = f'<rect x="0" y="0" width="{w}" height="100" fill="{segno}"></rect>' + uncino(50)
             f = uncino(100, 80 - h, 100) + stanga(72)

@@ -7,7 +7,7 @@ GUIDA = '#D0368A'
 def _alt(sigla, titolo_alt, testo, variante, w, scelta=False):
     c = TQ('chiaro')
     segno, luce = c['testo'], c['accento']
-    bollo = (f'<span style="font-size: 12px; font-weight: 600; color: {c["su_accento"]}; background: {c["accento"]}; border: 1px solid {c["accento_testo"]}; border-radius: 4px; padding: 2px 8px; white-space: nowrap">usata nei mock</span>') if scelta else ''
+    bollo = (f'<span style="font-size: 12px; font-weight: 600; color: {c["su_accento"]}; background: {c["accento"]}; border: 1px solid {c["accento_testo"]}; border-radius: 4px; padding: 2px 8px; white-space: nowrap">scelto</span>') if scelta else ''
     return (f'<div style="display: flex; flex-direction: column; gap: 12px">'
             f'<div style="display: flex; align-items: center; gap: 10px; min-height: 28px"><span style="{MONO}; font-size: 20px; color: {NERO}">{sigla}</span>'
             f'<span style="font-size: 16px; font-weight: 600; color: {NERO}">{titolo_alt}</span>{bollo}</div>'
@@ -27,7 +27,7 @@ def tavola_marchio():
             f'<h1 style="margin: 0; {NOME}; font-size: 40px; line-height: 1.05">lettere più leggere, la O davanti</h1></div>'
             f'<div style="font-size: 16px; line-height: 1.4; color: {GRIGIO}; padding-bottom: 3px; flex: 1">Stesse celle quadrate e stessi righelli. Il tratto scende da 22 a 14 o a 9 centesimi della cella, e il bordo ha lo spessore delle lettere: l’unica forma piena resta la “O”.</div>{prima}</div>'
             f'<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px">'
-            + _alt('B1', 'A ad arco, medio', 'La tua preferita, alleggerita. A 14 regge anche in piccolo.', 'arco', 14, True)
+            + _alt('B1', 'A ad arco, medio', 'La tua preferita, alleggerita. A 14 regge anche in piccolo.', 'arco', 14)
             + _alt('B2', 'A ad arco, sottile', 'A 9 la “O” domina di più, ma sotto i 30 px le lettere si assottigliano troppo.', 'arco', 9)
             + _alt('A1', 'dal cerchio, medio', 'f, a, r minuscole: asta fino a metà lato, poi l’arco del cerchio iscritto. La “f” fa mezzo giro e ha la stanghetta, la “r” un quarto.', 'cerchio', 14)
             + _alt('A2', 'dal cerchio, sottile', 'Lo stesso disegno a 9. I cerchi tratteggiati sono la costruzione.', 'cerchio', 9)
@@ -36,12 +36,13 @@ def tavola_marchio():
 def tavola_revisione():
     c = TQ('chiaro')
     prima = (f'<div style="display: flex; align-items: center; gap: 10px; flex: none"><span style="font-size: 12px; color: {GRIGIO}">A1 com’era</span>{marchio_q(54, c["testo"], c["accento"], "cerchio", w=14)}</div>')
-    return (f'<div style="width: 1980px; height: 800px; box-sizing: border-box; padding: 40px 44px; background: {BIANCO}; color: {NERO}; {FONT}; display: flex; flex-direction: column; gap: 24px">'
+    return (f'<div style="width: 2380px; height: 800px; box-sizing: border-box; padding: 40px 44px; background: {BIANCO}; color: {NERO}; {FONT}; display: flex; flex-direction: column; gap: 24px">'
             f'<div style="display: flex; align-items: flex-end; gap: 36px"><div style="display: flex; flex-direction: column; gap: 6px; flex: none"><div style="{MONO}; font-size: 13px; letter-spacing: 0.08em; color: {GRIGIO}">MARCHIO - REVISIONE DI A1</div>'
-            f'<h1 style="margin: 0; {NOME}; font-size: 40px; line-height: 1.05">la f e la r, quattro strade dal cerchio</h1></div>'
-            f'<div style="font-size: 16px; line-height: 1.4; color: {GRIGIO}; padding-bottom: 3px; flex: 1">B1 a sinistra, per confronto. Nelle quattro revisioni cambiano solo la “f” e la “r”: restano la “a” ad anello, la “O” piena, le celle quadrate e il tratto a 14. I cerchi tratteggiati sono la costruzione. Una “f” e una “r” di versioni diverse si possono anche unire.</div>{prima}</div>'
-            f'<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 30px">'
-            + _alt('B1', 'A ad arco, medio', 'Il riferimento: maiuscole a tratto, con la “A” larga come la “O”.', 'arco', 14, True)
+            f'<h1 style="margin: 0; {NOME}; font-size: 40px; line-height: 1.05">la f e la r, dal cerchio al marchio scelto</h1></div>'
+            f'<div style="font-size: 16px; line-height: 1.4; color: {GRIGIO}; padding-bottom: 3px; flex: 1">A7 è il marchio scelto; le altre restano qui, se servisse ripensarci. Nelle revisioni cambiano solo la “f” e la “r”: restano la “a” ad anello, la “O” piena, le celle quadrate e il tratto a 14. I cerchi tratteggiati sono la costruzione.</div>{prima}</div>'
+            f'<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 30px">'
+            + _alt('A7', 'angolo tondo, rifinito', 'Nasce da A5. La stanghetta della “f” si ferma al centro del cerchio; la “r” ha anche l’asta dritta su tutto il lato sinistro, come la “a” sul destro.', 'cerchio-scelto', 14, True)
+            + _alt('B1', 'A ad arco, medio', 'Il riferimento: maiuscole a tratto, con la “A” larga come la “O”.', 'arco', 14)
             + _alt('A3', 'giro aperto', 'La correzione più piccola. Il giro si ferma a tre ottavi: la “f” resta aperta e non si legge più come una “P”; la “r” fa lo stesso giro e si allarga.', 'cerchio-aperto', 14)
             + _alt('A4', 'spalla', 'L’asta della “r” sale fino in cima, come quella della “a”, e l’arco se ne stacca. Le punte sono tagliate in verticale, come le aste.', 'cerchio-spalla', 14)
             + _alt('A5', 'angolo tondo', 'Un quarto di giro e poi dritto fino al lato destro: “f” e “r” riempiono tutta la cella. È la più vicina a B1.', 'cerchio-angolo', 14)
