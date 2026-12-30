@@ -118,7 +118,11 @@ function recupero({ grezzo, daParte, piuNuovi }) {
   const riparti = () => {
     const adesso = leggiArchivio();   // un'altra scheda può aver già ricominciato: allora si prende ciò che c'è, senza sovrascrivere
     sbloccaArchivio();
-    if (adesso.esito === 'ok') D = adesso.dati; else { D = datiNuovi(); salva(); }
+    if (adesso.esito === 'ok') D = adesso.dati; else {
+      D = datiNuovi();
+      salva();
+      try { localStorage.setItem(FILE_FERMI, giorno()); } catch (e) { /* vale comunque la copia messa da parte */ }
+    }
     parti();
   };
   document.getElementById('ingranaggio').hidden = true;

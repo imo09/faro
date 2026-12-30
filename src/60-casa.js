@@ -19,6 +19,7 @@ function casaQuadro() {
       sotto: meseBreve(prossima.data) + ' - ' + prossima.consiglio.ritmo_breve, href: '#scheda/' + prossima.consiglio.id },
       el('button.btn', { type: 'button', id: 'segna-prossima', testo: 'Segna fatto', onclick: () => segnaFatto(prossima.consiglio.id) })),
     rigaReferto(),
+    promemoriaCopia(),
     el('div.gruppo', {}, voce({ prima: icona('cartella'), nome: 'Documenti', sotto: ultimo ? `Ultimo: ${ultimo.titolo}, ${dataBreve(ultimo.data)}` : 'Aggiungi il primo con il +',
       dopo: el('span.mono', { testo: String(documenti.length) }), href: '#documenti', freccia: true, parole: true })),
     D.fatti.length > 0 && rigaAutoascolto()

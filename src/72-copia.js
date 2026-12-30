@@ -136,7 +136,13 @@ async function applicaImportazione(nuovi, file, sostituisci) {
     if (!sostituisci) return unisciDati(D, daImportare(D, nuovi));
     const imp = { ...nuovi.imp, ultimaCopia: D.imp.ultimaCopia, copiaRimandata: D.imp.copiaRimandata };
     for (const nome of ['ultimaCopia', 'copiaRimandata']) if (!imp[nome]) delete imp[nome];
-    return { ...nuovi, imp };
+    // con Dropbox collegato la scelta deve valere anche là: ciò che resta fuori risulta eliminato, ciò che entra è la modifica più recente
+    const adesso = Date.now(), pronti = { ...nuovi, imp };
+    if (collegato()) for (const nome of LISTE) {
+      pronti[nome] = nuovi[nome].map(v => ({ ...v, modificato: adesso }));
+      pronti.eliminati = [...pronti.eliminati, ...D[nome].filter(v => !nuovi[nome].some(n => n.id === v.id)).map(v => ({ id: v.id, modificato: adesso }))];
+    }
+    return pronti;
   };
   let vecchi, attesa;
   try {

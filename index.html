@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- Niente dalla rete (Buona prassi B28): la pagina esegue solo il proprio codice, riconosciuto dall'impronta che la build scrive qui. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jo6To8uDiopu4Qcvlqa/tSLugnb725P6Ksl3aocSOPg=' 'sha256-cyP4se5gg8bsHIzODbkniNhPC2hN0kOPl21BTnPrVEw='; style-src 'sha256-KtiPesY32U0oz998iCP9oMgvkCTov1GHNZJSwL/cifU='; font-src data:; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jo6To8uDiopu4Qcvlqa/tSLugnb725P6Ksl3aocSOPg=' 'sha256-fjrnCuMtq4uT63KP8ROe+qVDif/WXSYcjWbT3itIwGI='; style-src 'sha256-CVoybhvTvCA2Zb7wPHq2X8qI0AOPpS25DA13CSMLOnU='; font-src data:; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>faro</title>
 <meta name="description" content="Una luce sulla tua prevenzione: consigli per età con la loro fonte e archivio dei documenti sanitari">
 <meta name="theme-color" content="#F2F2EE">
@@ -416,6 +416,50 @@ select.casella { appearance: none; }
 .prossima { display: flex; align-items: baseline; gap: 8px; }
 .pari > .btn { min-width: 0; max-width: 100%; }
 .nome-allegato { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* DOTAZIONE: Impostazioni, Guida, fonti, copia di sicurezza. */
+
+/* sezioni chiudibili dentro un gruppo: il bordo è quello del gruppo */
+.gruppo > .sezione { border: 0; border-radius: 0; background: none; }
+.gruppo > * + .sezione { border-top: 1px solid var(--linea); }
+.gruppo :focus-visible { outline-offset: -2px; }   /* il gruppo taglia ciò che esce: il contorno sta dentro */
+.gruppo > .sezione > summary, .gruppo > .sezione > .sezione-corpo { padding-left: 12px; }   /* in linea con le righe con l'icona */
+.riassunto { flex: 0 1 auto; max-width: 50%; text-align: right; font-size: .875rem; line-height: 1.25; color: var(--testo-2); }
+.parte { display: grid; gap: 6px; }
+.parte > .btn { justify-self: start; padding: 0 4px; }
+
+/* in fondo: marchio piccolo, versione, firma su una riga; il pulsante per aggiornare va a capo */
+.piede { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 12px; padding: 20px 0 12px; }
+.piede .marchio { color: var(--testo); }
+.piede .btn { flex: 0 0 auto; }
+
+/* consigli e fonti */
+.tre-dati { display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; padding: 12px 14px; }
+.riga-scheda { padding: 4px 14px; }
+.elenco-fonti > .esterno { display: flex; justify-content: space-between; gap: 10px; min-height: 48px; padding: 6px 12px 6px 14px; color: var(--testo); font-size: .9375rem; line-height: 1.3; text-decoration: none; }
+.elenco-fonti .ic { color: var(--testo-2); }
+
+/* copia di sicurezza */
+.ultima-copia { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 8px 14px 12px; }
+.ultima-copia .data-grande { margin-top: 0; }
+.ultima-copia .campo-testa .i { margin-right: -10px; }
+.ultima-copia .btn { padding: 0 10px; }
+.ultima-copia .tenue { flex: 1 0 100%; }
+.a-misura { justify-self: start; }
+.anteprima { padding: 6px 0; }
+.anteprima > * + * { border-top: 0; }
+.anteprima .dato { align-items: baseline; min-height: 0; padding: 3px 14px; }
+.anteprima .dato > :first-child { width: 7em; }
+.promemoria-copia { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 8px 12px; }
+.promemoria-copia > .ic { color: var(--testo-2); }
+.promemoria-copia .testi { flex: 1 1 170px; min-width: 0; display: grid; line-height: 1.25; }
+.promemoria-copia .btn.piatto { padding: 0 6px; }
+
+/* recupero dei dati: una scelta per riga, come nel mock */
+.recupero .azioni { display: grid; }
+
+/* con il testo molto grande, su uno schermo stretto, le scelte vanno a capo invece di uscire */
+[data-testo="grande"] .segmenti, [data-testo="molto"] .segmenti { flex-wrap: wrap; }
 
 /* DROPBOX: le cartelle come si vedono là, rientrate per livello */
 .albero { list-style: none; margin: 0; padding: 6px 12px; font-size: .875rem; }
@@ -998,9 +1042,10 @@ async function prendiFile(id) { try { return (await conDeposito('readonly', d =>
 async function idDeiFile() { try { return await conDeposito('readonly', d => d.getAllKeys()); } catch (e) { return []; } }
 
 // Eliminare un documento non cancella subito il suo file, così "Annulla" lo ritrova. I file rimasti senza documento si tolgono qui,
-// all'apertura e solo dopo un giorno. Se ci sono dati messi da parte non si tocca nulla: potrebbero averne bisogno.
+// all'apertura e solo dopo un giorno. Se i dati di prima non si leggevano non si toglie nulla: chi li recupera ritrova anche le foto.
+const FILE_FERMI = 'faro-file-fermi';   // scritto da chi ricomincia dopo dati illeggibili (90-avvio.js)
 async function pulisciFile() {
-  if (datiDaParte() !== null) return;
+  try { if (datiDaParte() !== null || localStorage.getItem(FILE_FERMI)) return; } catch (e) { return; }
   const usati = new Set(D.documenti.map(d => d.id)), ieri = Date.now() - 86400000;
   for (const id of await idDeiFile()) if (!usati.has(id) && parseInt(id.slice(0, 8), 36) < ieri) conDeposito('readwrite', d => d.delete(id)).catch(() => {});
 }
@@ -1087,24 +1132,74 @@ const AIUTO = {
   },
   avvio: {
     titolo: 'Schermata di avvio',
-    breve: 'La schermata con marchio e nome che compare aprendo l\'app. Puoi lasciarla breve, farla restare finché non entri, oppure spegnerla.',
-    opzioni: 'A tempo: resta circa 1,6 secondi e un tocco la salta. A tocco: resta finché non tocchi lo schermo, in qualsiasi punto, o premi Invio, Spazio o Esc. Spenta: l\'app si apre direttamente.',
+    breve: 'La schermata con il marchio che compare aprendo faro. Puoi lasciarla breve, farla restare finché non entri, oppure spegnerla.',
+    opzioni: 'A tempo: resta circa 1,6 secondi e un tocco la salta. A tocco: resta finché non tocchi lo schermo, in qualsiasi punto, o premi Invio, Spazio o Esc. Spenta: faro si apre direttamente.',
     come: 'Compare una sola volta per sessione: ricaricando la pagina non torna.',
     attenzione: 'Se sul dispositivo è attiva l\'opzione "riduci movimento", la schermata a tempo non compare e quella a tocco resta ferma, senza animazione.'
   },
   aiuti: {
-    titolo: 'Icone di aiuto',
+    titolo: 'Spiegazioni',
     breve: 'Le piccole "i" accanto alle etichette aprono una spiegazione breve. Se non ti servono più puoi nasconderle.',
     come: 'Ogni "i" apre un riquadro con una o due frasi e il rimando Approfondisci, che porta al punto giusto della Guida. Il riquadro si chiude toccando fuori, con Esc o toccando di nuovo la "i".',
     attenzione: 'Con le icone nascoste la Guida resta qui, nelle Impostazioni.'
   },
+
+  // ----- dotazione e guida -----
+  testo: {
+    titolo: 'Grandezza del testo',
+    breve: 'Tre grandezze per tutte le scritte di faro. La vedi subito, appena la scegli.',
+    opzioni: 'Normale: la misura di partenza. Grande: circa un ottavo in più. Molto grande: un quarto in più.',
+    attenzione: 'Vale solo su questo dispositivo, e si somma allo zoom del browser.'
+  },
+  dati: {
+    titolo: 'Dove stanno i dati',
+    breve: 'Date, foto e PDF stanno solo su questo dispositivo, nella memoria del browser. Chi ha fatto faro non li riceve e non li vede.',
+    serve: 'Sapere dove sono le tue cose, e che cosa le può cancellare.',
+    come: 'Non c\'è un account e non c\'è un archivio in rete. Escono dal dispositivo solo quando lo decidi tu, per esempio con una copia di sicurezza. Se il browser cancella i dati dei siti, se ne vanno anche quelli di faro.',
+    esempio: 'Safari su iPhone può svuotare la memoria dei siti che non sono sulla schermata Home, dopo alcuni giorni senza aprirli. Succede anche scegliendo di cancellare i dati del browser, o in una finestra anonima quando si chiude.',
+    attenzione: 'Due abitudini aiutano: aggiungere faro alla schermata Home ed esportare una copia ogni tanto.'
+  },
+  installa: {
+    titolo: 'faro sulla schermata Home',
+    breve: 'faro si può aggiungere alla schermata Home e aprire come un\'app. Occupa poco e, dopo la prima volta, funziona anche senza rete.',
+    serve: 'Aprirlo con un tocco, e rendere meno probabile che il browser ne cancelli i dati.',
+    come: 'Android, con Chrome: apri il menu con i tre puntini, poi "Aggiungi a schermata Home" oppure "Installa app". iPhone, con Safari: tocca Condividi, il quadrato con la freccia in su, poi "Aggiungi alla schermata Home". Le parole possono cambiare un poco da una versione all\'altra.',
+    attenzione: 'Su iPhone l\'app sulla schermata Home ha una memoria sua e di solito parte vuota. Se hai già segnato qualcosa in Safari, esporta lì una copia e importala nell\'app.'
+  },
   copia: {
     titolo: 'Copia di sicurezza',
-    breve: 'Esporta scarica tutti i dati in un file. Importa li riporta dentro, unendoli a quelli presenti o sostituendoli.',
-    serve: 'Tenere al sicuro i dati e portarli su un altro dispositivo. I dati stanno solo qui: senza una copia, cancellando i dati del browser si perdono.',
-    come: 'Esporta crea un file di testo .json, leggibile anche fuori dall\'app, e lo conferma con un avviso. Importa mostra prima che cosa cambierebbe, poi chiede di scegliere.',
-    opzioni: 'Unisci: aggiunge le voci nuove e, per quelle presenti da tutte e due le parti, tiene la modifica più recente; le preferenze restano le tue. Sostituisci: tiene solo il contenuto del file, preferenze comprese.',
-    attenzione: 'Prima di importare, l\'app esporta da sola una copia dei dati di adesso. L\'avviso in basso offre Annulla per 6 secondi, e solo finché non cambi altro: dopo, per tornare indietro si importa quella copia. Unisci non conosce le eliminazioni: una voce eliminata qui torna, se è nel file.'
+    breve: 'Esporta tutto scarica un solo file con date, documenti, foto e PDF. Conservalo dove preferisci, meglio se fuori da questo dispositivo.',
+    serve: 'Tenere al sicuro i dati e portarli su un altro dispositivo. Senza una copia, se il browser cancella i dati si perdono.',
+    come: 'Il file è un testo .json. Con foto e PDF può pesare parecchio, e prepararlo richiede qualche secondo. La data dell\'ultima copia si aggiorna quando il file parte.',
+    attenzione: 'Il file non è protetto da una password: chi lo apre può leggere i tuoi dati. Se lo scaricamento viene interrotto faro non può saperlo: conviene controllare che il file ci sia.'
+  },
+  importa: {
+    titolo: 'Importa una copia',
+    breve: 'Riporta dentro una copia. Prima di cambiare qualcosa, faro mostra che cosa contiene e ti lascia scegliere.',
+    come: 'Unisci aggiunge ciò che manca e, per ciò che c\'è da tutte e due le parti, tiene la modifica più recente; le preferenze restano le tue. Sostituisci tiene solo il contenuto del file, preferenze comprese.',
+    esempio: 'Con il telefono nuovo: esporta dal vecchio, passa il file al nuovo, importalo e scegli Unisci.',
+    attenzione: 'Prima di importare, faro esporta da solo una copia dei dati di adesso. L\'avviso in basso offre Annulla per 6 secondi, e solo finché non cambi altro: dopo, per tornare indietro si importa quella copia. Con Unisci torna anche ciò che qui avevi eliminato, se è nel file.'
+  },
+  ricordaCopia: {
+    titolo: 'Ricordamelo',
+    breve: 'Quando è passato il tempo scelto, nella schermata principale compare una riga che propone di fare una copia. Si può rimandare.',
+    opzioni: 'Mai: nessun promemoria. Ogni mese e Ogni 3 mesi: il tempo si conta dall\'ultima copia.',
+    come: 'La riga compare solo se c\'è qualcosa da salvare. Con Più tardi torna dopo 7 giorni. Se non hai mai fatto una copia, compare un mese dopo la prima cosa segnata.',
+    attenzione: 'Si vede aprendo faro: non arriva nessuna notifica.'
+  },
+  fonti: {
+    titolo: 'Le fonti dei consigli',
+    breve: 'Ogni consiglio porta con sé la sua fonte, con il collegamento per leggerla. Qui le trovi tutte, ognuna una volta sola.',
+    serve: 'Controllare di persona da dove viene ciò che leggi.',
+    come: 'I consigli stanno in un elenco con un suo numero di versione e la data a cui è aggiornato. Toccando una fonte si esce da faro e si apre il suo sito: il collegamento non porta con sé nessun tuo dato.',
+    attenzione: 'Le pagine delle fonti possono cambiare dopo quella data. Se trovi una differenza, vale ciò che dice la fonte.'
+  },
+  noMedico: {
+    titolo: 'faro non è un medico',
+    breve: 'faro ricorda e tiene in ordine: non fa diagnosi e non sostituisce il parere del medico. I tempi giusti per te li sa chi ti segue.',
+    come: 'I consigli dipendono solo da età e sesso. Non tengono conto della tua storia, che faro non ti chiede.',
+    esempio: 'Se il medico ti ha indicato un ritmo diverso da quello che leggi qui, vale il suo.',
+    attenzione: 'Per un sintomo o un dubbio il riferimento è il tuo medico, non un elenco di consigli.'
   },
   protezione: {
     titolo: 'Archiviazione protetta',
@@ -1114,8 +1209,8 @@ const AIUTO = {
   },
   salvataggio: {
     titolo: 'Salvataggio',
-    breve: 'Ogni modifica si salva subito su questo dispositivo. Se un salvataggio non riesce, le ultime modifiche restano solo finché l\'app è aperta: esporta una copia per non perderle.',
-    come: 'Quando il salvataggio non riesce compare una striscia sotto la barra, che resta finché il problema non è risolto: Esporta scarica una copia con tutte le modifiche, Riprova tenta di nuovo. Dopo ogni modifica, nelle Impostazioni alla voce Dati compare l\'ora dell\'ultimo salvataggio riuscito.',
+    breve: 'Ogni modifica si salva subito su questo dispositivo. Se un salvataggio non riesce, le ultime modifiche restano solo finché faro è aperto: con una copia non si perdono.',
+    come: 'Quando il salvataggio non riesce compare una striscia sotto la barra, che resta finché il problema non è risolto: Esporta scarica una copia con tutte le modifiche, Riprova tenta di nuovo. L\'ora dell\'ultimo salvataggio riuscito si legge nelle Impostazioni, in Copia di sicurezza.',
     esempio: 'Succede se lo spazio del dispositivo è finito. In certe finestre anonime il browser nega del tutto l\'archivio: la striscia lo dice all\'apertura e nulla resta salvato.',
     attenzione: 'Se all\'apertura i dati salvati non si leggono, l\'app non li cancella: li mette da parte, se c\'è spazio, e ti chiede se scaricarli o ricominciare. Con due schede aperte vale l\'ultimo salvataggio; una scheda che non riesce a salvare tiene le sue modifiche e le unisce a quelle dell\'altra.'
   },
@@ -1125,6 +1220,13 @@ const AIUTO = {
     come: 'L\'app controlla all\'apertura e ogni volta che torna in primo piano. L\'avviso resta 10 secondi; dopo, il pulsante per aggiornare si trova in fondo alle Impostazioni. Aggiorna salva i dati, ricarica e conferma la versione; se lo ignori, la versione nuova entra alla prossima apertura.',
     attenzione: 'Dopo la prima apertura l\'app funziona anche senza rete.'
   },
+  aggiornaConsigli: {
+    titolo: 'Consigli aggiornati',
+    breve: 'Una volta al giorno faro guarda se c\'è un elenco di consigli più nuovo e lo scarica. Non invia nulla.',
+    serve: 'Avere età, ritmi e fonti aggiornati anche senza una nuova versione dell\'app.',
+    come: 'Chiede il file allo stesso sito da cui arriva l\'app e lo usa solo se è completo. Le tue date e i tuoi documenti non cambiano.'
+  },
+
   // ----- Dropbox e promemoria -----
   dropbox: {
     titolo: 'Copia su Dropbox',
@@ -1477,9 +1579,6 @@ function vistaFascicolo() { return daFare('Fascicolo'); }
 function nuovoDocumento() { avviso('In lavorazione'); }
 async function scegliAllegato() { return null; }
 async function salvaDocumento() { return null; }
-function vistaCopia() { return daFare('Copia'); }
-function vistaFonti() { return daFare('Consigli e fonti'); }
-function vistaSostieni() { return daFare('Sostieni'); }
 
 // ---- 60-casa.js ----
 // CASA: due viste degli stessi dati, con l'interruttore in alto. "Quadro" conta i consigli per stato, "Rotta" li mette in fila nel tempo.
@@ -1503,6 +1602,7 @@ function casaQuadro() {
       sotto: meseBreve(prossima.data) + ' - ' + prossima.consiglio.ritmo_breve, href: '#scheda/' + prossima.consiglio.id },
       el('button.btn', { type: 'button', id: 'segna-prossima', testo: 'Segna fatto', onclick: () => segnaFatto(prossima.consiglio.id) })),
     rigaReferto(),
+    promemoriaCopia(),
     el('div.gruppo', {}, voce({ prima: icona('cartella'), nome: 'Documenti', sotto: ultimo ? `Ultimo: ${ultimo.titolo}, ${dataBreve(ultimo.data)}` : 'Aggiungi il primo con il +',
       dopo: el('span.mono', { testo: String(documenti.length) }), href: '#documenti', freccia: true, parole: true })),
     D.fatti.length > 0 && rigaAutoascolto()
@@ -1857,85 +1957,269 @@ function vistaNonServe() {
 }
 
 // ---- 70-impostazioni.js ----
-// IMPOSTAZIONI E GUIDA. Le Impostazioni si aprono solo dall'ingranaggio in barra (Regola R3); la Guida dalle Impostazioni e dalle "i" (R5).
+// IMPOSTAZIONI, GUIDA E FONTI. Le Impostazioni si aprono solo dall'ingranaggio in barra (Regola R3); la Guida dalle Impostazioni e dalle "i" (R5).
 
 const TEMI = [['auto', 'Automatico'], ['chiaro', 'Chiaro'], ['scuro', 'Scuro']];
 const AVVII = [['tempo', 'A tempo'], ['tocco', 'A tocco'], ['no', 'Spenta']];   // le tre scelte della Regola R1
+const TESTI = [['normale', 'Normale'], ['grande', 'Grande'], ['molto', 'Molto grande']];
+const ANTICIPI = { settimana: '1 settimana prima', mese: '1 mese prima', trimestre: '3 mesi prima' };
+const SESSI = { F: 'Donna', M: 'Uomo', E: 'Entrambi' };
 const nomeDi = (elenco, valore) => elenco.find(([v]) => v === valore)[1];
 
+// Dove si può sostenere faro. Finché è vuoto la riga nelle Impostazioni non compare: nella prima versione c'era un pulsante che non portava da nessuna parte.
+const SOSTEGNO = '';
+
 function vistaImpostazioni() {
-  const daParte = datiDaParte();
+  const riga = (href, nome, disegno, riassunto) => voce({ id: 'apri-' + href, href: '#' + href, nome, prima: icona(disegno), freccia: true, dopo: riassunto && el('span.riassunto', { testo: riassunto }) });
+  const { tema, avvio, testo, aiuti, promemoria, anticipo, ultimaCopia } = D.imp, { versione, data_verifica } = DATABASE.meta;
   return [
-    sezione('aspetto', 'Aspetto', 'Tema ' + nomeDi(TEMI, D.imp.tema).toLowerCase(),
-      campo('Tema', info('tema'), segmenti('tema', 'Tema', TEMI, D.imp.tema, v => imposta('tema', v))),
-      campo('Schermata di avvio', info('avvio'), segmenti('avvio', 'Schermata di avvio', AVVII, D.imp.avvio, v => imposta('avvio', v)))),
+    el('div.gruppo', {}, riga('profilo', 'Profilo', 'persona', D.profilo ? SESSI[D.profilo.sesso] + ', ' + D.profilo.anno : 'da compilare')),
 
-    sezione('aiuto', 'Aiuto', D.imp.aiuti ? 'Icone accese' : 'Icone spente',
-      el('div.riga', {}, el('span.etichetta', { testo: 'Icone di aiuto' }), info('aiuti'), el('span.cresce'),
-        interruttore('aiuti', 'Icone di aiuto', D.imp.aiuti, v => imposta('aiuti', v))),
-      el('a.btn', { href: '#guida', id: 'apri-guida', testo: 'Apri la Guida' })),
+    el('div.gruppo', {},
+      sezione('aspetto', 'Aspetto', nomeDi(TEMI, tema), campo('Tema', info('tema'), segmenti('tema', 'Tema', TEMI, tema, v => imposta('tema', v)))),
+      sezione('avvio-app', 'Avvio', nomeDi(AVVII, avvio), campo('Schermata di avvio', info('avvio'), segmenti('avvio', 'Schermata di avvio', AVVII, avvio, v => imposta('avvio', v)))),
+      sezione('grandezza', 'Testo', nomeDi(TESTI, testo), campo('Grandezza del testo', info('testo'), segmenti('testo', 'Grandezza del testo', TESTI, testo, v => imposta('testo', v)))),
+      sezione('spiegazioni', 'Spiegazioni', aiuti ? 'Accese' : 'Spente', el('div.riga', {}, el('span.etichetta', { testo: 'Icone di aiuto' }), info('aiuti'), el('span.cresce'),
+        interruttore('aiuti', 'Icone di aiuto', aiuti, v => imposta('aiuti', v))))),
 
-    sezione('dati', 'Dati', riassuntoDati(D) + (salvatoAlle ? ', salvato ' + ora(salvatoAlle) : ''),
-      campo('Copia di sicurezza', info('copia'), el('div.azioni', {},
-        el('button.btn', { type: 'button', id: 'esporta', testo: 'Esporta', onclick: () => esporta() }),
-        el('button.btn', { type: 'button', id: 'importa', testo: 'Importa', onclick: importa }))),
-      daParte !== null && el('div.riga', {}, el('span.etichetta.cresce', { testo: 'Dati messi da parte' }),
-        el('button.btn', { type: 'button', id: 'scarica-da-parte', testo: 'Scarica i dati', onclick: () => scaricaDaParte(daParte) }))),
+    el('div.gruppo', {},
+      riga('promemoria', 'Promemoria', 'promemoria', SERVIZIO && (promemoria ? ANTICIPI[anticipo] : 'Spenti')),
+      DROPBOX && riga('sincronizzazione', 'Sincronizzazione', 'nuvola', collegato() ? quandoSincro() : 'spenta'),
+      riga('copia', 'Copia di sicurezza', 'condividi', ultimaCopia ? dataBreve(ultimaCopia) : 'nessuna')),
 
-    // versione e firma in fondo (R2, R7): lo stesso numero della schermata di avvio, perché arriva dalla stessa fonte (R11).
+    el('div.gruppo', {},
+      riga('fonti', 'Consigli e fonti', 'fonti', versione + ' - ' + dataBreve(data_verifica)),
+      riga('guida', 'Guida', 'guida'),
+      SOSTEGNO && riga('sostieni', 'Sostieni faro', 'cuore')),
+
+    // marchio, versione e firma in fondo (R2, R7): lo stesso numero della schermata di avvio, perché arriva dalla stessa fonte (R11).
     // Se una versione nuova aspetta, qui resta il pulsante per passarci anche dopo che l'avviso è andato via (R9).
-    el('footer.piede', {}, el('span', { testo: 'faro' }), el('span.mono', { id: 'versione', testo: 'versione 2.0.0' }), el('b', { testo: 'nautargo' }),
+    el('footer.piede', {}, marchio(28), el('span.mono', { id: 'versione', testo: 'versione 2.0.0' }), el('b', { testo: 'nautargo' }),
       aggiorna && el('button.btn', { type: 'button', id: 'aggiorna', testo: 'Aggiorna alla versione nuova', onclick: aggiorna }))
   ];
 }
 
-// La Guida mostra per esteso le stesse voci delle "i" (40-aiuto.js). Con una chiave si apre su quella voce:
-// lì la frase breve non si ripete, perché chi arriva da "Approfondisci" l'ha appena letta nel riquadro.
+// ---------- Guida ----------
+// Mostra per esteso le stesse voci delle "i" (40-aiuto.js), a gruppi. Le voci che qui non sono nominate, quelle delle schermate, stanno nel primo gruppo.
+const GUIDA = [
+  ['Usare faro', []],
+  ['Dati e copie', ['dati', 'installa', 'salvataggio', 'protezione', 'copia', 'importa', 'ricordaCopia']],
+  ['Dropbox', ['dropbox', 'chiVede', 'riprendi', 'dropboxAuto', 'soloWifi']],
+  ['Promemoria', ['promemoria', 'anticipo', 'dopoVisita']],
+  ['Aspetto e versione', ['tema', 'avvio', 'testo', 'aiuti', 'aggiornamento']],
+  ['Fonti e limiti', ['fonti', 'aggiornaConsigli', 'noMedico']]
+];
+
+// Con una chiave si apre su quella voce: lì la frase breve non si ripete, perché chi arriva da "Approfondisci" l'ha appena letta nel riquadro.
 function vistaGuida(chiave) {
-  return Object.entries(AIUTO).map(([nome, voce]) =>
-    el('details.sezione.scheda', { id: 'guida-' + nome, open: nome === chiave },
-      el('summary', {}, el('span.sezione-titolo.cresce', { testo: voce.titolo }), icona('freccia')),
-      el('div.sezione-corpo', {}, nome !== chiave && el('p', { testo: voce.breve }),
-        PARAGRAFI.filter(([parte]) => voce[parte]).map(([parte, titolo]) => el('p', {}, el('b', { testo: titolo + '. ' }), voce[parte])))));
+  const spente = [...(DROPBOX ? [] : ['dropbox', 'chiVede', 'riprendi', 'dropboxAuto', 'soloWifi']), ...(SERVIZIO ? [] : ['promemoria', 'anticipo'])];   // di ciò che non è acceso non si parla
+  const altre = Object.keys(AIUTO).filter(nome => !GUIDA.some(([, nomi]) => nomi.includes(nome)));
+  const unaVoce = nome => el('details.sezione', { id: 'guida-' + nome, open: nome === chiave },
+    el('summary', {}, el('span.sezione-titolo.cresce', { testo: AIUTO[nome].titolo }), icona('freccia')),
+    el('div.sezione-corpo', {}, nome !== chiave && el('p', { testo: AIUTO[nome].breve }),
+      PARAGRAFI.filter(([parte]) => AIUTO[nome][parte]).map(([parte, titolo]) => el('p', {}, el('b', { testo: titolo + '. ' }), AIUTO[nome][parte]))));
+  return [
+    el('p.testo-lungo', { testo: 'faro tiene insieme due cose: i consigli di prevenzione adatti alla tua età e i tuoi documenti sanitari. Segni quando hai fatto un controllo, e faro ti ricorda quando ha senso rifarlo. Tutto resta sul tuo dispositivo' + (DROPBOX ? ', e nel tuo Dropbox se lo colleghi.' : '.') }),
+    ...GUIDA.map(([titolo, nomi]) => [titolo, (nomi.length ? nomi : altre).filter(n => !spente.includes(n))]).filter(([, nomi]) => nomi.length).map(([titolo, nomi]) =>
+      el('section.parte', {}, el('h2.occhiello', { testo: titolo }), el('div.gruppo', {}, nomi.map(unaVoce))))
+  ];
 }
 
-// ---------- copia di sicurezza (Buona prassi B22, versione minima) ----------
+// ---------- consigli e fonti ----------
 
-function esporta(nomeFile = 'faro-copia-' + giorno() + '.json') {
-  scarica(nomeFile, pacchetto(D));
-  avviso('Copia esportata: ' + nomeFile);
+// fontiPrincipali() -> [{ nome, indirizzo, voci }]: le fonti del database, una per indirizzo, prima quelle usate da più voci.
+// Se lo stesso indirizzo è citato con parole diverse vale la forma più corta.
+function fontiPrincipali() {
+  const fonti = new Map();
+  for (const { fonte, url_fonte } of [...tuttiIConsigli(), DATABASE.non_raccomandati_di_routine]) {
+    if (!url_fonte) continue;
+    const f = fonti.get(url_fonte) || { nome: fonte, indirizzo: url_fonte, voci: 0 };
+    if (fonte.length < f.nome.length) f.nome = fonte;
+    f.voci++;
+    fonti.set(url_fonte, f);
+  }
+  return [...fonti.values()].sort((a, b) => b.voci - a.voci);
+}
+
+const FONTI_IN_VISTA = 7;
+function vistaFonti() {
+  const { versione, data_verifica } = DATABASE.meta, dato = (nome, valore) => el('div', {}, el('span.occhiello', { testo: nome }), el('div.data-grande', { testo: valore }));
+  const righe = fontiPrincipali().map(f => collegamento(f.nome, f.indirizzo)), altre = righe.slice(FONTI_IN_VISTA);
+  const elenco = el('div.gruppo.elenco-fonti', { id: 'elenco-fonti' }, righe.slice(0, FONTI_IN_VISTA));
+  const mostra = el('button.btn.piatto', { type: 'button', id: 'altre-fonti', testo: 'Altre ' + altre.length, onclick: () => { mostra.remove(); elenco.append(...altre); altre[0].focus(); } });
+  return [
+    el('div.scheda.tre-dati', {}, dato('Versione', versione), dato('Aggiornata al', dataBreve(data_verifica)), dato('Voci', tuttiIConsigli().length)),
+    // l'interruttore c'è solo quando c'è chi fa il lavoro
+    typeof controllaConsigli === 'function' && el('div.scheda.riga.riga-scheda', {}, el('span.etichetta', { testo: 'Aggiorna da solo' }), info('aggiornaConsigli'), el('span.cresce'),
+      interruttore('aggiorna-consigli', 'Aggiorna da solo', D.imp.aggiornaConsigli, v => imposta('aggiornaConsigli', v))),
+    el('section.parte', {}, el('div.campo-testa', {}, el('h2.occhiello', { testo: 'Fonti principali' }), info('fonti')), elenco, altre.length > 0 && mostra),
+    el('p.tenue', { testo: 'faro non è un medico e non sostituisce il parere del medico.' })
+  ];
+}
+
+// ---------- sostegno ----------
+function vistaSostieni() {
+  return [el('p.testo-lungo', { testo: SOSTEGNO ? 'faro è gratuito. Se ti è utile, puoi sostenerlo con una mancia.' : 'Per ora non c\'è un modo per sostenere faro. Quando ci sarà, lo troverai qui.' }),
+    SOSTEGNO && collegamento('Sostieni faro', SOSTEGNO)];
+}
+
+// ---- 72-copia.js ----
+// COPIA DI SICUREZZA (Buona prassi B22): un solo file con dati, foto e PDF; l'importazione con anteprima; il promemoria per rifarla (B23).
+
+const RICORDA = [['mai', 'Mai'], ['mese', 'Ogni mese'], ['trimestre', 'Ogni 3 mesi']];
+const TIPI_FILE = ['application/pdf', 'image/jpeg', 'image/png', 'image/webp'];   // i soli che un documento può avere: gli altri non entrano
+let copiaInCorso = false;   // una alla volta: con molte foto servono alcuni secondi
+
+// ---------- quando ricordarlo ----------
+// copiaDovuta(dati, '2026-12-30') -> true se è ora di proporre una copia. Il tempo si conta dall'ultima copia (D.imp.ultimaCopia);
+// chi non ne ha mai fatta una la vede proposta un mese dopo la prima cosa segnata. "Più tardi" la rimanda (D.imp.copiaRimandata) e poi torna.
+function copiaDovuta(dati, oggi = giorno()) {
+  const { ricordaCopia, ultimaCopia, copiaRimandata } = dati.imp, dentro = [...dati.fatti, ...dati.documenti];
+  if (ricordaCopia === 'mai' || !dentro.length || copiaRimandata > oggi) return false;
+  const da = ultimaCopia || giorno(Math.min(...dentro.map(v => v.modificato)));
+  return oggi >= piuMesi(da, ultimaCopia && ricordaCopia === 'trimestre' ? 3 : 1);
+}
+
+// promemoriaCopia() -> la riga discreta da mettere in casa, oppure null quando non serve
+function promemoriaCopia() {
+  if (!copiaDovuta(D)) return null;
+  return el('section.scheda.promemoria-copia', { 'aria-label': 'Promemoria della copia' },
+    icona('condividi'),
+    el('div.testi', {}, el('b', { testo: 'Una copia di sicurezza?' }), el('span.tenue', { testo: D.imp.ultimaCopia ? 'Ultima: ' + dataBreve(D.imp.ultimaCopia) : 'Ancora nessuna' })),
+    el('div.azioni', {},
+      el('button.btn', { type: 'button', id: 'copia-esporta', testo: 'Esporta', onclick: () => esporta() }),
+      el('button.btn.piatto', { type: 'button', id: 'copia-tardi', testo: 'Più tardi', onclick: () => imposta('copiaRimandata', piuGiorni(giorno(), 7)) })));
+}
+
+// ---------- schermata ----------
+function vistaCopia() {
+  const daParte = datiDaParte();
+  return [
+    el('section.scheda.ultima-copia', {},
+      el('div', {}, el('div.campo-testa', {}, el('span.occhiello', { testo: 'Ultima copia' }), info('copia')),
+        el('div.data-grande', { id: 'ultima-copia', testo: D.imp.ultimaCopia ? dataBreve(D.imp.ultimaCopia) : 'nessuna' })),
+      el('button.btn.principale', { type: 'button', id: 'esporta', onclick: () => esporta() }, icona('condividi'), 'Esporta tutto'),
+      el('p.tenue', { id: 'dati', testo: riassuntoDati(D) + (salvatoAlle ? ', salvato ' + ora(salvatoAlle) : '') })),
+    campo('Ricordamelo', info('ricordaCopia'), segmenti('ricorda', 'Ricordamelo', RICORDA, D.imp.ricordaCopia, v => imposta('ricordaCopia', v))),
+    campo('Importa una copia', info('importa'), el('button.btn.a-misura', { type: 'button', id: 'importa', testo: 'Scegli il file', onclick: importa })),
+    daParte !== null && el('div.riga', {}, el('span.etichetta.cresce', { testo: 'Dati messi da parte' }),
+      el('button.btn', { type: 'button', id: 'scarica-da-parte', testo: 'Scarica i dati', onclick: () => scaricaDaParte(daParte) }))
+  ];
+}
+
+// ---------- esporta ----------
+
+// creaCopia(nome) -> quanti documenti sono rimasti senza il loro file, perché non si legge: di solito 0. Lancia un errore se la copia non parte.
+// Il testo è quello di pacchetto(), ma i file si aggiungono uno alla volta: così l'app resta viva anche con molte foto, e un avviso dice che sta lavorando.
+async function creaCopia(nomeFile) {
+  const dati = { ...D }, pezzi = [pacchetto(D, new Date(), {}).slice(0, -3)];   // finisce con la graffa aperta dei file. È la fotografia di adesso: ciò che si aggiunge mentre si prepara entra nella prossima
+  let mancano = 0;
+  const attesa = dati.documenti.length ? avviso('Preparo la copia...', { durata: 600 }) : null;
+  try {
+    for (const d of dati.documenti) {
+      const testo = (await fileInTesto([d]).catch(() => ({})))[d.id];   // un file rovinato non ferma la copia degli altri
+      if (testo) pezzi.push(new Blob([(pezzi.length > 1 ? ',\n' : '\n') + JSON.stringify(d.id) + ': ' + JSON.stringify(testo)]));
+      else if (d.file) mancano++;
+    }
+    scarica(nomeFile, new Blob([...pezzi, '}\n}']));
+  } catch (e) { throw new Error('La copia non è riuscita'); }
+  finally { if (attesa) attesa.remove(); }
+  return mancano;
+}
+
+async function esporta() {
+  if (copiaInCorso) return;
+  copiaInCorso = true;
+  const nomeFile = 'faro-copia-' + giorno() + '.json';
+  try {
+    const mancano = await creaCopia(nomeFile);
+    D.imp.ultimaCopia = giorno();   // solo adesso, che il file è partito davvero
+    delete D.imp.copiaRimandata;
+    salva();
+    disegna();
+    if (mancano) avviso(mancano === 1 ? 'Copia esportata, manca 1 file' : `Copia esportata, mancano ${mancano} file`, { durata: 6 });
+    else avviso('Copia esportata: ' + nomeFile);
+  } catch (errore) { avviso(errore.message, { durata: 6 }); }
+  finally { copiaInCorso = false; }
 }
 
 function scaricaDaParte(grezzo) { scarica('faro-dati-da-parte-' + giorno() + '.txt', grezzo, 'text/plain'); }
 
-// Importa: si sceglie il file, l'app dice che cosa cambierebbe, poi si sceglie fra Unisci e Sostituisci (errore E11).
-// In tutti e due i casi prima si esporta una copia dei dati di adesso: è da lì che si torna indietro quando "Annulla" non c'è più.
+// ---------- importa ----------
+// Si sceglie il file, l'app dice che cosa cambierebbe, poi si sceglie fra Unisci e Sostituisci (errore E11). In tutti e due i casi
+// prima si esporta una copia dei dati di adesso: è da lì che si torna indietro quando "Annulla" non c'è più.
 function importa() {
   if (document.getElementById('scelta-file')) document.getElementById('scelta-file').remove();
   const scelta = el('input', { type: 'file', id: 'scelta-file', hidden: true, accept: '.json,.txt,application/json', onchange: async () => {
     scelta.remove();
+    const testo = await scelta.files[0].text().catch(() => '');
     let nuovi;
-    try { nuovi = apriPacchetto(await scelta.files[0].text()); }
+    try { nuovi = apriPacchetto(testo); }
     catch (errore) { avviso(errore.message, { durata: 6 }); return; }   // il messaggio dice che cosa non va nel file
-    const novita = novitaUnione(D, nuovi);
-    const f = finestra('Importa',
-      el('h2', { testo: 'Importa' }),
-      el('p', { testo: `Nel file: ${riassuntoDati(nuovi)}. Qui: ${riassuntoDati(D)}.` }),
-      el('p', { testo: novita ? `Unisci: ${novita}. Il resto non cambia.` : 'Il file non porta nulla di nuovo: non c\'è niente da unire.' }),
-      el('p', { testo: 'Sostituisci: resta solo il contenuto del file. Prima, in ogni caso, si esporta una copia dei dati di adesso.' }),
-      el('div.azioni', {},
-        el('button.btn', { type: 'button', testo: 'Annulla', onclick: () => f.close() }),
-        el('button.btn', { type: 'button', id: 'sostituisci', testo: 'Sostituisci', onclick: () => { f.close(); applicaImportazione(nuovi, true); } }),
-        novita !== '' && el('button.btn.principale', { type: 'button', id: 'unisci', testo: 'Unisci', onclick: () => { f.close(); applicaImportazione(nuovi, false); } })));
+    anteprima(scelta.files[0].name, nuovi, JSON.parse(testo).file || {});
   } });
   document.body.append(scelta);
   scelta.click();
 }
 
-function applicaImportazione(nuovi, sostituisci) {
+function anteprima(nome, nuovi, file) {
+  const novita = novitaUnione(D, daImportare(D, nuovi)), conFile = nuovi.documenti.filter(d => d.file), senza = conFile.filter(d => !file[d.id]).length;
+  const soloQui = lista => D[lista].filter(v => !nuovi[lista].some(n => n.id === v.id));
+  const riga = (titolo, valore) => el('div.dato', {}, el('span', { testo: titolo }), el('span.mono', { testo: valore }));
+  const scegli = sostituisci => () => { f.close(); applicaImportazione(nuovi, file, sostituisci); };
+  const f = foglio('Importa una copia',
+    el('div.gruppo.anteprima', {}, riga('File', nome), riga('Dentro', riassuntoDati(nuovi)), senza > 0 && riga('Foto e PDF', `${conFile.length - senza} di ${conFile.length}`),
+      riga('Qui', riassuntoDati(D)), riga('Porta di nuovo', novita || 'nulla'), riga('Solo qui', riassuntoDati({ fatti: soloQui('fatti'), documenti: soloQui('documenti') }))),
+    el('div.campo-testa', {}, el('span.etichetta', { testo: novita ? 'Unisci o Sostituisci' : 'Sostituisci' }), info('importa')),
+    el('div.azioni', {},
+      el('button.btn', { type: 'button', testo: 'Annulla', onclick: () => f.close() }),
+      el('button.btn', { type: 'button', id: 'sostituisci', testo: 'Sostituisci', onclick: scegli(true) }),
+      novita !== '' && el('button.btn.principale', { type: 'button', id: 'unisci', testo: 'Unisci', onclick: scegli(false) })));
+}
+
+// scriviFile(documenti, file) -> i file che c'erano prima, per poter tornare indietro. Se uno non entra rimette tutto com'era e lancia un errore.
+async function scriviFile(documenti, file) {
+  const prima = new Map();
+  for (const d of documenti) {
+    if (!file[d.id]) continue;
+    const vecchio = await prendiFile(d.id), mio = D.documenti.find(v => v.id === d.id);
+    if (vecchio && mio && mio.modificato === d.modificato) continue;   // è lo stesso documento, e il suo file c'è già
+    let blob = null, motivo = 'File rovinato: nulla è cambiato';
+    try { blob = daTesto(file[d.id]); } catch (e) { /* non è un file */ }
+    if (blob && TIPI_FILE.includes(blob.type)) { prima.set(d.id, vecchio); motivo = 'Manca spazio: nulla è cambiato'; if (await mettiFile(d.id, blob)) continue; }
+    await rimettiFile(prima);
+    throw new Error(motivo);
+  }
+  return prima;
+}
+async function rimettiFile(prima) { for (const [id, blob] of prima) if (blob) await mettiFile(id, blob); }
+
+async function applicaImportazione(nuovi, file, sostituisci) {
+  if (copiaInCorso) return;
+  copiaInCorso = true;
+  // quando ho fatto la mia ultima copia lo so io, non il file
+  const insieme = () => {
+    if (!sostituisci) return unisciDati(D, daImportare(D, nuovi));
+    const imp = { ...nuovi.imp, ultimaCopia: D.imp.ultimaCopia, copiaRimandata: D.imp.copiaRimandata };
+    for (const nome of ['ultimaCopia', 'copiaRimandata']) if (!imp[nome]) delete imp[nome];
+    // con Dropbox collegato la scelta deve valere anche là: ciò che resta fuori risulta eliminato, ciò che entra è la modifica più recente
+    const adesso = Date.now(), pronti = { ...nuovi, imp };
+    if (collegato()) for (const nome of LISTE) {
+      pronti[nome] = nuovi[nome].map(v => ({ ...v, modificato: adesso }));
+      pronti.eliminati = [...pronti.eliminati, ...D[nome].filter(v => !nuovi[nome].some(n => n.id === v.id)).map(v => ({ id: v.id, modificato: adesso }))];
+    }
+    return pronti;
+  };
+  let vecchi, attesa;
+  try {
+    await creaCopia('faro-prima-di-importare-' + giorno() + '.json');   // la copia di sicurezza, sempre (B22)
+    if (Object.keys(file).length) attesa = avviso('Importo i file...', { durata: 600 });
+    vecchi = await scriviFile(insieme().documenti, file);                   // prima i file, poi i dati
+  } catch (errore) { avviso(errore.message, { durata: 6 }); return; }
+  finally { copiaInCorso = false; if (attesa) attesa.remove(); }
+
   const prima = D;
-  esporta('faro-prima-di-importare-' + giorno() + '.json');   // la copia di sicurezza, sempre (B22)
-  D = sostituisci ? nuovi : unisciDati(D, nuovi);
+  D = insieme();
   const rifai = () => { const riuscito = salva(); applicaPreferenze(); disegna(); return riuscito; };
   const esito = rifai() ? (sostituisci ? 'Dati sostituiti' : 'Dati uniti') : (sostituisci ? 'Sostituiti, non salvati' : 'Uniti, non salvati');   // non dice "fatto" se il salvataggio non è riuscito
   const segno = modifiche;
@@ -1944,6 +2228,7 @@ function applicaImportazione(nuovi, sostituisci) {
   avviso(esito, { azione: { testo: 'Annulla', fai: () => {
     if (modifiche !== segno) { avviso('Non più annullabile: c\'è la copia', { durata: 6 }); return; }
     D = prima;
+    rimettiFile(vecchi);
     rifai();
   } } });
 }
@@ -2228,7 +2513,7 @@ function vistaSincronizzazione() {
 // assegna per le notifiche e le date in cui avvisare: mai quale esame, mai chi. Il testo della notifica lo scrive il telefono (servizio/sw.js).
 // Senza l'indirizzo del servizio in versione.json la parte delle notifiche non compare.
 const SERVIZIO = '', CHIAVE_NOTIFICHE = '', MANDATE = 'faro-promemoria';
-const ANTICIPI = { settimana: d => piuGiorni(d, -7), mese: d => piuMesi(d, -1), trimestre: d => piuMesi(d, -3) };
+const GIORNO_AVVISO = { settimana: d => piuGiorni(d, -7), mese: d => piuMesi(d, -1), trimestre: d => piuMesi(d, -3) };
 
 // avvisiDi(dati, oggi) -> { '2027-01-14': 'tappa', '2027-01-06': 'referto' }: i giorni in cui avvisare, solo futuri
 function avvisiDi(dati, oggi = giorno()) {
@@ -2238,7 +2523,7 @@ function avvisiDi(dati, oggi = giorno()) {
     const quando = piuGiorni(f.data, 7);
     if (quando > oggi && refertiAttesi([f], dati.documenti, quando).length) giorni[quando] = 'referto';
   }
-  for (const t of rottaDi(dati.profilo, dati.fatti, oggi).davanti) { const quando = ANTICIPI[dati.imp.anticipo](t.data); if (quando > oggi) giorni[quando] = 'tappa'; }
+  for (const t of rottaDi(dati.profilo, dati.fatti, oggi).davanti) { const quando = GIORNO_AVVISO[dati.imp.anticipo](t.data); if (quando > oggi) giorni[quando] = 'tappa'; }
   return giorni;
 }
 
@@ -2450,7 +2735,11 @@ function recupero({ grezzo, daParte, piuNuovi }) {
   const riparti = () => {
     const adesso = leggiArchivio();   // un'altra scheda può aver già ricominciato: allora si prende ciò che c'è, senza sovrascrivere
     sbloccaArchivio();
-    if (adesso.esito === 'ok') D = adesso.dati; else { D = datiNuovi(); salva(); }
+    if (adesso.esito === 'ok') D = adesso.dati; else {
+      D = datiNuovi();
+      salva();
+      try { localStorage.setItem(FILE_FERMI, giorno()); } catch (e) { /* vale comunque la copia messa da parte */ }
+    }
     parti();
   };
   document.getElementById('ingranaggio').hidden = true;

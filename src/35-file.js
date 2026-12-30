@@ -29,9 +29,10 @@ async function prendiFile(id) { try { return (await conDeposito('readonly', d =>
 async function idDeiFile() { try { return await conDeposito('readonly', d => d.getAllKeys()); } catch (e) { return []; } }
 
 // Eliminare un documento non cancella subito il suo file, così "Annulla" lo ritrova. I file rimasti senza documento si tolgono qui,
-// all'apertura e solo dopo un giorno. Se ci sono dati messi da parte non si tocca nulla: potrebbero averne bisogno.
+// all'apertura e solo dopo un giorno. Se i dati di prima non si leggevano non si toglie nulla: chi li recupera ritrova anche le foto.
+const FILE_FERMI = '{{NOME}}-file-fermi';   // scritto da chi ricomincia dopo dati illeggibili (90-avvio.js)
 async function pulisciFile() {
-  if (datiDaParte() !== null) return;
+  try { if (datiDaParte() !== null || localStorage.getItem(FILE_FERMI)) return; } catch (e) { return; }
   const usati = new Set(D.documenti.map(d => d.id)), ieri = Date.now() - 86400000;
   for (const id of await idDeiFile()) if (!usati.has(id) && parseInt(id.slice(0, 8), 36) < ieri) conDeposito('readwrite', d => d.delete(id)).catch(() => {});
 }

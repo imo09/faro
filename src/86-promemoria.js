@@ -2,7 +2,7 @@
 // assegna per le notifiche e le date in cui avvisare: mai quale esame, mai chi. Il testo della notifica lo scrive il telefono (servizio/sw.js).
 // Senza l'indirizzo del servizio in versione.json la parte delle notifiche non compare.
 const SERVIZIO = '{{SERVIZIO}}', CHIAVE_NOTIFICHE = '{{CHIAVE_NOTIFICHE}}', MANDATE = '{{NOME}}-promemoria';
-const ANTICIPI = { settimana: d => piuGiorni(d, -7), mese: d => piuMesi(d, -1), trimestre: d => piuMesi(d, -3) };
+const GIORNO_AVVISO = { settimana: d => piuGiorni(d, -7), mese: d => piuMesi(d, -1), trimestre: d => piuMesi(d, -3) };
 
 // avvisiDi(dati, oggi) -> { '2027-01-14': 'tappa', '2027-01-06': 'referto' }: i giorni in cui avvisare, solo futuri
 function avvisiDi(dati, oggi = giorno()) {
@@ -12,7 +12,7 @@ function avvisiDi(dati, oggi = giorno()) {
     const quando = piuGiorni(f.data, 7);
     if (quando > oggi && refertiAttesi([f], dati.documenti, quando).length) giorni[quando] = 'referto';
   }
-  for (const t of rottaDi(dati.profilo, dati.fatti, oggi).davanti) { const quando = ANTICIPI[dati.imp.anticipo](t.data); if (quando > oggi) giorni[quando] = 'tappa'; }
+  for (const t of rottaDi(dati.profilo, dati.fatti, oggi).davanti) { const quando = GIORNO_AVVISO[dati.imp.anticipo](t.data); if (quando > oggi) giorni[quando] = 'tappa'; }
   return giorni;
 }
 

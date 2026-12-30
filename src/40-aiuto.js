@@ -155,6 +155,13 @@ const AIUTO = {
     come: 'L\'app controlla all\'apertura e ogni volta che torna in primo piano. L\'avviso resta 10 secondi; dopo, il pulsante per aggiornare si trova in fondo alle Impostazioni. Aggiorna salva i dati, ricarica e conferma la versione; se lo ignori, la versione nuova entra alla prossima apertura.',
     attenzione: 'Dopo la prima apertura l\'app funziona anche senza rete.'
   },
+  aggiornaConsigli: {
+    titolo: 'Consigli aggiornati',
+    breve: 'Una volta al giorno {{NOME}} guarda se c\'è un elenco di consigli più nuovo e lo scarica. Non invia nulla.',
+    serve: 'Avere età, ritmi e fonti aggiornati anche senza una nuova versione dell\'app.',
+    come: 'Chiede il file allo stesso sito da cui arriva l\'app e lo usa solo se è completo. Le tue date e i tuoi documenti non cambiano.'
+  },
+
   // ----- Dropbox e promemoria -----
   dropbox: {
     titolo: 'Copia su Dropbox',

@@ -24,8 +24,10 @@ giri('dotazione di faro', async ({ t, p, contesto, largo, tema, immagine }) => {
     await vai(p, 'impostazioni');
     const righe = await p.evaluate(() => [...document.querySelectorAll('#vista .voce')].map(v => [v.getAttribute('href'), v.querySelector('.nome').textContent, v.querySelector('.riassunto') ? v.querySelector('.riassunto').textContent : '']));
     const { versione, data_verifica } = await p.evaluate(() => DATABASE.meta);
-    assert.deepEqual(righe, [['#profilo', 'Profilo', 'Donna, 1974'], ['#promemoria', 'Promemoria', 'Spenti'], ['#sincronizzazione', 'Sincronizzazione', ''], ['#copia', 'Copia di sicurezza', 'nessuna'],
+    assert.deepEqual(righe, [['#profilo', 'Profilo', 'Donna, 1974'], ['#promemoria', 'Promemoria', ''], ['#copia', 'Copia di sicurezza', 'nessuna'],
       ['#fonti', 'Consigli e fonti', versione + ' - ' + data_verifica.split('-').reverse().join('/')], ['#guida', 'Guida', '']]);
+    // finché le loro chiavi sono vuote, di Dropbox e delle notifiche non si parla: con le chiavi lo prova dropbox-schermo.test.mjs
+    assert.deepEqual(await p.evaluate(() => [DROPBOX, SERVIZIO]), ['', '']);
     for (const [href, nome] of righe) {
       await vai(p, 'impostazioni');
       await p.click(`#vista .voce[href="${href}"]`);
@@ -194,10 +196,11 @@ giri('dotazione di faro', async ({ t, p, contesto, largo, tema, immagine }) => {
     await composta(p, 'fonti, tutte');
   });
 
+  const SPENTE = ['dropbox', 'chiVede', 'riprendi', 'dropboxAuto', 'soloWifi', 'promemoria', 'anticipo'];
   await t.test('Guida: in testa che cos\'è faro; le voci a gruppi, tutte e una volta sola', async () => {
     await vai(p, 'guida');
     assert.ok((await p.textContent('#vista > p')).startsWith('faro tiene insieme'));
-    assert.deepEqual((await p.evaluate(() => [...document.querySelectorAll('#vista details')].map(d => d.id.slice(6)))).sort(), Object.keys(AIUTO).sort());
+    assert.deepEqual((await p.evaluate(() => [...document.querySelectorAll('#vista details')].map(d => d.id.slice(6)))).sort(), Object.keys(AIUTO).filter(n => !SPENTE.includes(n)).sort());
     await composta(p, 'guida');
     if (largo === 390 && tema === 'scuro') await immagine('guida');
   });

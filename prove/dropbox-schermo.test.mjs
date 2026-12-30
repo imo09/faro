@@ -1,7 +1,7 @@
 // Prova a schermo di Dropbox (src/85-dropbox.js) con due dispositivi e un Dropbox finto, tenuto in memoria: niente rete vera.
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { INDIRIZZO, giri, pubblica, finche, composta, senzaAvvio, vai } from './banco.mjs';
+import { INDIRIZZO, giri, pubblica, finche, composta, senzaAvvio, vai, importa, finestraAperta, finestraChiusa, avvisoIntero } from './banco.mjs';
 
 function dropboxFinto() {
   const file = new Map(); let n = 0;   // percorso minuscolo -> { id, path, rev, dati, quando }
@@ -107,6 +107,23 @@ giri('Dropbox', async ({ p, contesto, ascolta, tema, largo, immagine }) => {
   await giro(q);
   assert.ok(!nomi().some(x => x.includes('Mammografia')));
   assert.deepEqual(await q.evaluate(() => D.documenti.map(d => d.titolo)), ['ginocchio']);
+
+  // "Sostituisci" con una copia vale anche su Dropbox: ciò che nella copia non c'è non ritorna, da nessuna parte
+  await p.evaluate(() => { metti('fatti', { id: 'f9', voce: 'A03', data: '2026-01-10', nota: '' }); salva(); });
+  await giro(p); await giro(q);
+  const copia = await p.evaluate(() => { const c = JSON.parse(pacchetto(D, new Date(), {})); c.dati.fatti = c.dati.fatti.filter(f => f.id !== 'f9'); return JSON.stringify(c); });
+  await vai(p, 'copia');
+  await importa(p, copia); await finestraAperta(p);
+  await p.click('#sostituisci'); await finestraChiusa(p); await avvisoIntero(p, 'Dati sostituiti');
+  await giro(p); await giro(q); await giro(p);
+  for (const pagina of [p, q]) assert.deepEqual(await pagina.evaluate(() => [D.fatti.map(f => f.id), D.documenti.map(d => d.titolo)]), [['f1'], ['ginocchio']]);
+
+  // con la chiave la riga è nelle Impostazioni, e la Guida ne parla
+  await vai(p, 'impostazioni');
+  assert.notEqual(await p.textContent('#apri-sincronizzazione .riassunto'), 'spenta');
+  await composta(p, 'impostazioni con Dropbox');
+  await vai(p, 'guida');
+  assert.equal(await p.locator('#guida-dropbox, #guida-chiVede, #guida-riprendi, #guida-dropboxAuto, #guida-soloWifi').count(), 5);
 
   // Dropbox non risponde, poi lo spazio finisce: si dice, e qui non si perde nulla
   finto.guasto = 500;

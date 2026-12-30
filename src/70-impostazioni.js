@@ -24,8 +24,8 @@ function vistaImpostazioni() {
         interruttore('aiuti', 'Icone di aiuto', aiuti, v => imposta('aiuti', v))))),
 
     el('div.gruppo', {},
-      riga('promemoria', 'Promemoria', 'promemoria', promemoria ? ANTICIPI[anticipo] : 'Spenti'),
-      riga('sincronizzazione', 'Sincronizzazione', 'nuvola'),
+      riga('promemoria', 'Promemoria', 'promemoria', SERVIZIO && (promemoria ? ANTICIPI[anticipo] : 'Spenti')),
+      DROPBOX && riga('sincronizzazione', 'Sincronizzazione', 'nuvola', collegato() ? quandoSincro() : 'spenta'),
       riga('copia', 'Copia di sicurezza', 'condividi', ultimaCopia ? dataBreve(ultimaCopia) : 'nessuna')),
 
     el('div.gruppo', {},
@@ -45,20 +45,23 @@ function vistaImpostazioni() {
 const GUIDA = [
   ['Usare {{NOME}}', []],
   ['Dati e copie', ['dati', 'installa', 'salvataggio', 'protezione', 'copia', 'importa', 'ricordaCopia']],
+  ['Dropbox', ['dropbox', 'chiVede', 'riprendi', 'dropboxAuto', 'soloWifi']],
+  ['Promemoria', ['promemoria', 'anticipo', 'dopoVisita']],
   ['Aspetto e versione', ['tema', 'avvio', 'testo', 'aiuti', 'aggiornamento']],
-  ['Fonti e limiti', ['fonti', 'noMedico']]
+  ['Fonti e limiti', ['fonti', 'aggiornaConsigli', 'noMedico']]
 ];
 
 // Con una chiave si apre su quella voce: lì la frase breve non si ripete, perché chi arriva da "Approfondisci" l'ha appena letta nel riquadro.
 function vistaGuida(chiave) {
+  const spente = [...(DROPBOX ? [] : ['dropbox', 'chiVede', 'riprendi', 'dropboxAuto', 'soloWifi']), ...(SERVIZIO ? [] : ['promemoria', 'anticipo'])];   // di ciò che non è acceso non si parla
   const altre = Object.keys(AIUTO).filter(nome => !GUIDA.some(([, nomi]) => nomi.includes(nome)));
   const unaVoce = nome => el('details.sezione', { id: 'guida-' + nome, open: nome === chiave },
     el('summary', {}, el('span.sezione-titolo.cresce', { testo: AIUTO[nome].titolo }), icona('freccia')),
     el('div.sezione-corpo', {}, nome !== chiave && el('p', { testo: AIUTO[nome].breve }),
       PARAGRAFI.filter(([parte]) => AIUTO[nome][parte]).map(([parte, titolo]) => el('p', {}, el('b', { testo: titolo + '. ' }), AIUTO[nome][parte]))));
   return [
-    el('p.testo-lungo', { testo: '{{NOME}} tiene insieme due cose: i consigli di prevenzione adatti alla tua età e i tuoi documenti sanitari. Segni quando hai fatto un controllo, e {{NOME}} ti ricorda quando ha senso rifarlo. Tutto resta sul tuo dispositivo.' }),
-    ...GUIDA.map(([titolo, nomi]) => [titolo, nomi.length ? nomi : altre]).filter(([, nomi]) => nomi.length).map(([titolo, nomi]) =>
+    el('p.testo-lungo', { testo: '{{NOME}} tiene insieme due cose: i consigli di prevenzione adatti alla tua età e i tuoi documenti sanitari. Segni quando hai fatto un controllo, e {{NOME}} ti ricorda quando ha senso rifarlo. Tutto resta sul tuo dispositivo' + (DROPBOX ? ', e nel tuo Dropbox se lo colleghi.' : '.') }),
+    ...GUIDA.map(([titolo, nomi]) => [titolo, (nomi.length ? nomi : altre).filter(n => !spente.includes(n))]).filter(([, nomi]) => nomi.length).map(([titolo, nomi]) =>
       el('section.parte', {}, el('h2.occhiello', { testo: titolo }), el('div.gruppo', {}, nomi.map(unaVoce))))
   ];
 }
@@ -88,7 +91,7 @@ function vistaFonti() {
   return [
     el('div.scheda.tre-dati', {}, dato('Versione', versione), dato('Aggiornata al', dataBreve(data_verifica)), dato('Voci', tuttiIConsigli().length)),
     // l'interruttore c'è solo quando c'è chi fa il lavoro
-    typeof controllaConsigli === 'function' && el('div.scheda.riga.riga-scheda', {}, el('span.etichetta.cresce', { testo: 'Aggiorna da solo' }),
+    typeof controllaConsigli === 'function' && el('div.scheda.riga.riga-scheda', {}, el('span.etichetta', { testo: 'Aggiorna da solo' }), info('aggiornaConsigli'), el('span.cresce'),
       interruttore('aggiorna-consigli', 'Aggiorna da solo', D.imp.aggiornaConsigli, v => imposta('aggiornaConsigli', v))),
     el('section.parte', {}, el('div.campo-testa', {}, el('h2.occhiello', { testo: 'Fonti principali' }), info('fonti')), elenco, altre.length > 0 && mostra),
     el('p.tenue', { testo: '{{NOME}} non è un medico e non sostituisce il parere del medico.' })
