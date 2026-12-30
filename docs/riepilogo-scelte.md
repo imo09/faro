@@ -149,7 +149,7 @@ I mock che le mostrano si rigenerano da `docs/mock/` (vedi `docs/mock/LEGGIMI.md
 
 80. **Identità "quadro"** [deciso]: scelta fra sei proposte. Il nome sta in un quadrato di quattro lettere, due sopra e due sotto; il quadrato è anche la forma dei riquadri, delle tessere e del pulsante "+".
 81. **Marchio** [deciso]: ogni lettera occupa una cella quadrata uguale ed è allineata alle altre sui quattro lati. La "O" piena e accesa è l'elemento più evidente; le altre lettere sono a tratto più leggero.
-82. **Variante del marchio** [aperto]: preferita la B, con F, A ad arco, R maiuscole e tratto alleggerito. A confronto la variante "dal cerchio", con f, a, r minuscole nate dal cerchio iscritto nella cella. Da scegliere anche lo spessore (medio o sottile) e se usare il bordo quadrato.
+82. **Variante del marchio** [aperto]: la scelta è fra B1 (F, A ad arco, R maiuscole, tratto medio) e una revisione di A1 "dal cerchio" (f, a, r minuscole nate dal cerchio iscritto nella cella), in cui la "f" e la "r" vanno rese più armoniche. Prima di scegliere servono più versioni della revisione.
 83. **Nome scritto** [deciso, invariato]: in barra e nei testi resta "faro" minuscolo; le lettere grandi vivono solo nel marchio.
 84. **Colori** [proposto, nei mock]: un solo colore che si tocca, il giallo della "O".
 
@@ -172,8 +172,8 @@ I mock che le mostrano si rigenerano da `docs/mock/` (vedi `docs/mock/LEGGIMI.md
 
 ### Schermate
 
-88. **Casa a due viste** [deciso]: "Quadro", con quattro riquadri per stato, e "Rotta", con alle spalle, oggi e davanti a te. La posizione del passaggio fra le due è [aperto]: interruttore in alto, come nei mock, oppure quarta voce nel menu in basso.
-89. **Documenti a cartelle** [deciso]: una cartella per area e, dentro, una per anno. Se si possano creare cartelle proprie è [aperto].
+88. **Casa a due viste** [deciso]: "Quadro", con quattro riquadri per stato, e "Rotta", con alle spalle, oggi e davanti a te. Si passa dall'una all'altra con un interruttore in alto, come nei mock.
+89. **Documenti a cartelle** [deciso]: una cartella per area e, dentro, una per anno. Chi usa l'app può anche creare cartelle proprie; valgono anche su Dropbox (scelta 91).
 
 ### Dati fuori dal dispositivo
 
@@ -192,5 +192,11 @@ I mock che le mostrano si rigenerano da `docs/mock/` (vedi `docs/mock/LEGGIMI.md
 
 ### Dopo i mock
 
-99. **Sessione di realizzazione**: parte da `docs/da-fare.md`. Prima di scrivere codice va aggiornato `CLAUDE.md`, perché le voci 12, 15, 16 e 17 descrivono ancora la 1.0.0.
+99. **Sessione di realizzazione**: parte da `docs/da-fare.md`. `CLAUDE.md` è stato aggiornato alla versione 2 il 30/12/2026.
+
+### Scelte successive, stesso giorno
+
+100. **Bordo quadrato del marchio** [deciso]: solo nella schermata di avvio; altrove il marchio è senza bordo.
+101. **Consigli** [deciso]: due elenchi, per gruppo e per area, con un interruttore in alto come nei mock.
+102. **Dati e dispositivo** [deciso]: la scelta 45 diventa "i dati restano sul dispositivo; escono solo verso il Dropbox di chi usa l'app, se lo collega, e per i promemoria esce solo la data".
 

@@ -4,21 +4,25 @@ Situazione al 30/12/2026. La versione 2 riparte dal guscio di fabbrica con l'ide
 
 ## A. Prima di cominciare
 
-1. **`CLAUDE.md` va aggiornato**: le voci 12 (dati solo sul dispositivo), 15 (app in un file), 16 (chiave `faro:v1`) e 17 (`test/smoke.mjs`) descrivono la 1.0.0. Per la versione 2 valgono le decisioni 77-99.
-2. **La 1.0.0 non si tocca**: resta come archivio e come fonte di testi e database.
+1. **`CLAUDE.md`** è aggiornato alla versione 2.
+2. **La 1.0.0 non si tocca**: resta come archivio e come fonte di testi e database. Dove tenerla nella repo (per esempio in una cartella d'archivio) si decide all'inizio del blocco 12, insieme alla nuova pubblicazione al posto di `.github/workflows/pages.yml`.
 3. **Fabbrica**: si segue la versione 0.5, partendo da `guscio/` e spuntando le Regole da R1 a R11.
+4. **Ramo**: tutto il lavoro sta su `claude/funny-franklin-jiirjr`. `main` contiene solo `CNAME` e `LICENSE.md`.
 
 ## B. Ancora da decidere
 
-4. **Marchio**: (a) variante B, con A ad arco, oppure (b) variante "dal cerchio". Poi lo spessore: (a) medio, (b) sottile.
-5. **Bordo quadrato del marchio**: (a) mai, (b) solo nell'avvio.
-6. **Passaggio fra Quadro e Rotta**: (a) interruttore in alto, (b) quarta voce nel menu in basso.
-7. **Cartelle proprie** nei Documenti: (a) solo quelle per area, (b) anche cartelle create da chi usa l'app.
-8. **Consigli**: (a) elenco per gruppo, (b) elenco per area, (c) tutti e due con un interruttore, come nei mock.
-9. **Note mediche**: appunto del 22/12/2026, ancora da definire. Nei mock c'è una nota per consiglio e una per documento.
-10. **Dominio per Cloudflare**: dai documenti di romana risulta che `nautargo.com` ha i DNS fuori da Cloudflare; in alternativa si usa un indirizzo `workers.dev`.
+5. **Marchio**: è il primo lavoro, e si fa solo sui mock. La scelta è fra B1 e una revisione di A1 "dal cerchio".
+   - A1 com'è ora: "f" con asta fino a metà lato, mezzo giro del cerchio iscritto e stanghetta a metà; "r" con asta fino a metà lato e un quarto di giro fino a metà del lato superiore; "a" ad anello con asta a destra; "O" piena.
+   - Cosa non convince: la "f", quasi chiusa dalla stanghetta, rischia di leggersi come una "P"; la "r" occupa solo metà cella.
+   - Cosa serve: più versioni interessanti della "f" e della "r", più armoniche, sempre nate dal cerchio e dentro la cella quadrata. Poi la scelta.
+   - Dove si lavora: `VAR` e `PESO` e la funzione `_lettere` in `docs/mock/gen/q_base.py`; tavola in `tavola_marchio` di `q_tavole.py`.
+6. **Note mediche**: appunto del 22/12/2026, ancora da definire. Nei mock c'è una nota per consiglio e una per documento.
+7. **Dominio per Cloudflare**: dai documenti di romana risulta che `nautargo.com` ha i DNS fuori da Cloudflare; in alternativa si usa un indirizzo `workers.dev`.
+8. **Già decisi il 30/12/2026**: bordo del marchio solo nell'avvio; interruttore in alto fra Quadro e Rotta; cartelle proprie ammesse; consigli per gruppo e per area con interruttore (scelte 88, 89, 100, 101).
 
 ## C. Blocchi di lavoro
+
+I numeri 9 e 10 non sono usati.
 
 | N. | Blocco | Cosa comprende | Chi |
 |---|---|---|---|
@@ -26,10 +30,10 @@ Situazione al 30/12/2026. La versione 2 riparte dal guscio di fabbrica con l'ide
 | 12 | Base | copia del guscio, nome e versione, palette, marchio, icone, prova dei contrasti | sessione |
 | 13 | Motore | consigli per età e sesso, stati, prossima data, rotta, autoascolto, con le sue prove | sessione |
 | 14 | Archivio | memoria adatta a foto e PDF, esito del salvataggio, dati illeggibili, copia di sicurezza, importazione con anteprima | sessione |
-| 15 | Schermate | avvio e profilo, casa a due viste, consigli, scheda, segna fatto, situazioni, cosa non serve | sessione |
-| 16 | Documenti | cartelle per area e anno, foto e file anche PDF, ricerca, sposta, fascicolo PDF | sessione |
+| 15 | Schermate | avvio e profilo, casa a due viste, consigli per gruppo e per area, scheda, segna fatto, situazioni, cosa non serve | sessione |
+| 16 | Documenti | cartelle per area e anno, cartelle proprie, foto e file anche PDF, ricerca, sposta, fascicolo PDF | sessione |
 | 17 | Dotazione | impostazioni, "i" e Guida, due temi, testo in tre grandezze, avviso di versione nuova, uso senza rete | sessione |
-| 18 | Dropbox | collegamento, cartelle a specchio, unione, stati ed errori, prova su due dispositivi | sessione, dopo il punto 22 |
+| 18 | Dropbox | collegamento, cartelle a specchio (anche quelle create a mano), unione, stati ed errori, prova su due dispositivi | sessione, dopo il punto 22 |
 | 19 | Cloudflare | promemoria con notifiche, database aggiornabile, controllo dei link | sessione, dopo il punto 23 |
 | 20 | Chiusura | revisione sulle 11 Regole, revisione d'uso e d'aspetto, prova su telefono, licenza, pubblicazione su `main` | insieme |
 
@@ -38,7 +42,7 @@ Situazione al 30/12/2026. La versione 2 riparte dal guscio di fabbrica con l'ide
 ## D. Cosa deve fare di persona chi guida il progetto
 
 22. **App Dropbox**: registrarla sul sito degli sviluppatori di Dropbox con accesso alla sola cartella dell'app, permessi di lettura e scrittura dei file, indirizzo di ritorno `https://faro.nautargo.com/` e client pubblici ammessi. Ne esce una chiave pubblica da mettere nell'app.
-23. **Cloudflare**: scegliere account e indirizzo del servizio (punto 10).
+23. **Cloudflare**: scegliere account e indirizzo del servizio (punto 7).
 24. **GitHub Pages**: in Settings, Pages, scegliere l'origine giusta quando la versione 2 è pronta.
 25. **Prova su telefono**: tocchi, tastiera, installazione, fotocamera, su Android e su iPhone.
 26. **Licenza**: `LICENSE.md` contiene solo la lettera "t": va scritta.
