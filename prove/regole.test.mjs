@@ -32,8 +32,8 @@ test('il nome dello studio è sempre minuscolo', () => {
 });
 
 test('il nome dello studio è sempre in grassetto nei testi', () => {
-  // forme ammesse: <b>...</b> nella pagina, el('b', ...) nel codice, **...** nei documenti; a parte, gli indirizzi dei siti
-  const ammesse = /<b>nautargo<\/b>|el\('b', \{ testo: 'nautargo' \}\)|\*\*nautargo\*\*|\bnautargo\.com\b/g;
+  // forme ammesse: <b>...</b> nella pagina, el('b', ...) nel codice, **...** nei documenti; a parte, gli indirizzi dei siti e il campo "studio" del database
+  const ammesse = /<b>nautargo<\/b>|el\('b', \{ testo: 'nautargo' \}\)|\*\*nautargo\*\*|\bnautargo\.com\b|"studio":"nautargo"/g;
   const trovati = [...SORGENTE, ...RICETTE, ...RISULTATO, 'versione.json'].flatMap(righe).filter(r => /nautargo/.test(r.riga.replace(ammesse, ''))).map(r => r.dove);
   assert.deepEqual(trovati, []);
   assert.ok(leggi('index.html').includes('<b>nautargo</b>'), 'la firma è nella schermata di avvio');
