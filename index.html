@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- Niente dalla rete (Buona prassi B28): la pagina esegue solo il proprio codice, riconosciuto dall'impronta che la build scrive qui. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jo6To8uDiopu4Qcvlqa/tSLugnb725P6Ksl3aocSOPg=' 'sha256-fjrnCuMtq4uT63KP8ROe+qVDif/WXSYcjWbT3itIwGI='; style-src 'sha256-CVoybhvTvCA2Zb7wPHq2X8qI0AOPpS25DA13CSMLOnU='; font-src data:; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jo6To8uDiopu4Qcvlqa/tSLugnb725P6Ksl3aocSOPg=' 'sha256-EhhnMq/Q378sIZ9o8OMLrGrzauRTt0nG7ARaKagqGL0='; style-src 'sha256-kNr41ZQPMYFYGL4W2IO4qfTEO6sQA8813HIS7Jfsdbk='; font-src data:; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>faro</title>
 <meta name="description" content="Una luce sulla tua prevenzione: consigli per età con la loro fonte e archivio dei documenti sanitari">
 <meta name="theme-color" content="#F2F2EE">
@@ -417,6 +417,71 @@ select.casella { appearance: none; }
 .pari > .btn { min-width: 0; max-width: 100%; }
 .nome-allegato { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
+/* DOCUMENTI: cartelle, ricerca, documento, fogli, fascicolo */
+.testa-documenti { flex-wrap: wrap; }
+.cerca { display: flex; align-items: center; gap: 8px; padding: 0 4px 0 12px; }
+.cerca .ic { width: 20px; height: 20px; color: var(--testo-2); }
+.cerca input { flex: 1; min-width: 0; height: 44px; padding: 0; border: 0; background: none; appearance: none; }
+.cerca input:focus-visible { outline: none; }
+.cerca:focus-within { outline: 2px solid var(--accento-testo); outline-offset: 2px; }
+.cerca input::placeholder { color: var(--testo-2); opacity: 1; }
+.sotto-ricerca { display: grid; gap: 12px; }
+.sotto-ricerca > *, .anno-documenti > * { min-width: 0; }
+.cartelle { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(max(9.5rem, 30%), 100%), 1fr)); gap: 10px; }   /* una colonna sola quando i nomi non ci stanno */
+.cartella { display: flex; align-items: center; gap: 10px; min-height: 64px; min-width: 0; padding: 6px 10px; border: 1px solid var(--linea); border-radius: 6px; background: var(--carta); color: var(--testo); text-decoration: none; }
+.cartella .tessera { width: 40px; height: 40px; }
+.cartella .testi { display: grid; min-width: 0; hyphens: auto; }
+.cartella .nome { font-size: .875rem; font-weight: 600; line-height: 1.2; }
+.cartella .sotto { font-size: .8125rem; color: var(--testo-2); }
+.accanto-al-piu { align-items: center; }
+.altri { justify-self: start; text-decoration: underline; text-underline-offset: 3px; }
+
+.percorso { display: flex; align-items: center; gap: 6px; color: var(--testo-2); font-size: .9375rem; }
+.percorso a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accento-testo); font-weight: 600; text-underline-offset: 3px; }
+.percorso .ic { width: 16px; height: 16px; }
+.anno-documenti { display: grid; gap: 6px; }
+.anno-documenti h2.mono { display: flex; align-items: center; gap: 8px; font-weight: 400; font-size: .9375rem; }
+.anno-documenti h2 .ic { width: 20px; height: 20px; color: var(--testo-2); }
+
+.anno-documenti .voce { flex-wrap: wrap; }   /* nome e stato vanno su due righe quando non ci stanno */
+.anno-documenti .voce .testi { flex: 1 1 7rem; }
+
+/* un documento */
+.anteprima { min-height: 250px; padding: 12px; display: grid; place-content: center; justify-items: center; gap: 12px; border: 1px solid var(--linea); border-radius: 6px; background: var(--rialzo); text-align: center; }
+.anteprima img { display: block; max-width: 100%; max-height: 42vh; min-width: 44px; min-height: 44px; object-fit: contain; border: 1px solid var(--linea); }
+.anteprima > .ic { width: 56px; height: 56px; color: var(--testo-2); }
+.nome-file { font-size: .75rem; color: var(--testo-2); min-height: 1.4em; }
+button.dato { width: 100%; border: 0; background: none; color: var(--testo); text-align: left; }
+.gruppo > button.dato + button.dato { border-top: 1px solid var(--linea); }
+.dato > .valore, .dato > .mono { flex: 1; min-width: 0; }
+.dato > .ic { flex: none; width: 20px; height: 20px; color: var(--testo-2); }
+.dato .valore { font-weight: 600; white-space: pre-line; }
+.azioni.tre > .btn { flex: 1 1 auto; padding: 0 6px; gap: 6px; }
+.azioni.tre .ic { width: 20px; height: 20px; }
+
+/* i fogli */
+.fonti { display: flex; gap: 10px; width: 100%; }
+.fonti .btn { flex: 1; min-height: 60px; }
+.fonti .btn[aria-pressed="true"] { background: var(--accento); color: var(--su-accento); border-color: var(--accento-testo); }
+.scelto { color: var(--testo-2); }
+.finestra .modulo > div { display: grid; gap: 4px; min-width: 0; }
+.finestra .segmenti { flex-wrap: wrap; }
+.scelta-cartella { display: grid; gap: 8px; min-width: 0; }
+.finestra .gruppo { background: var(--rialzo); }
+.riga-scelta { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 12px; }
+.riga-scelta select { flex: 1; min-width: 0; min-height: 48px; border: 0; background: none; color: var(--testo-2); font: inherit; text-align: right; text-align-last: right; text-overflow: ellipsis; appearance: none; }
+.riga-scelta option { background: var(--rialzo); color: var(--testo); }
+.riga-scelta .ic { width: 20px; height: 20px; color: var(--testo-2); }
+
+/* fascicolo */
+.spunta { cursor: pointer; padding-left: 2px; }
+.spunta input { position: relative; flex: none; width: 44px; height: 44px; margin: 0; appearance: none; cursor: pointer; }
+.spunta input::before { content: ""; position: absolute; left: 12px; top: 12px; width: 20px; height: 20px; border: 1.5px solid var(--contorno); border-radius: 3px; background: var(--rialzo); }
+.spunta input:checked::before { background: var(--accento); border-color: var(--accento-testo); }
+.spunta input:checked::after { content: ""; position: absolute; left: 19px; top: 14px; width: 6px; height: 12px; border: solid var(--su-accento); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.fondo-fascicolo { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 0 calc(12px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--linea); background: var(--fondo); color: var(--testo-2); }
+.fondo-fascicolo .mono { font-size: 1.25rem; color: var(--testo); }
+
 /* DOTAZIONE: Impostazioni, Guida, fonti, copia di sicurezza. */
 
 /* sezioni chiudibili dentro un gruppo: il bordo è quello del gruppo */
@@ -774,6 +839,424 @@ function nomeFile(d) { return `${d.data} ${senzaSegni(d.titolo)}.${{ 'applicatio
 function nomeCartella(chiave, cartelle) { return AREE[chiave] || (cartelle.find(c => c.id === chiave) || { nome: 'Altro' }).nome; }
 
 const nuovoId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+
+// ---- 26-pdf.js ----
+// PDF: scrive il fascicolo per il medico e ci unisce i documenti, foto e PDF. Nessuna libreria.
+// Nessuna funzione di questo file tocca la pagina: si prova da solo con node (prove/pdf.test.mjs).
+//
+// Un valore del PDF qui è: un numero, true, false, null; un testo com'è scritto nel file ('/Nome', '(parole)', '<esadecimale>');
+// un elenco; un oggetto con le chiavi '/Come queste'; un RifPdf, cioè un rimando a un altro oggetto; un FlussoPdf, cioè dati con la loro descrizione.
+class RifPdf { constructor(n) { this.n = n; } }
+class FlussoPdf { constructor(diz, dati) { this.diz = diz; this.dati = typeof dati === 'string' ? inByte(dati) : dati; } }
+const inByte = testo => Uint8Array.from(testo, c => c.charCodeAt(0));
+function daByte(b, da, a) { let t = ''; for (; da < a && da < b.length; da++) t += String.fromCharCode(b[da]); return t; }
+
+// ================ LETTURA di un PDF fatto da altri ================
+
+// ---------- le parole del file ----------
+const BIANCHI_PDF = new Set([0, 9, 10, 12, 13, 32]), SEGNI_PDF = new Set(inByte('()<>[]{}/%'));
+class LettorePdf {
+  constructor(b, i = 0) { this.b = b; this.i = i; }
+  salta() {   // spazi e commenti
+    for (;;) {
+      if (BIANCHI_PDF.has(this.b[this.i])) this.i++;
+      else if (this.b[this.i] === 37) while (this.i < this.b.length && this.b[this.i] !== 10 && this.b[this.i] !== 13) this.i++;
+      else return;
+    }
+  }
+  corri() { while (this.i < this.b.length && !BIANCHI_PDF.has(this.b[this.i]) && !SEGNI_PDF.has(this.b[this.i])) this.i++; }
+  parola() { this.salta(); const da = this.i; this.corri(); return daByte(this.b, da, this.i); }
+  valore() {
+    this.salta();
+    const b = this.b, da = this.i, segno = String.fromCharCode(b[da]);
+    if (segno === '/') { this.i++; this.corri(); return daByte(b, da, this.i); }
+    if (segno === '(') {
+      for (let aperte = 0; this.i < b.length; this.i++) {
+        if (b[this.i] === 92) this.i++;                                     // la barra rovescia protegge il segno dopo
+        else if (b[this.i] === 40) aperte++;
+        else if (b[this.i] === 41 && --aperte === 0) return daByte(b, da, ++this.i);
+      }
+      throw new Error('testo senza fine');
+    }
+    if (segno === '<' && b[da + 1] !== 60) {
+      while (this.i < b.length && b[this.i] !== 62) this.i++;
+      return daByte(b, da, ++this.i);
+    }
+    if (segno === '<') {
+      const diz = {};
+      for (this.i += 2; ;) {
+        this.salta();
+        if (b[this.i] === 62) { this.i += 2; return diz; }
+        const chiave = this.valore();
+        if (typeof chiave !== 'string') throw new Error('chiave non valida');
+        diz[chiave] = this.valore();
+      }
+    }
+    if (segno === '[') {
+      const elenco = [];
+      for (this.i++; ;) {
+        this.salta();
+        if (b[this.i] === 93) { this.i++; return elenco; }
+        elenco.push(this.valore());
+      }
+    }
+    const parola = this.parola();
+    if (/^[+-]?[\d.]/.test(parola)) {
+      const dopo = this.i;
+      if (/^\d+$/.test(parola) && /^\d+$/.test(this.parola()) && this.parola() === 'R') return new RifPdf(+parola);   // "12 0 R"
+      this.i = dopo;
+      return Number(parola) || 0;
+    }
+    if (!['true', 'false', 'null'].includes(parola)) throw new Error('parola non attesa');
+    return { true: true, false: false, null: null }[parola];
+  }
+}
+
+// ---------- dati compressi: solo quelli che servono a trovare gli oggetti ----------
+async function gonfiaPdf(dati) {
+  for (let coda = 0; ; coda++) {   // alcuni programmi contano nei dati anche l'a capo finale: si riprova senza
+    try { return new Uint8Array(await new Response(new Blob([dati.subarray(0, dati.length - coda)]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer()); }
+    catch (e) { if (coda === 2) throw e; }
+  }
+}
+// I predittori PNG: ogni riga è scritta come differenza da ciò che ha a sinistra e sopra.
+function togliPredittore(dati, p) {
+  const tipo = p['/Predictor'] || 1;
+  if (tipo === 1) return dati;
+  if (tipo < 10) throw new Error('predittore non previsto');
+  const bit = (p['/Colors'] || 1) * (p['/BitsPerComponent'] || 8), passo = Math.max(1, bit >> 3), largo = (bit * (p['/Columns'] || 1) + 7) >> 3;
+  const righe = Math.floor(dati.length / (largo + 1)), fuori = new Uint8Array(righe * largo);
+  for (let r = 0; r < righe; r++) for (let c = 0, filtro = dati[r * (largo + 1)]; c < largo; c++) {
+    const qui = r * largo + c, a = c >= passo ? fuori[qui - passo] : 0, su = r ? fuori[qui - largo] : 0, angolo = r && c >= passo ? fuori[qui - largo - passo] : 0;
+    const stima = a + su - angolo, da = Math.abs(stima - a), dsu = Math.abs(stima - su), dan = Math.abs(stima - angolo);
+    fuori[qui] = dati[r * (largo + 1) + 1 + c] + [0, a, su, (a + su) >> 1, da <= dsu && da <= dan ? a : dsu <= dan ? su : angolo][filtro];
+  }
+  return fuori;
+}
+
+// ---------- il file: dove sta ogni oggetto, e le pagine in ordine ----------
+// apriPdf(byte) -> { pagine, risolvi }. Lancia un errore se il PDF è protetto o non si riesce a leggere.
+async function apriPdf(b) {
+  const dove = new Map();     // numero -> { posto } nel file, { raccolta } dentro un flusso di oggetti, null se è libero
+  const letti = new Map(), raccolte = new Map();
+  const segna = (n, v) => { if (!dove.has(n)) dove.set(n, v); };   // si legge dalla parte più nuova del file: vale la prima
+
+  async function risolvi(v) { for (let giri = 0; v instanceof RifPdf && giri < 20; giri++) v = await prendi(v.n); return v === undefined ? null : v; }
+  async function prendi(n) {
+    if (letti.has(n)) return letti.get(n);
+    letti.set(n, null);       // un rimando che torna su se stesso trova null e non gira a vuoto
+    const qui = dove.get(n), v = !qui ? null : qui.raccolta ? await daRaccolta(qui.raccolta, n) : await oggettoA(qui.posto, n);
+    letti.set(n, v);
+    return v;
+  }
+  async function oggettoA(posto, n) {
+    const l = new LettorePdf(b, posto), trovato = +l.parola();
+    l.parola();
+    if (l.parola() !== 'obj' || (n !== undefined && trovato !== n)) throw new Error('oggetto fuori posto');
+    const v = l.valore();
+    l.salta();
+    if (daByte(b, l.i, l.i + 6) !== 'stream') return v;
+    let da = l.i + 6;
+    if (b[da] === 13) da++;
+    if (b[da] === 10) da++;
+    let fine = da + await risolvi(v['/Length']);
+    const dopo = new LettorePdf(b, fine);
+    if (dopo.parola() !== 'endstream') {   // la lunghezza scritta non torna: si cerca la fine
+      for (fine = da; daByte(b, fine, fine + 9) !== 'endstream'; fine++) if (fine > b.length) throw new Error('dati senza fine');
+      if (b[fine - 1] === 10) fine--;
+      if (b[fine - 1] === 13) fine--;
+    }
+    return new FlussoPdf(v, b.subarray(da, fine));
+  }
+  async function sciogli({ diz, dati }) {
+    const filtri = [await risolvi(diz['/Filter'])].flat().filter(Boolean), parametri = [await risolvi(diz['/DecodeParms'])].flat();
+    for (const [k, filtro] of filtri.entries()) {
+      if (filtro !== '/FlateDecode') throw new Error('compressione non prevista');
+      dati = togliPredittore(await gonfiaPdf(dati), parametri[k] || {});
+    }
+    return dati;
+  }
+  async function daRaccolta(r, n) {
+    if (!raccolte.has(r)) {
+      const flusso = await prendi(r), dati = await sciogli(flusso), l = new LettorePdf(dati), posti = new Map();
+      for (let k = 0; k < flusso.diz['/N'] && l.i < dati.length; k++) { const numero = +l.parola(); posti.set(numero, flusso.diz['/First'] + +l.parola()); }
+      raccolte.set(r, { dati, posti });
+    }
+    const { dati, posti } = raccolte.get(r);
+    return posti.has(n) ? new LettorePdf(dati, posti.get(n)).valore() : null;
+  }
+
+  // Una parte dell'indice, nella forma a tabella ("xref") o in quella compressa (un flusso). Restituisce la sua descrizione.
+  async function indice(posto) {
+    const l = new LettorePdf(b, posto);
+    if (l.parola() !== 'xref') {
+      const flusso = await oggettoA(posto), diz = flusso.diz, dati = await sciogli(flusso), [wt, wa, wb] = diz['/W'], tratti = diz['/Index'] || [0, diz['/Size']];
+      let i = 0;
+      const cifra = quanti => { let v = 0; for (; quanti > 0; quanti--) v = v * 256 + dati[i++]; return v; };
+      for (let k = 0; k < tratti.length; k += 2) for (let n = tratti[k]; n < tratti[k] + tratti[k + 1] && i < dati.length; n++) {
+        const tipo = wt ? cifra(wt) : 1, a = cifra(wa);
+        cifra(wb);
+        segna(n, tipo === 1 ? { posto: a } : tipo === 2 ? { raccolta: a } : null);
+      }
+      return diz;
+    }
+    const liberi = [];
+    for (let da = l.parola(); da !== 'trailer'; da = l.parola()) {
+      if (!/^\d+$/.test(da)) throw new Error('indice non valido');
+      for (let n = +da, fine = n + +l.parola(); n < fine; n++) {
+        const a = +l.parola();
+        l.parola();
+        const segno = l.parola();
+        if (segno === 'n' && a) segna(n, { posto: a }); else if (segno === 'n' || segno === 'f') liberi.push(n); else throw new Error('indice non valido');
+      }
+    }
+    const diz = l.valore();
+    if (diz['/XRefStm']) await indice(diz['/XRefStm']);   // file con le due forme insieme: gli oggetti "liberi" della tabella stanno nel flusso
+    for (const n of liberi) segna(n, null);
+    return diz;
+  }
+
+  let ultimo = b.length;
+  while (ultimo > 0 && daByte(b, ultimo, ultimo + 9) !== 'startxref') ultimo--;
+  let radice = null;
+  const visti = new Set();
+  for (let posto = +new LettorePdf(b, ultimo + 9).parola(); posto && !visti.has(posto);) {
+    visti.add(posto);
+    const diz = await indice(posto);
+    if (diz['/Encrypt']) throw new Error('protetto');
+    radice = radice || diz['/Root'];
+    posto = diz['/Prev'];
+  }
+
+  // le pagine, che prendono dai rami sopra di loro ciò che non dicono
+  const pagine = [], passati = new Set();
+  async function scendi(rif, eredita) {
+    const nodo = await risolvi(rif);
+    if (!nodo) return;
+    const suoi = { ...eredita }, figli = await risolvi(nodo['/Kids']);
+    for (const k of ['/MediaBox', '/CropBox', '/Resources', '/Rotate']) if (nodo[k] !== undefined) suoi[k] = nodo[k];
+    if (!figli) { pagine.push({ ...nodo, ...suoi }); return; }
+    if (passati.has(nodo)) throw new Error('pagine in cerchio');
+    passati.add(nodo);
+    for (const f of figli) await scendi(f, suoi);
+  }
+  await scendi((await risolvi(radice))['/Pages'], { '/MediaBox': [0, 0, 612, 792] });
+  if (!pagine.length) throw new Error('nessuna pagina');
+  return { pagine, risolvi };
+}
+
+// ================ SCRITTURA ================
+
+const FOGLIO_A4 = [595.28, 841.89];
+function scriviPdf(v) {
+  if (typeof v === 'number') return String(Number.isInteger(v) ? v : +v.toFixed(6));
+  if (typeof v !== 'object' || v === null) return String(v);
+  if (v instanceof RifPdf) return v.n + ' 0 R';
+  if (Array.isArray(v)) return '[' + v.map(scriviPdf).join(' ') + ']';
+  return '<<' + Object.entries(v).map(([k, x]) => k + ' ' + scriviPdf(x)).join(' ') + '>>';
+}
+
+class NuovoPdf {
+  constructor() { this.oggetti = []; this.pagine = []; this.albero = this.aggiungi(null); }
+  aggiungi(v) { this.oggetti.push(v); return new RifPdf(this.oggetti.length); }
+  pagina([largo, alto], disegno, risorse) {
+    this.pagine.push(this.aggiungi({ '/Type': '/Page', '/MediaBox': [0, 0, largo, alto], '/Resources': risorse, '/Contents': this.aggiungi(new FlussoPdf({}, disegno)) }));
+  }
+
+  // foto(jpeg): una pagina A4, in piedi o distesa come la foto, che ci sta tutta. Una foto piccola non si ingrandisce.
+  foto(jpeg) {
+    const { largo, alto, colori } = misureJpeg(jpeg), [L, A] = largo > alto ? [...FOGLIO_A4].reverse() : FOGLIO_A4, scala = Math.min((L - 48) / largo, (A - 48) / alto, 1);
+    const [l, a] = [largo * scala, alto * scala], immagine = this.aggiungi(new FlussoPdf({ '/Type': '/XObject', '/Subtype': '/Image', '/Width': largo, '/Height': alto,
+      '/ColorSpace': colori === 1 ? '/DeviceGray' : '/DeviceRGB', '/BitsPerComponent': 8, '/Filter': '/DCTDecode' }, jpeg));
+    this.pagina([L, A], 'q ' + [l, 0, 0, a, (L - l) / 2, (A - a) / 2].map(scriviPdf).join(' ') + ' cm /Foto Do Q', { '/XObject': { '/Foto': immagine } });
+  }
+
+  // unisci(byte): porta qui tutte le pagine di un altro PDF. Se non ci riesce lancia un errore e non lascia nulla a metà.
+  async unisci(b) {
+    const prima = this.oggetti.length, nuove = [];
+    try {
+      const { pagine, risolvi } = await apriPdf(b), numeri = new Map(), coda = [];
+      const copia = v => {
+        if (v instanceof RifPdf) {
+          if (!numeri.has(v.n)) { numeri.set(v.n, this.aggiungi(null)); coda.push(v.n); }
+          return numeri.get(v.n);
+        }
+        if (v instanceof FlussoPdf) { const { '/Length': lungo, ...diz } = v.diz; return new FlussoPdf(copia(diz), v.dati); }
+        if (Array.isArray(v)) return v.map(copia);
+        return v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, copia(x)])) : v;
+      };
+      for (const p of pagine) nuove.push(this.aggiungi(await this.paginaDi(p, risolvi, copia)));
+      while (coda.length) {
+        const n = coda.pop(), v = await risolvi(new RifPdf(n));
+        this.oggetti[numeri.get(n).n - 1] = v && v['/Type'] === '/Page' ? null : copia(v);   // un rimando a una pagina intera non serve a disegnare
+      }
+    } catch (e) { this.oggetti.length = prima; throw e; }
+    this.pagine.push(...nuove);
+  }
+  // Della pagina si tiene ciò che si vede. Campi compilati, timbri e firme visibili stanno a parte dalla pagina, come annotazioni:
+  // qui diventano disegno, così si vedono ovunque. Collegamenti e azioni non passano.
+  async paginaDi(p, risolvi, copia) {
+    const pagina = { '/Type': '/Page' }, aspetti = {}, numeri = async v => Promise.all(((await risolvi(v)) || []).map(risolvi));
+    for (const k of ['/MediaBox', '/CropBox', '/Resources', '/Rotate', '/Contents', '/Group', '/UserUnit']) if (p[k] !== undefined) pagina[k] = copia(p[k]);
+    if (p['/Contents'] && !(await risolvi(p['/Contents']))) throw new Error('pagina senza contenuto');   // meglio a parte che una pagina bianca
+    let disegno = '';
+    for (const rif of (await risolvi(p['/Annots'])) || []) {
+      const nota = await risolvi(rif), aspetto = nota && await risolvi(nota['/AP']);
+      if (!aspetto || nota['/Subtype'] === '/Popup' || nota['/F'] & 34) continue;   // 34: nascosta, o da non mostrare
+      let quale = aspetto['/N'], forma = await risolvi(quale);
+      if (forma && !(forma instanceof FlussoPdf)) { quale = forma[nota['/AS']]; forma = await risolvi(quale); }
+      if (!(forma instanceof FlussoPdf)) continue;
+      const [x1, y1, x2, y2] = await numeri(nota['/Rect']), [a1, b1, a2, b2] = await numeri(forma.diz['/BBox']), m = await numeri(forma.diz['/Matrix']);
+      const [a, b, c, d, e, f] = m.length === 6 ? m : [1, 0, 0, 1, 0, 0], angoli = [[a1, b1], [a2, b1], [a1, b2], [a2, b2]];
+      const xx = angoli.map(([x, y]) => a * x + c * y + e), yy = angoli.map(([x, y]) => b * x + d * y + f), daX = Math.min(...xx), daY = Math.min(...yy);
+      const sx = Math.abs(x2 - x1) / (Math.max(...xx) - daX), sy = Math.abs(y2 - y1) / (Math.max(...yy) - daY);
+      if (!(sx > 0 && sy > 0 && sx + sy < Infinity)) continue;   // senza misura non si vede: di solito una firma invisibile
+      const nome = '/Nota' + Object.keys(aspetti).length;
+      aspetti[nome] = copia(quale);
+      disegno += 'q ' + [sx, 0, 0, sy, Math.min(x1, x2) - daX * sx, Math.min(y1, y2) - daY * sy].map(scriviPdf).join(' ') + ` cm ${nome} Do Q\n`;
+    }
+    if (disegno) {
+      const risorse = (await risolvi(p['/Resources'])) || {}, contenuti = await risolvi(p['/Contents']);
+      pagina['/Resources'] = copia({ ...risorse, '/XObject': null });
+      pagina['/Resources']['/XObject'] = { ...copia(await risolvi(risorse['/XObject'])), ...aspetti };
+      pagina['/Contents'] = [this.aggiungi(new FlussoPdf({}, 'q\n')), ...(Array.isArray(contenuti) ? copia(contenuti) : contenuti ? [pagina['/Contents']] : []), this.aggiungi(new FlussoPdf({}, '\nQ\n' + disegno))];
+    }
+    return pagina;
+  }
+
+  // parti() -> il file finito, a pezzi da mettere in un Blob
+  parti(titolo) {
+    this.oggetti[this.albero.n - 1] = { '/Type': '/Pages', '/Count': this.pagine.length, '/Kids': this.pagine };
+    for (const p of this.pagine) this.oggetti[p.n - 1]['/Parent'] = this.albero;
+    const radice = this.aggiungi({ '/Type': '/Catalog', '/Pages': this.albero, '/Lang': '(it-IT)' }), info = this.aggiungi({ '/Title': codicePdf(titolo), '/Creator': '(faro)' });
+    const pezzi = [], posti = [];
+    let lungo = 0;
+    const scrivi = v => { const b = typeof v === 'string' ? inByte(v) : v; pezzi.push(b); lungo += b.length; };
+    scrivi('%PDF-1.7\n%\u00e2\u00e3\u00cf\u00d3\n');
+    this.oggetti.forEach((v, k) => {
+      posti.push(lungo);
+      if (v instanceof FlussoPdf) { scrivi(`${k + 1} 0 obj\n${scriviPdf({ ...v.diz, '/Length': v.dati.length })}\nstream\n`); scrivi(v.dati); scrivi('\nendstream\nendobj\n'); }
+      else scrivi(`${k + 1} 0 obj\n${scriviPdf(v)}\nendobj\n`);
+    });
+    scrivi(`xref\n0 ${posti.length + 1}\n0000000000 65535 f \n${posti.map(p => String(p).padStart(10, '0') + ' 00000 n \n').join('')}`
+      + `trailer\n${scriviPdf({ '/Size': posti.length + 1, '/Root': radice, '/Info': info })}\nstartxref\n${lungo}\n%%EOF\n`);   // qui lungo è ancora il posto dell'indice
+    return pezzi;
+  }
+}
+
+// misureJpeg(byte) -> { largo, alto, colori }, lette nel file
+function misureJpeg(b) {
+  for (let i = 2; i < b.length - 9; i += 2 + (b[i + 2] << 8 | b[i + 3])) {
+    if (b[0] !== 0xff || b[1] !== 0xd8 || b[i] !== 0xff) break;
+    if (b[i + 1] >= 0xc0 && b[i + 1] <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(b[i + 1])) return { alto: b[i + 5] << 8 | b[i + 6], largo: b[i + 7] << 8 | b[i + 8], colori: b[i + 9] };
+  }
+  throw new Error('foto non leggibile');
+}
+
+// ---------- parole: i tre caratteri che ogni lettore di PDF ha già, con le lettere accentate (codifica WinAnsi) ----------
+const CARATTERI_PDF = { '/Normale': '/Helvetica', '/Forte': '/Helvetica-Bold', '/Cifre': '/Courier' };
+const WINANSI = '\u20ac?\u201a\u0192\u201e\u2026\u2020\u2021\u02c6\u2030\u0160\u2039\u0152?\u017d??\u2018\u2019\u201c\u201d\u2022\u2013\u2014\u02dc\u2122\u0161\u203a\u0153?\u017e\u0178';   // i codici da 128 a 159
+function codiceDi(c) {
+  const n = c.codePointAt(0);
+  return n >= 32 && n < 127 || n >= 160 && n < 256 ? n : c !== '?' && WINANSI.includes(c) ? 128 + WINANSI.indexOf(c) : 0;
+}
+// codicePdf('Età') -> '<4574e0>'. Una lettera che la codifica non ha perde il segno (ș diventa s); se non basta, "?".
+function codicePdf(testo) { return '<' + [...testo.normalize('NFC')].map(c => (codiceDi(c) || codiceDi(c.normalize('NFD')[0]) || 63).toString(16).padStart(2, '0')).join('') + '>'; }
+
+// larghezze dei segni da 32 a 126, in millesimi del corpo: servono per andare a capo. Una lettera accentata è larga come la sua lettera.
+const LARGHEZZE = {
+  '/Normale': [278, 278, 355, 556, 556, 889, 667, 191, 333, 333, 389, 584, 278, 333, 278, 278, 556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 278, 278, 584, 584, 584, 556,
+    1015, 667, 667, 722, 722, 667, 611, 778, 722, 278, 500, 667, 556, 833, 722, 778, 667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 278, 278, 278, 469, 556,
+    333, 556, 556, 500, 556, 556, 278, 556, 556, 222, 222, 500, 222, 833, 556, 556, 556, 556, 333, 500, 278, 556, 500, 722, 500, 500, 500, 334, 260, 334, 584],
+  '/Forte': [278, 333, 474, 556, 556, 889, 722, 238, 333, 333, 389, 584, 278, 333, 278, 278, 556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 333, 333, 584, 584, 584, 611,
+    975, 722, 722, 722, 722, 667, 611, 778, 722, 278, 556, 722, 611, 833, 722, 778, 667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 333, 278, 333, 584, 556,
+    333, 556, 611, 556, 611, 556, 333, 611, 611, 278, 278, 556, 278, 889, 611, 611, 611, 611, 389, 556, 333, 611, 556, 778, 556, 556, 500, 389, 280, 389, 584]
+};
+function largoPdf(testo, carattere, corpo) {
+  return [...testo].reduce((somma, c) => somma + (carattere === '/Cifre' ? 600 : LARGHEZZE[carattere][c.normalize('NFD').charCodeAt(0) - 32] || 1000), 0) * corpo / 1000;
+}
+// righePdf(testo, carattere, corpo, largo) -> il testo diviso in righe che ci stanno; una parola troppo lunga si spezza
+function righePdf(testo, carattere, corpo, largo) {
+  const righe = [''], sta = t => largoPdf(t, carattere, corpo) <= largo;
+  for (const parola of testo.split(/[ \n\t]+/).filter(Boolean)) {
+    const insieme = (righe.at(-1) + ' ' + parola).trim();
+    if (sta(insieme)) { righe[righe.length - 1] = insieme; continue; }
+    if (righe.at(-1)) righe.push('');
+    for (const c of parola) if (sta(righe.at(-1) + c)) righe[righe.length - 1] += c; else righe.push(c);
+  }
+  return righe;
+}
+
+// ================ FASCICOLO PER IL MEDICO ================
+
+const FIRMA = '<b>nautargo</b>'.slice(3, -4);   // nella pagina va in grassetto
+// Gli inchiostri della pagina stampata, sempre su carta bianca: quelli del tema chiaro, scritti come li vuole un PDF.
+const NERO = '.09 .094 .11', GRIGIO = '.318 .329 .361', TENUE = '.855 .855 .827', LUCE = '.941 .733 .227';
+
+// creaFascicolo({ creato: '30/12/2026', profilo: 'femminile, 52 anni', controlli: [{ nome, ultima, ritmo }], documenti: [{ titolo, tipo, data, byte }] })
+// -> { parti, pagine, aParte }. In "byte" c'è un JPEG o un PDF. aParte dice quali documenti (per posizione) non si sono potuti unire.
+async function creaFascicolo({ creato, profilo, controlli, documenti }) {
+  const pdf = new NuovoPdf(), aParte = [];
+  for (const [k, { byte }] of documenti.entries()) {
+    try { if (daByte(byte, 0, 4) === '%PDF') await pdf.unisci(byte); else pdf.foto(byte); }
+    catch (e) { aParte.push(k); }
+  }
+  const allegate = pdf.pagine, caratteri = Object.fromEntries(Object.entries(CARATTERI_PDF).map(([nome, vero]) =>
+    [nome, pdf.aggiungi({ '/Type': '/Font', '/Subtype': '/Type1', '/BaseFont': vero, '/Encoding': '/WinAnsiEncoding' })]));
+  pdf.pagine = [];
+  const prime = primePagine({ creato, profilo, controlli, documenti: documenti.map((d, k) => ({ ...d, aParte: aParte.includes(k) })) }), pagine = prime.length + allegate.length;
+  prime.forEach((disegna, k) => pdf.pagina(FOGLIO_A4, disegna(k + 1, pagine), { '/Font': caratteri }));
+  pdf.pagine.push(...allegate);
+  return { parti: pdf.parti('Fascicolo per il medico'), pagine, aParte };
+}
+
+// primePagine(...) -> una funzione per pagina: riceve il numero e il totale, e dà il disegno. Le misure sono in punti, dall'alto a sinistra.
+function primePagine({ creato, profilo, controlli, documenti }) {
+  const [largo, alto] = FOGLIO_A4, SX = 48, DX = largo - 48, FONDO = alto - 64, pagine = [[]];
+  let y = 44;
+  const scritta = (x, y, testo, carattere, corpo, colore = NERO) => `BT ${carattere} ${corpo} Tf ${colore} rg ${scriviPdf(x)} ${scriviPdf(alto - y)} Td ${codicePdf(testo)} Tj ET`;
+  const filo = y => `${TENUE} RG .75 w ${SX} ${scriviPdf(alto - y)} m ${scriviPdf(DX)} ${scriviPdf(alto - y)} l S`;
+  const traccia = (...disegni) => pagine.at(-1).push(...disegni);
+
+  // il marchio, lo stesso di 00-pagina.html: quattro lettere in celle da 100, qui grandi 44 punti
+  const cerchio = (x, y, r) => { const k = r * .5523; return [[x + r, y, 'm'], [x + r, y + k, x + k, y + r, x, y + r, 'c'], [x - k, y + r, x - r, y + k, x - r, y, 'c'], [x - r, y - k, x - k, y - r, x, y - r, 'c'], [x + k, y - r, x + r, y - k, x + r, y, 'c']].map(p => p.map(v => (typeof v === 'number' ? scriviPdf(v) : v)).join(' ')).join(' '); };
+  const uncino = y => `7 ${y + 100} m 7 ${y + 50} l 7 ${y + 26.25} 26.25 ${y + 7} 50 ${y + 7} c 100 ${y + 7} l S`;
+  traccia(`q ${scriviPdf(44 / 222)} 0 0 ${scriviPdf(-44 / 222)} ${SX} ${scriviPdf(alto - y)} cm ${NERO} rg ${NERO} RG 14 w ${uncino(0)} 0 43 50 14 re f ${cerchio(172, 50, 43)} S 208 0 14 100 re f ${uncino(122)} 0 122 14 100 re f ${LUCE} rg ${cerchio(172, 172, 50)} f Q`,
+    scritta(SX + 58, y + 20, 'Fascicolo per il medico', '/Forte', 20), scritta(SX + 58, y + 38, `Creato il ${creato}${profilo ? ' - profilo: ' + profilo : ''}`, '/Normale', 10.5, GRIGIO),
+    `${TENUE} RG .75 w ${SX} ${scriviPdf(alto - y - 88)} ${scriviPdf(DX - SX)} 28 re S`, scritta(SX + 10, y + 78, 'Documento informativo preparato da chi usa faro. Non è un referto medico.', '/Normale', 10.5, GRIGIO));
+  y += 122;
+
+  // una tabella che continua sulla pagina dopo quando serve, ripetendo titolo e testate. Colonne: [testata, inizio, larghezza, carattere, colore]
+  const tabella = (titolo, colonne, righe) => {
+    const conTestate = colonne.some(c => c[0]), testa = () => {
+      traccia(scritta(SX, y, titolo, '/Forte', 12.5));
+      y += 8;
+      if (conTestate) { traccia(...colonne.map(([nome, x]) => scritta(x, y + 13, nome, '/Forte', 9, GRIGIO))); y += 20; }
+      traccia(filo(y));
+    };
+    righe.forEach((riga, k) => {
+      const celle = riga.map((testo, c) => righePdf(testo, colonne[c][3], 10.5, colonne[c][2])), serve = Math.max(...celle.map(c => c.length)) * 13 + 11;
+      if (y + serve + (k ? 0 : 28) > FONDO) { pagine.push([]); y = 56; if (k) testa(); }
+      if (!k) testa();
+      celle.forEach((righe, c) => righe.forEach((testo, r) => traccia(scritta(colonne[c][1], y + 16 + r * 13, testo, colonne[c][3], 10.5, colonne[c][4]))));
+      y += serve;
+      traccia(filo(y));
+    });
+    if (righe.length) y += 30;
+  };
+  tabella('Controlli segnati', [['Controllo', SX, 238, '/Forte'], ['Ultima volta', 300, 80, '/Cifre'], ['Ritmo', 392, DX - 392, '/Cifre']], controlli.map(c => [c.nome, c.ultima, c.ritmo]));
+  tabella('Documenti allegati', [['', SX, 24, '/Cifre', GRIGIO], ['', 78, 208, '/Forte'], ['', 300, 160, '/Normale'], ['', DX - 63, 64, '/Cifre']],
+    documenti.map((d, k) => [String(k + 1), d.titolo, d.tipo + (d.aParte ? ' (a\u00a0parte)' : ''), d.data]));
+  if (documenti.length) {
+    const uniti = documenti.some(d => !d.aParte), parti = documenti.some(d => d.aParte);
+    traccia(scritta(SX, y - 12, [uniti && 'I documenti seguono nelle pagine successive, nell\'ordine dell\'elenco.', parti && 'Quelli "a parte" sono file separati.'].filter(Boolean).join(' '), '/Normale', 9.5, GRIGIO));
+  }
+
+  return pagine.map(disegni => (numero, totale) => {
+    const conto = `${numero} di ${totale}`;
+    return [...disegni, filo(alto - 48), scritta(SX, alto - 32, 'faro', '/Normale', 9, GRIGIO), scritta(SX + 24, alto - 32, FIRMA, '/Forte', 9), scritta(DX - largoPdf(conto, '/Cifre', 9), alto - 32, conto, '/Cifre', 9, GRIGIO)].join('\n');
+  });
+}
 
 // ---- 27-specchio.js ----
 // SPECCHIO: che cosa fare perché la cartella di Dropbox e i documenti dell'app coincidano.
@@ -1273,6 +1756,29 @@ const AIUTO = {
     titolo: 'Dopo una visita',
     breve: 'Una settimana dopo aver segnato una visita, faro chiede se c\'è un referto da aggiungere.',
     come: 'Lo chiede nella schermata principale e, se i promemoria sul telefono sono accesi, con una notifica. Se hai già aggiunto il documento non chiede nulla, e dopo due mesi smette.'
+  },
+
+  // ----- documenti -----
+  cartelle: {
+    titolo: 'Cartelle',
+    breve: 'Ogni documento sta nella cartella della sua area, divisa per anno. Se un\'area non basta puoi creare cartelle tue.',
+    serve: 'Ritrovare un referto, un vaccino o una ricevuta senza cercare fra le foto del telefono.',
+    come: 'Le cartelle delle aree compaiono da sole quando contengono qualcosa. La ricerca guarda titolo, cartella, data, tipo e nota di ogni documento. Le foto si salvano ridotte, con il lato lungo di 2.000 pixel; i PDF restano come sono, fino a 25 MB.',
+    opzioni: 'Una cartella tua si può rinominare o eliminare. Se contiene documenti, prima scegli dove spostarli.',
+    attenzione: 'Dopo aver eliminato un documento, l\'avviso in basso offre Annulla per 6 secondi.'
+  },
+  spazio: {
+    titolo: 'Spazio per i documenti',
+    breve: 'Foto e PDF occupano spazio su questo dispositivo. Quando finisce, un documento nuovo non si salva: quelli che c\'erano restano.',
+    come: 'L\'app conferma un documento solo dopo aver scritto davvero il file. Se non ci riesce lo dice, e il foglio resta aperto con ciò che hai scritto.',
+    attenzione: 'Di solito basta liberare un po\' di spazio sul telefono, per esempio togliendo app o video che non servono, e salvare di nuovo.'
+  },
+  fascicolo: {
+    titolo: 'Fascicolo per il medico',
+    breve: 'Un PDF solo: in prima pagina i controlli segnati e l\'elenco dei documenti, poi i documenti scelti.',
+    serve: 'Arrivare a una visita con ciò che serve in ordine, da mostrare, stampare o condividere.',
+    come: 'Spunta i documenti e tocca Crea il PDF. Le foto occupano una pagina ciascuna, i PDF si uniscono pagina per pagina. Prima di condividerlo vedi quante pagine ha e che cosa contiene.',
+    attenzione: 'In prima pagina compaiono tutti i controlli segnati, con la data dell\'ultima volta; di te solo sesso ed età. Un PDF protetto da password non si può unire: viene condiviso o scaricato a parte. Il fascicolo si crea sul dispositivo ed esce solo se lo condividi.'
   }
 };
 
@@ -1568,17 +2074,6 @@ addEventListener('storage', evento => {
 function chiediProtezione() {
   try { navigator.storage.persist().catch(() => {}); } catch (e) { /* il browser non la prevede */ }
 }
-
-// ---- 58-provvisorio.js ----
-// PROVVISORIO: segnaposto delle schermate, finché ogni modulo non porta la sua. Le funzioni scritte nei file dopo prendono il posto di queste.
-const daFare = nome => [el('p', { testo: nome + ': in lavorazione' })];
-function vistaDocumenti() { return daFare('Documenti'); }
-function vistaCartella() { return daFare('Cartella'); }
-function vistaDocumento() { return daFare('Documento'); }
-function vistaFascicolo() { return daFare('Fascicolo'); }
-function nuovoDocumento() { avviso('In lavorazione'); }
-async function scegliAllegato() { return null; }
-async function salvaDocumento() { return null; }
 
 // ---- 60-casa.js ----
 // CASA: due viste degli stessi dati, con l'interruttore in alto. "Quadro" conta i consigli per stato, "Rotta" li mette in fila nel tempo.
@@ -1954,6 +2449,454 @@ function vistaNonServe() {
     el('div.gruppo', {}, elenco.voci.map((v, i) => piega('non-serve-' + i, v.nome, '', paragrafo('Perché', v.perche), paragrafo('Quando invece serve', v.eccezione)))),
     fonteDi(elenco)
   ];
+}
+
+// ---- 64-allegati.js ----
+// ALLEGATI: scegliere una foto o un file, salvarlo insieme ai dati del documento, condividerlo.
+// I file stanno in 35-file.js. Nulla esce dal dispositivo se non lo si condivide.
+
+const PESO_MASSIMO = 25e6, LATO_MASSIMO = 2000;   // byte e pixel
+const inMega = peso => numero(Math.max(peso / 1e6, 0.01)) + ' MB';
+
+// spiegaAllegato('...'): perché un file non va bene. Dentro il foglio aperto, se c'è, altrimenti in una finestra sua. Senza testo toglie la spiegazione.
+function spiegaAllegato(testo) {
+  for (const vecchia of document.querySelectorAll('.errore.allegato')) vecchia.remove();
+  if (!testo) return;
+  const aperta = document.querySelector('dialog[open] > div'), nota = el('p.errore.allegato', { role: 'alert', testo });
+  if (aperta) { aperta.firstElementChild.after(nota); nota.scrollIntoView({ block: 'nearest' }); return; }
+  const f = foglio('File non aggiunto', nota, el('div.azioni', {}, el('button.btn', { type: 'button', testo: 'Chiudi', onclick: () => f.close() })));
+}
+
+// riduciFoto(blob) -> un JPEG dritto, con il lato lungo di 2000 pixel al massimo. Lancia un errore se il browser non legge l'immagine.
+async function riduciFoto(blob) {
+  const foto = await createImageBitmap(blob, { imageOrientation: 'from-image' }), scala = Math.min(1, LATO_MASSIMO / Math.max(foto.width, foto.height));
+  const tela = el('canvas', { width: Math.max(1, Math.round(foto.width * scala)), height: Math.max(1, Math.round(foto.height * scala)) }), penna = tela.getContext('2d');
+  penna.fillStyle = 'white';   // dietro le immagini trasparenti: il JPEG le farebbe nere
+  penna.fillRect(0, 0, tela.width, tela.height);
+  penna.imageSmoothingQuality = 'high';
+  penna.drawImage(foto, 0, 0, tela.width, tela.height);
+  foto.close();
+  const pronta = await new Promise(bene => tela.toBlob(bene, 'image/jpeg', 0.85));
+  if (!pronta) throw new Error('foto non leggibile');
+  return pronta;
+}
+
+// scegliAllegato('foto' | 'file') -> { blob, nome }, o null se non si è scelto nulla o il file non va bene (e lo dice lei).
+function scegliAllegato(come) {
+  spiegaAllegato();
+  for (const vecchio of document.querySelectorAll('#scelta-allegato')) vecchio.remove();
+  return new Promise(bene => {
+    const scelta = el('input', { type: 'file', id: 'scelta-allegato', hidden: true, accept: come === 'foto' ? 'image/*' : 'image/*,application/pdf,.pdf', capture: come === 'foto' && 'environment',
+      oncancel: () => { scelta.remove(); bene(null); }, onchange: async () => { scelta.remove(); bene(scelta.files[0] ? await preparaAllegato(scelta.files[0]) : null); } });
+    document.body.append(scelta);
+    scelta.click();
+  });
+}
+async function preparaAllegato(file) {
+  const no = perche => { spiegaAllegato(perche); return null; };
+  if (file.size > PESO_MASSIMO) return no(`Questo file pesa ${inMega(file.size)}: il limite è 25 MB.`);
+  let dati;
+  try { dati = await file.arrayBuffer(); } catch (e) { return no('Il telefono non lascia leggere questo file. Prova a scaricarlo prima sul dispositivo.'); }
+  if (daByte(new Uint8Array(dati), 0, 4) === '%PDF') return { blob: new Blob([dati], { type: 'application/pdf' }), nome: file.name };
+  try { return { blob: await riduciFoto(new Blob([dati], { type: file.type })), nome: file.name }; }
+  catch (e) {
+    return no(/hei[cf]/i.test(file.type + file.name) ? 'Le foto HEIC qui non si leggono: salvala come JPEG e riprova.'
+      : /pdf/i.test(file.type + file.name) ? 'Questo file ha il nome di un PDF, ma dentro non lo è.' : 'Questo file non si legge: vanno bene foto e PDF.');
+  }
+}
+
+// salvaDocumento({ titolo, tipo, data, cartella, voce, nota }, blob) -> il documento, o null se non è riuscito: l'ha già detto lei, e non è cambiato nulla.
+// Prima il file, guardando l'esito, poi i dati. Con un "id" riscrive quel documento.
+async function salvaDocumento(campi, blob) {
+  const id = campi.id || nuovoId();
+  if (await mettiFile(id, blob)) {
+    const prima = D, eraSospeso = nonSalvato;
+    D = { ...D };
+    const documento = metti('documenti', { voce: null, nota: '', ...campi, id, file: { tipo: blob.type, peso: blob.size } });
+    if (salva()) return documento;
+    D = prima;   // nulla a metà: il documento non resta in memoria come se ci fosse
+    if (eraSospeso) return null;
+    nonSalvato = false;
+  }
+  striscia('Spazio finito: documento non salvato.', [{ testo: 'Chiudi', fai: togliStriscia }], info('spazio'));
+  if (document.querySelector('dialog[open]')) spiegaAllegato('Lo spazio è finito: il documento non è stato salvato.');
+  return null;
+}
+
+// condividi([file]) -> passa i file all'app che si sceglie; dove il telefono non lo permette, li scarica
+async function condividi(file) {
+  if (navigator.canShare && navigator.canShare({ files: file })) {
+    try { await navigator.share({ files: file }); return; } catch (e) { if (e.name === 'AbortError') return; }
+  }
+  scaricaTutti(file);
+}
+function scaricaTutti(file) {
+  for (const f of file) scarica(f.name, f, f.type);
+  avviso(file.length === 1 ? 'File scaricato' : 'File scaricati: ' + file.length);
+}
+const comeFile = (documento, blob) => new File([blob], nomeFile({ ...documento, file: { tipo: blob.type } }), { type: blob.type });
+
+// ---- 65-documenti.js ----
+// DOCUMENTI: le cartelle, ogni documento, e il foglio per aggiungerne o cambiarne uno.
+
+// ---------- pezzi comuni ----------
+const ICONE_TIPO = { referto: 'referto', vaccino: 'vaccini', ricevuta: 'ricevuta' };
+const perRecenti = (a, b) => b.data.localeCompare(a.data) || b.modificato - a.modificato;
+const versoCartella = chiave => '#cartella/' + encodeURIComponent(chiave);
+const senzaAccenti = testo => testo.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');   // "Età" e "eta" si trovano a vicenda
+
+function rigaDocumento(d, sotto, quando) {
+  return voce({ prima: icona(ICONE_TIPO[d.tipo] || 'altro'), nome: d.titolo, sotto, dopo: el('span.mono', { testo: quando }), href: '#documento/' + encodeURIComponent(d.id), parole: true });
+}
+
+// "Altri N": gli elenchi lunghi mostrano i primi (R8); quelli chiesti per intero si ricordano finché l'app è aperta
+const elenchiInteri = new Set();
+function accorcia(nome, elenco, primi) {
+  if (elenco.length <= primi) return [elenco, null];
+  const aperto = elenchiInteri.has(nome);
+  return [aperto ? elenco : elenco.slice(0, primi), el('button.btn.piatto.altri', { type: 'button', id: 'altri-' + nome, testo: aperto ? 'Mostra meno' : 'Altri ' + (elenco.length - primi),
+    onclick: () => { aperto ? elenchiInteri.delete(nome) : elenchiInteri.add(nome); disegna(); } })];
+}
+
+// ---------- elenco delle cartelle e ricerca ----------
+
+// cercaDocumenti('denti 2025') -> i documenti che contengono tutte le parole, in titolo, cartella, data, tipo o nota
+function cercaDocumenti(testo) {
+  const parole = senzaAccenti(testo).split(/\s+/).filter(Boolean);
+  return D.documenti.filter(d => {
+    const dentro = senzaAccenti([d.titolo, nomeCartella(d.cartella, D.cartelle), dataBreve(d.data), meseLungo(d.data), TIPI[d.tipo], d.nota].join(' '));
+    return parole.every(p => dentro.includes(p));
+  }).sort(perRecenti);
+}
+
+function vistaDocumenti() {
+  const sincro = typeof statoSincronizzazione === 'function' && statoSincronizzazione();
+  const testa = el('div.testa.testa-documenti', {}, el('h2', { testo: 'Documenti' }), el('span.conta', { testo: D.documenti.length }), el('span.cresce'), sincro);
+  const quanti = new Map(D.cartelle.map(c => [c.id, 0]));
+  for (const d of D.documenti) quanti.set(d.cartella, (quanti.get(d.cartella) || 0) + 1);
+  if (!quanti.size) return [testa, el('p.testo-lungo', { testo: 'Qui stanno referti, vaccini e ricevute, ognuno nella sua cartella.' }),
+    el('div.azioni', {}, el('button.btn', { type: 'button', id: 'primo-documento', onclick: () => nuovoDocumento() }, icona('piu'), 'Aggiungi un documento'))];
+
+  const nome = chiave => nomeCartella(chiave, D.cartelle);
+  const cartelle = [...quanti.keys()].sort((a, b) => !AREE[a] - !AREE[b] || nome(a).localeCompare(nome(b), 'it'));   // prima le aree, poi le proprie
+  const tessere = () => [
+    el('div.cartelle', {}, cartelle.map(chiave => el('a.cartella', { href: versoCartella(chiave) }, tessera(chiave),
+      el('span.testi', {}, el('span.nome', { testo: nome(chiave) }), el('span.sotto', { testo: conta(quanti.get(chiave), 'documento', 'documenti') }))))),
+    el('div.azioni.accanto-al-piu', {}, el('a.btn', { id: 'fascicolo', href: '#fascicolo' }, icona('fascicolo'), 'Fascicolo per il medico'),
+      el('button.btn', { type: 'button', id: 'nuova-cartella', onclick: () => foglioCartella() }, icona('cartella'), 'Nuova cartella'), info('cartelle'))];
+  const trovati = testo => {
+    const [mostrati, altri] = accorcia('trovati', cercaDocumenti(testo), 12);
+    return mostrati.length ? [el('div.gruppo', {}, mostrati.map(d => rigaDocumento(d, `${TIPI[d.tipo] || 'Altro'} - ${nome(d.cartella)}`, dataBreve(d.data)))), altri].filter(Boolean)
+      : [el('p.testo-lungo', { role: 'status', testo: 'Nessun documento con queste parole.' })];
+  };
+  // mentre si scrive cambia solo ciò che sta sotto: la casella resta quella, con il suo fuoco
+  const sotto = el('div.sotto-ricerca'), mostra = testo => sotto.replaceChildren(...(testo.trim() ? trovati(testo) : tessere()));
+  mostra(bozze.cerca || '');
+  return [testa, el('label.casella.cerca', {}, icona('cerca'), el('input', { type: 'search', id: 'cerca', 'aria-label': 'Cerca nei documenti', placeholder: 'Cerca per nome, area o anno', autocomplete: 'off',
+    oninput: e => { elenchiInteri.delete('trovati'); bozze.cerca = e.target.value; mostra(e.target.value); } })), sotto];
+}
+
+// ---------- una cartella ----------
+function vistaCartella(chiave) {
+  const documenti = D.documenti.filter(d => d.cartella === chiave).sort(perRecenti), propria = D.cartelle.find(c => c.id === chiave);
+  const [mostrati, altri] = accorcia(chiave, documenti, 12), anni = [...new Set(mostrati.map(d => d.data.slice(0, 4)))];
+  const consigli = D.profilo ? consigliPer(D.profilo).filter(c => c.area === chiave && ['ritmi', 'tappe', 'autoascolto'].includes(gruppoDi(c))) : [];
+  return [
+    el('nav.percorso', { 'aria-label': 'Percorso' }, el('a', { href: '#documenti', testo: 'Documenti' }), icona('avanti'), el('span.cresce', { testo: nomeCartella(chiave, D.cartelle) }), el('span.mono', { testo: documenti.length })),
+    !documenti.length && el('p.testo-lungo', { testo: 'Questa cartella è vuota.' }),
+    ...anni.map(anno => el('section.anno-documenti', {}, el('h2.mono', {}, icona('cartella'), anno),
+      el('div.gruppo', {}, mostrati.filter(d => d.data.startsWith(anno)).map(d => rigaDocumento(d, TIPI[d.tipo] || 'Altro', dataBreve(d.data).slice(0, 5)))))),
+    altri,
+    consigli.length > 0 && el('section.anno-documenti', {}, el('h2.occhiello', { testo: consigli.length === 1 ? 'Consiglio di quest\'area' : 'Consigli di quest\'area' }),
+      el('div.gruppo', {}, consigli.map(c => voce({ prima: tessera(c.area), nome: c.nome_breve, dopo: segnoStato(situazioneDi(c, D.profilo, D.fatti).stato), href: '#scheda/' + c.id })))),
+    el('div.azioni', {}, el('button.btn', { type: 'button', id: 'aggiungi-qui', onclick: () => nuovoDocumento({ cartella: AREE[chiave] || propria ? chiave : undefined }) }, icona('piu'), 'Aggiungi un documento'),
+      propria && el('button.btn', { type: 'button', id: 'rinomina', testo: 'Rinomina', onclick: () => foglioCartella(propria) }),
+      propria && el('button.btn', { type: 'button', id: 'elimina-cartella', onclick: () => eliminaCartella(propria) }, icona('cestino'), 'Elimina'))
+  ];
+}
+
+// Due cartelle non hanno mai lo stesso nome, nemmeno fra aree e proprie: su Dropbox diventerebbero una sola.
+const cartellaConNome = nome => [...Object.keys(AREE), ...D.cartelle.map(c => c.id)].find(k => senzaAccenti(senzaSegni(nomeCartella(k, D.cartelle))) === senzaAccenti(senzaSegni(nome)));
+
+// foglioCartella() crea, foglioCartella(cartella) rinomina
+function foglioCartella(propria) {
+  const nome = el('input.casella', { id: 'nome-cartella', maxlength: 40, autocomplete: 'off', placeholder: 'Per esempio: Ortopedia', value: propria && propria.nome }), errore = el('p.errore', { role: 'alert' });
+  const f = foglio(propria ? 'Rinomina la cartella' : 'Nuova cartella', el('form.modulo', { novalidate: true, onsubmit: e => {
+    e.preventDefault();
+    const scritto = nome.value.trim(), uguale = scritto && cartellaConNome(scritto);
+    errore.textContent = !scritto ? 'Manca il nome.' : uguale && uguale !== (propria && propria.id) ? 'C\'è già una cartella con questo nome.' : '';
+    if (errore.textContent) { nome.focus(); return; }
+    metti('cartelle', { ...propria, nome: scritto });
+    const riuscito = salva();
+    f.close();
+    disegna();
+    if (riuscito) avviso((propria ? 'Rinominata: ' : 'Creata: ') + scritto);
+  } }, el('div', {}, el('label.etichetta', { for: 'nome-cartella', testo: 'Nome' }), nome, errore), el('button.btn.principale.largo', { type: 'submit', testo: propria ? 'Salva' : 'Crea' })));
+  nome.focus();
+}
+
+// Una cartella con dei documenti si elimina dicendo prima dove vanno: i documenti non si perdono mai.
+function eliminaCartella(propria) {
+  const dentro = D.documenti.filter(d => d.cartella === propria.id);
+  const elimina = altrove => {
+    for (const d of dentro) metti('documenti', { ...d, cartella: altrove });
+    togli('cartelle', propria.id);
+    const riuscito = salva();
+    vaiIndietro('#documenti');
+    avviso(riuscito ? 'Cartella eliminata' : 'Eliminata, non salvata', { azione: { testo: 'Annulla', fai: () => {
+      metti('cartelle', propria);
+      for (const d of dentro) { const ora = D.documenti.find(x => x.id === d.id); if (ora && ora.cartella === altrove) metti('documenti', { ...ora, cartella: propria.id }); }
+      salva();
+      disegna();
+    } } });
+  };
+  if (!dentro.length) { elimina(); return; }
+  const scelta = sceltaCartella('', { senza: propria.id });
+  const f = foglio('Elimina la cartella', el('p', { testo: dentro.length === 1 ? 'Dove va il documento che contiene?' : `Dove vanno i ${dentro.length} documenti che contiene?` }),
+    scelta.nodo(), el('button.btn.principale.largo', { type: 'button', testo: 'Sposta ed elimina', onclick: () => { const altrove = scelta.leggi(); if (altrove) dopoIlFoglio(f, () => elimina(altrove)); } }));
+}
+// Chiude il foglio e aspetta che abbia restituito il suo passo di cronologia, prima di cambiare schermata.
+function dopoIlFoglio(f, fai) { addEventListener('popstate', () => setTimeout(fai), { once: true }); f.close(); }
+// Quando ciò che si guardava non c'è più: alla schermata di prima, o a quella indicata se non ce n'è una.
+function vaiIndietro(altrimenti) { if (passo > 0) history.back(); else location.replace(altrimenti); }
+
+// ---------- scelte dentro i fogli ----------
+// una riga con il nome a sinistra e il valore a destra; il menu è quello del telefono
+function rigaScelta(id, etichetta, opzioni, attuale, alCambio) {
+  const menu = el('select', { id, onchange: () => alCambio && alCambio(menu.value) }, opzioni.map(([valore, testo]) => el('option', { value: valore, testo, selected: valore === attuale })));
+  return { menu, nodo: el('label.riga-scelta', {}, el('span.etichetta', { testo: etichetta }), menu, icona('freccia')) };
+}
+// sceltaCartella('seno', { anno, senza, alCambio }) -> { nodo(), leggi(), metti(chiave), anno(nuovo) }. Fra le scelte c'è anche una cartella nuova, a cui si dà il nome.
+// leggi() dà la chiave, e crea la cartella nuova se serve; se manca qualcosa lo scrive accanto e dà null.
+function sceltaCartella(attuale, { anno, senza, alCambio } = {}) {
+  const nome = chiave => nomeCartella(chiave, D.cartelle) + (anno ? ' / ' + anno : '');
+  const chiavi = [...Object.keys(AREE), ...D.cartelle.map(c => c.id)].filter(k => k !== senza).sort((a, b) => nome(a).localeCompare(nome(b), 'it'));
+  const nuova = el('input.casella', { id: 'nome-nuova', 'aria-label': 'Nome della cartella nuova', placeholder: 'Nome della cartella', maxlength: 40, autocomplete: 'off', hidden: true }), errore = el('p.errore', { role: 'alert' });
+  const { menu, nodo } = rigaScelta('scelta-cartella', 'Cartella', [['', 'Scegli'], ...chiavi.map(k => [k, nome(k)]), ['+', 'Nuova cartella']], chiavi.includes(attuale) ? attuale : '', valore => {
+    nuova.hidden = valore !== '+';
+    errore.textContent = '';
+    if (!nuova.hidden) nuova.focus();
+    if (alCambio) alCambio(valore);
+  });
+  return {
+    nodo: sotto => el('div.scelta-cartella', {}, el('div.gruppo', {}, nodo, sotto), nuova, errore),   // "sotto" è un'altra riga dello stesso gruppo
+    metti: chiave => { menu.value = chiave; nuova.hidden = true; errore.textContent = ''; },
+    anno: nuovo => { anno = nuovo; for (const o of menu.options) if (o.value && o.value !== '+') o.textContent = nome(o.value); },
+    leggi: () => {
+      const scritto = nuova.value.trim();
+      if (menu.value && menu.value !== '+') return menu.value;
+      errore.textContent = menu.value ? 'Manca il nome della cartella.' : 'Scegli una cartella.';
+      if (!menu.value || !scritto) { (menu.value ? nuova : menu).focus(); return null; }
+      errore.textContent = '';
+      return cartellaConNome(scritto) || metti('cartelle', { nome: scritto }).id;
+    }
+  };
+}
+
+// ---------- foglio di un documento: nuovo, o da cambiare ----------
+
+// nuovoDocumento({ voce, data, titolo, cartella }): ciò che si sa già è pronto, il resto si sceglie
+function nuovoDocumento({ voce, data, titolo, cartella } = {}) {
+  const c = voce && consiglioDi(voce);
+  foglioDocumento({ titolo: titolo || (c ? c.nome_breve : ''), tipo: c && c.area === 'vaccini' ? 'vaccino' : 'referto', data: data || giorno(), cartella: cartella || (c && c.area), voce: c ? voce : null }, true);
+}
+
+function foglioDocumento(documento, nuovo, fuoco) {
+  let allegato = null, tipo = documento.tipo in TIPI ? documento.tipo : 'altro', proposto = nuovo ? documento.titolo : null;
+  const titolo = el('input.casella', { id: 'doc-titolo', maxlength: 80, autocomplete: 'off', placeholder: 'Per esempio: Mammografia', value: documento.titolo });
+  const data = el('input.casella.mono', { id: 'doc-data', type: 'date', value: documento.data, onchange: () => { if (dataValida(data.value)) cartella.anno(data.value.slice(0, 4)); } });
+  const nota = el('textarea.casella', { id: 'doc-nota', maxlength: 1000, rows: 3 });
+  nota.value = documento.nota || '';
+  const proponi = nome => { if (!titolo.value.trim() || titolo.value === proposto) { titolo.value = proposto = nome.slice(0, 80); } };   // ciò che si è scritto a mano non si tocca
+
+  const errore = el('p.errore', { id: 'errore-documento', role: 'alert' }), scelto = el('p.mono.scelto', { role: 'status', hidden: true });
+  const prendi = async come => {
+    const preso = await scegliAllegato(come);
+    if (!preso) return;
+    allegato = preso;
+    errore.textContent = '';
+    scelto.hidden = false;
+    scelto.textContent = `${come === 'foto' ? 'Foto pronta' : preso.nome} - ${inMega(preso.blob.size)}`;
+    for (const b of fonti.children) b.setAttribute('aria-pressed', String(b.id === 'prendi-' + come));
+    if (come === 'file') proponi(preso.nome.replace(/\.[^.]*$/, '').replace(/_+/g, ' ').trim());   // una foto appena fatta ha un nome che non dice nulla
+  };
+  const fonti = el('div.fonti', {}, [['foto', 'Foto', 'foto'], ['file', 'File', 'referto']].map(([come, testo, disegno]) =>
+    el('button.btn', { type: 'button', id: 'prendi-' + come, 'aria-pressed': 'false', onclick: () => prendi(come) }, icona(disegno), testo)));
+
+  const tipi = segmenti('tipo', 'Tipo', Object.entries(TIPI), tipo, scelta => { tipo = scelta; for (const b of tipi.children) b.setAttribute('aria-pressed', String(b.id === 'tipo-' + tipo)); });
+  const cartella = sceltaCartella(documento.cartella, { anno: documento.data.slice(0, 4) });
+  const adatti = tuttiIConsigli().filter(c => c.id === documento.voce || !D.profilo || valePer(c, D.profilo)).sort((a, b) => a.nome_breve.localeCompare(b.nome_breve, 'it'));
+  const consiglio = rigaScelta('scelta-consiglio', 'Consiglio', [['', 'Nessuno'], ...adatti.map(c => [c.id, c.nome_breve])], documento.voce || '', id => {
+    const c = consiglioDi(id);
+    if (!c) return;
+    cartella.metti(c.area);
+    if (nuovo) proponi(c.nome_breve);
+  });
+
+  const manda = el('button.btn.principale.largo', { type: 'submit', testo: 'Salva' });
+  const f = foglio(nuovo ? 'Nuovo documento' : 'Modifica documento', nuovo && fonti, nuovo && scelto,
+    el('form.modulo', { novalidate: true, onsubmit: async e => {
+      e.preventDefault();
+      const manca = nuovo && !allegato ? ['Scegli una foto o un file.', fonti.firstChild] : !titolo.value.trim() ? ['Manca il titolo.', titolo] : !dataValida(data.value) ? ['Manca la data.', data] : null;
+      errore.textContent = manca ? manca[0] : '';
+      if (manca) { manca[1].focus(); return; }
+      const dove = cartella.leggi();
+      if (!dove) return;
+      const campi = { ...documento, titolo: titolo.value.trim(), tipo, data: data.value, cartella: dove, voce: consiglio.menu.value || null, nota: nota.value.trim() };
+      manda.disabled = true;   // un secondo tocco non salva due volte
+      const salvato = nuovo ? await salvaDocumento(campi, allegato.blob) : metti('documenti', campi) && salva();
+      manda.disabled = false;
+      if (nuovo && !salvato) return;   // il foglio resta aperto con tutto ciò che si è scritto
+      f.close();
+      disegna();
+      if (nuovo) dopoIlDocumento(salvato); else if (salvato) avviso('Salvato');
+    } },
+      el('div', {}, el('label.etichetta', { for: 'doc-titolo', testo: 'Titolo' }), titolo),
+      el('div', {}, el('label.etichetta', { for: 'doc-data', testo: 'Data' }), data),
+      el('div', {}, el('span.etichetta', { testo: 'Tipo' }), tipi),
+      cartella.nodo(consiglio.nodo),
+      !nuovo && el('div', {}, el('label.etichetta', { for: 'doc-nota', testo: 'Nota' }), nota),
+      errore, manda));
+  const primo = fuoco && f.querySelector('#' + fuoco);
+  if (primo) primo.focus();
+}
+
+// Un documento con un consiglio di solito dice che il controllo è stato fatto: si propone di segnarlo, senza farlo da soli.
+function dopoIlDocumento({ voce, data }) {
+  if (!voce || data > giorno() || D.fatti.some(f => f.voce === voce && f.data === data)) { avviso('Documento salvato'); return; }
+  avviso('Documento salvato', { azione: { testo: 'Segna fatto', fai: () => {
+    metti('fatti', { voce, data, nota: '' });
+    const riuscito = salva();
+    disegna();
+    if (riuscito) avviso('Segnato: ' + consiglioDi(voce).nome_breve);
+  } } });
+}
+
+// ---------- un documento ----------
+
+// Il file del documento a schermo e il suo indirizzo, valido finché si resta qui: poi si libera, perché tiene occupata la memoria.
+let fileAperto = null;   // { id, blob, indirizzo }
+function chiudiAperto() { if (fileAperto) URL.revokeObjectURL(fileAperto.indirizzo); fileAperto = null; }
+addEventListener('hashchange', chiudiAperto);
+
+function vistaDocumento(id) {
+  const d = D.documenti.find(d => d.id === id), consiglio = consiglioDi(d.voce);
+  const anteprima = el('div.anteprima'), nome = el('p.mono.nome-file');
+  const mostra = () => {
+    const { blob, indirizzo } = fileAperto;
+    nome.textContent = `${nomeFile({ ...d, file: { tipo: blob.type } })} - ${inMega(blob.size)}`;
+    if (blob.type !== 'application/pdf') { anteprima.replaceChildren(el('a', { id: 'apri', href: indirizzo, target: '_blank', 'aria-label': 'Apri la foto intera' }, el('img', { src: indirizzo, alt: '' }))); return; }
+    // dentro la pagina un PDF su Android non si vede: si apre a parte, o si scarica dove il browser non lo sa mostrare
+    anteprima.replaceChildren(icona('referto'), navigator.pdfViewerEnabled ? el('a.btn', { id: 'apri', href: indirizzo, target: '_blank', testo: 'Apri' })
+      : el('button.btn', { type: 'button', id: 'apri', testo: 'Apri', onclick: () => scaricaTutti([comeFile(d, blob)]) }));
+  };
+  const cerca = async () => {
+    const blob = await prendiFile(id);
+    if (!anteprima.isConnected) return;   // intanto si è cambiata schermata
+    if (blob) { chiudiAperto(); fileAperto = { id, blob, indirizzo: URL.createObjectURL(blob) }; mostra(); return; }
+    const rimetti = async come => { const preso = await scegliAllegato(come); if (preso && await salvaDocumento(d, preso.blob)) { disegna(); avviso('File aggiunto'); } };
+    anteprima.replaceChildren(el('p', { testo: 'Il file non è su questo dispositivo. Se hai la foto o il PDF, puoi aggiungerlo di nuovo.' }),
+      el('div.fonti', {}, el('button.btn', { type: 'button', id: 'rimetti-foto', onclick: () => rimetti('foto') }, icona('foto'), 'Foto'), el('button.btn', { type: 'button', id: 'rimetti-file', onclick: () => rimetti('file') }, icona('referto'), 'File')));
+  };
+  if (fileAperto && fileAperto.id === id && d.file && fileAperto.blob.size === d.file.peso) mostra(); else cerca();
+
+  const dato = (etichetta, valore, fuoco, mono) => el('button.dato', { type: 'button', 'data-campo': fuoco, onclick: () => foglioDocumento(d, false, fuoco) }, el('span', { testo: etichetta }), el('span' + (mono ? '.mono' : '.valore'), { testo: valore }), icona('avanti'));
+  return [
+    anteprima, nome,
+    el('div.gruppo', {}, dato('Titolo', d.titolo, 'doc-titolo'), dato('Data', dataBreve(d.data), 'doc-data', true), dato('Tipo', TIPI[d.tipo] || 'Altro', 'tipo-' + d.tipo),
+      dato('Cartella', `${nomeCartella(d.cartella, D.cartelle)} / ${d.data.slice(0, 4)}`, 'scelta-cartella'), dato('Consiglio', consiglio ? consiglio.nome_breve : 'nessuno', 'scelta-consiglio'), dato('Nota', d.nota || 'nessuna', 'doc-nota')),
+    el('div.azioni.tre', {},
+      el('button.btn', { type: 'button', id: 'condividi', onclick: () => (fileAperto ? condividi([comeFile(d, fileAperto.blob)]) : avviso('Il file non è qui')) }, icona('condividi'), 'Condividi'),
+      el('button.btn', { type: 'button', id: 'sposta', onclick: () => spostaDocumento(d) }, icona('sposta'), 'Sposta'),
+      el('button.btn', { type: 'button', id: 'elimina', onclick: () => eliminaDocumento(d) }, icona('cestino'), 'Elimina'))
+  ];
+}
+
+function spostaDocumento(d) {
+  const scelta = sceltaCartella('', { anno: d.data.slice(0, 4), senza: d.cartella });
+  const f = foglio('Sposta', scelta.nodo(), el('button.btn.principale.largo', { type: 'button', testo: 'Sposta', onclick: () => {
+    const dove = scelta.leggi();
+    if (!dove) return;
+    metti('documenti', { ...d, cartella: dove });
+    const riuscito = salva();
+    f.close();
+    disegna();
+    avviso(riuscito ? 'Documento spostato' : 'Spostato, non salvato', { azione: { testo: 'Annulla', fai: () => {
+      const ora = D.documenti.find(x => x.id === d.id);
+      if (ora) { metti('documenti', { ...ora, cartella: d.cartella }); salva(); disegna(); }
+    } } });
+  } }));
+}
+
+// Il file resta al suo posto ancora un giorno (35-file.js), così "Annulla" riporta tutto.
+function eliminaDocumento(d) {
+  togli('documenti', d.id);
+  const riuscito = salva();
+  vaiIndietro(versoCartella(d.cartella));
+  avviso(riuscito ? 'Documento eliminato' : 'Eliminato, non salvato', { azione: { testo: 'Annulla', fai: () => { metti('documenti', d); salva(); disegna(); } } });
+}
+
+// ---- 66-fascicolo.js ----
+// FASCICOLO PER IL MEDICO: si scelgono i documenti, 26-pdf.js ne fa un PDF solo, e prima di condividerlo si vede com'è venuto.
+const sceltiPerMedico = new Set();   // la scelta resta finché l'app è aperta
+
+function vistaFascicolo() {
+  const documenti = [...D.documenti].sort(perRecenti), [mostrati, altri] = accorcia('fascicolo', documenti, 7);
+  if (!documenti.length && !D.fatti.length) return [el('p.testo-lungo', { testo: 'Con almeno un documento, qui si prepara un PDF da portare al medico.' }),
+    el('div.azioni', {}, el('button.btn', { type: 'button', onclick: () => nuovoDocumento() }, icona('piu'), 'Aggiungi un documento'))];
+  for (const id of sceltiPerMedico) if (!documenti.some(d => d.id === id)) sceltiPerMedico.delete(id);
+  const cifra = el('span.mono'), parole = el('span');
+  const aggiorna = () => { cifra.textContent = sceltiPerMedico.size; parole.textContent = sceltiPerMedico.size === 1 ? ' documento scelto' : ' documenti scelti'; };
+  aggiorna();
+  const crea = el('button.btn.principale', { type: 'button', id: 'crea-pdf', onclick: async () => {
+    if (!sceltiPerMedico.size && !D.fatti.length) { avviso('Scegli almeno un documento'); return; }
+    crea.disabled = true;   // con molti documenti ci vuole qualche secondo
+    try { mostraFascicolo(await preparaFascicolo(documenti.filter(d => sceltiPerMedico.has(d.id)))); }
+    catch (e) { avviso('Il PDF non è riuscito'); }
+    crea.disabled = false;
+  } }, icona('fascicolo'), 'Crea il PDF');
+  return [
+    el('div.testa', {}, el('p.cresce', { testo: documenti.length ? 'Scegli che cosa portare' : 'Senza documenti, il PDF contiene i controlli segnati.' }), info('fascicolo')),
+    documenti.length > 0 && el('div.gruppo', {}, mostrati.map(d => el('label.voce.parole.spunta', {},
+      el('input', { type: 'checkbox', id: 'porta-' + d.id, checked: sceltiPerMedico.has(d.id), onchange: e => { e.target.checked ? sceltiPerMedico.add(d.id) : sceltiPerMedico.delete(d.id); aggiorna(); } }),
+      el('span.testi', {}, el('span.nome', { testo: d.titolo }), el('span.sotto', { testo: tipoECartella(d) })), el('span.mono', { testo: dataBreve(d.data) })))),
+    altri,
+    el('div.fondo-fascicolo', {}, el('p.cresce', {}, cifra, parole), crea)
+  ];
+}
+const tipoECartella = d => `${TIPI[d.tipo] || 'Altro'} - ${nomeCartella(d.cartella, D.cartelle)}`;
+
+// preparaFascicolo(documenti) -> { file, pagine, controlli, uniti, aParte, senzaFile }: il PDF e ciò che è successo a ogni documento
+async function preparaFascicolo(documenti) {
+  const pronti = [], senzaFile = [];
+  for (const d of documenti) {
+    const blob = await prendiFile(d.id);
+    if (!blob) { senzaFile.push(d); continue; }
+    // le foto ripassano da riduciFoto: così entrano tutte dritte e in JPEG, da qualunque dispositivo arrivino
+    const adatto = blob.type === 'application/pdf' ? blob : await riduciFoto(blob).catch(() => blob);
+    pronti.push({ d, blob, byte: new Uint8Array(await adatto.arrayBuffer()) });
+  }
+  // dei controlli segnati l'ultima volta, dal più recente; del profilo solo sesso ed età
+  const p = D.profilo, controlli = p ? rottaDi(p, D.fatti).spalle.reverse().map(({ consiglio, data }) => ({ nome: consiglio.nome_breve, ultima: dataBreve(data), ritmo: consiglio.ritmo_breve })) : [];
+  const { parti, pagine, aParte } = await creaFascicolo({ creato: dataBreve(giorno()), profilo: p && [{ F: 'femminile', M: 'maschile' }[p.sesso], etaDi(p) + ' anni'].filter(Boolean).join(', '),
+    controlli, documenti: pronti.map(({ d, byte }) => ({ titolo: d.titolo, tipo: tipoECartella(d), data: dataBreve(d.data), byte })) });
+  return { file: new File(parti, giorno() + ' Fascicolo per il medico.pdf', { type: 'application/pdf' }), pagine, controlli: controlli.length,
+    uniti: pronti.length - aParte.length, aParte: aParte.map(k => comeFile(pronti[k].d, pronti[k].blob)), senzaFile: senzaFile.map(d => d.titolo) };
+}
+
+// Com'è venuto: che cosa c'è dentro, che cosa resta a parte, e poi si condivide o si scarica.
+function mostraFascicolo({ file, pagine, controlli, uniti, aParte, senzaFile }) {
+  const tutti = [file, ...aParte], indirizzo = URL.createObjectURL(file);
+  const riga = (etichetta, valore) => el('div.dato', {}, el('span', { testo: etichetta }), el('span.valore', { testo: valore }));
+  const f = foglio('Fascicolo pronto',
+    el('div.gruppo', {}, riga('Pagine', `${pagine} - ${inMega(file.size)}`), riga('Dentro', [controlli && conta(controlli, 'controllo segnato', 'controlli segnati'), conta(uniti, 'documento', 'documenti')].filter(Boolean).join(', ')),
+      aParte.length > 0 && riga('A parte', aParte.map(a => a.name).join(', ')), senzaFile.length > 0 && riga('Senza file', senzaFile.join(', '))),
+    aParte.length > 0 && el('p', { testo: aParte.length === 1 ? 'Un PDF è protetto o non si riesce a unire: viene condiviso o scaricato insieme al fascicolo.' : 'Alcuni PDF sono protetti o non si riescono a unire: vengono condivisi o scaricati insieme al fascicolo.' }),
+    senzaFile.length > 0 && el('p', { testo: 'I documenti senza file non sono nel fascicolo: il file non è su questo dispositivo.' }),
+    el('div.azioni', {}, navigator.pdfViewerEnabled && el('a.btn', { id: 'apri-fascicolo', href: indirizzo, target: '_blank', testo: 'Apri' }),
+      el('button.btn', { type: 'button', id: 'scarica-fascicolo', testo: 'Scarica', onclick: () => { scaricaTutti(tutti); f.close(); } }),
+      el('button.btn.principale', { type: 'button', id: 'condividi-fascicolo', onclick: () => { condividi(tutti); f.close(); } }, icona('condividi'), 'Condividi')));
+  f.addEventListener('close', () => setTimeout(() => URL.revokeObjectURL(indirizzo), 10000));
 }
 
 // ---- 70-impostazioni.js ----

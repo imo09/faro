@@ -208,5 +208,28 @@ const AIUTO = {
     titolo: 'Dopo una visita',
     breve: 'Una settimana dopo aver segnato una visita, {{NOME}} chiede se c\'è un referto da aggiungere.',
     come: 'Lo chiede nella schermata principale e, se i promemoria sul telefono sono accesi, con una notifica. Se hai già aggiunto il documento non chiede nulla, e dopo due mesi smette.'
+  },
+
+  // ----- documenti -----
+  cartelle: {
+    titolo: 'Cartelle',
+    breve: 'Ogni documento sta nella cartella della sua area, divisa per anno. Se un\'area non basta puoi creare cartelle tue.',
+    serve: 'Ritrovare un referto, un vaccino o una ricevuta senza cercare fra le foto del telefono.',
+    come: 'Le cartelle delle aree compaiono da sole quando contengono qualcosa. La ricerca guarda titolo, cartella, data, tipo e nota di ogni documento. Le foto si salvano ridotte, con il lato lungo di 2.000 pixel; i PDF restano come sono, fino a 25 MB.',
+    opzioni: 'Una cartella tua si può rinominare o eliminare. Se contiene documenti, prima scegli dove spostarli.',
+    attenzione: 'Dopo aver eliminato un documento, l\'avviso in basso offre Annulla per 6 secondi.'
+  },
+  spazio: {
+    titolo: 'Spazio per i documenti',
+    breve: 'Foto e PDF occupano spazio su questo dispositivo. Quando finisce, un documento nuovo non si salva: quelli che c\'erano restano.',
+    come: 'L\'app conferma un documento solo dopo aver scritto davvero il file. Se non ci riesce lo dice, e il foglio resta aperto con ciò che hai scritto.',
+    attenzione: 'Di solito basta liberare un po\' di spazio sul telefono, per esempio togliendo app o video che non servono, e salvare di nuovo.'
+  },
+  fascicolo: {
+    titolo: 'Fascicolo per il medico',
+    breve: 'Un PDF solo: in prima pagina i controlli segnati e l\'elenco dei documenti, poi i documenti scelti.',
+    serve: 'Arrivare a una visita con ciò che serve in ordine, da mostrare, stampare o condividere.',
+    come: 'Spunta i documenti e tocca Crea il PDF. Le foto occupano una pagina ciascuna, i PDF si uniscono pagina per pagina. Prima di condividerlo vedi quante pagine ha e che cosa contiene.',
+    attenzione: 'In prima pagina compaiono tutti i controlli segnati, con la data dell\'ultima volta; di te solo sesso ed età. Un PDF protetto da password non si può unire: viene condiviso o scaricato a parte. Il fascicolo si crea sul dispositivo ed esce solo se lo condividi.'
   }
 };
