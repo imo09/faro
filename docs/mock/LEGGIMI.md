@@ -13,6 +13,15 @@ Sei proposte di identità per faro, con le stesse schermate e gli stessi dati di
 | 5 | quadro | fa sopra, ro sotto, la "o" accesa | Quadro: quattro riquadri |
 | 6 | giro | un anello e un punto che gira | Anno: quadrante dei mesi |
 
+## Identità scelta: quadro, seconda stesura
+
+Il 30/12/2026 è stata scelta la proposta 5. La seconda stesura ne ridisegna il marchio e completa le schermate.
+
+1. **Marchio**: quattro lettere in celle quadrate uguali, allineate sui quattro lati. Tre alternative per la "a" (tonda con asta, ad arco, a punta), ognuna anche con bordo spesso.
+2. **Icone**: un segno a tratto per ogni area, lo stesso per i consigli e per le cartelle dei documenti.
+3. **Schermate**: avvio e profilo, casa (vista Quadro e vista Rotta), consigli, documenti a cartelle, impostazioni, Dropbox, promemoria, guida, avvisi, dati illeggibili.
+4. **Dropbox**: file in chiaro, con le stesse cartelle della sezione Documenti.
+
 ## Cosa c'è qui
 
 | File | Contenuto |
@@ -21,8 +30,12 @@ Sei proposte di identità per faro, con le stesse schermate e gli stessi dati di
 | `gen/schermi.py` | telefono, avvio, scheda del consiglio, documenti, impostazioni con Dropbox |
 | `gen/case.py` | le sei schermate di casa |
 | `gen/tavole.py` | tavola d'identità e tavola di confronto |
+| `gen/q_base.py` | quadro: marchio a quattro lettere, icone delle aree, telefono, dati di esempio |
+| `gen/q_schermi.py` | quadro: tutte le schermate |
+| `gen/q_tavole.py` | quadro: tavole di marchio, identità e icone |
 | `gen/gen.py` | scrive le tavole e un'anteprima locale |
 | `gen/foto.cjs` | fotografa l'anteprima e segnala testi fuori tavola |
+| `gen/foto-strisce.cjs` | fotografa una pagina a strisce di più tavole |
 
 ## Comandi
 

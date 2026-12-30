@@ -61,6 +61,48 @@ for v in ORDINE:
         (f'{v}-documenti-scuro.dc.html', f'{n} - documenti, tema scuro', v, 390, 844, schermo_documenti(v, 'scuro'), True),
     ]
 
+# ---- identità scelta, seconda stesura: pagine da qa a qf
+import q_schermi as qs
+import q_tavole as qt
+PAGINE_Q = [('qa', 'A - marchio e icone'), ('qb', 'B - avvio e profilo'), ('qc', 'C - casa'), ('qd', 'D - consigli'), ('qe', 'E - documenti'), ('qf', 'F - impostazioni, Dropbox, promemoria')]
+T = lambda nome_file, titolo, pag, corpo, inter=True, w=390, h=844: (f'q-{nome_file}.dc.html', titolo, pag, w, h, corpo, inter)
+nuove = [
+    T('marchio', 'Marchio - tre alternative', 'qa', qt.tavola_marchio(), False, 1500, 640),
+    T('identita', 'Identità quadro', 'qa', qt.tavola_identita(), False, 1200, 844),
+    T('icone', 'Icone delle aree', 'qa', qt.tavola_icone(), False, 1200, 600),
+    T('avvio', 'Avvio', 'qb', qs.avvio_q()),
+    T('avvio-cornice', 'Avvio - alternativa con bordo', 'qb', qs.avvio_q(True)),
+    T('profilo-1', 'Profilo 1 - per chi', 'qb', qs.profilo_1()),
+    T('profilo-2', 'Profilo 2 - anno di nascita', 'qb', qs.profilo_2()),
+    T('profilo-3', 'Profilo 3 - sesso alla nascita', 'qb', qs.profilo_3()),
+    T('casa', 'Casa - vista Quadro', 'qc', qs.casa_quadro()),
+    T('rotta', 'Casa - vista Rotta', 'qc', qs.casa_rotta()),
+    T('casa-foglio', 'Casa - riquadro aperto', 'qc', qs.casa_foglio()),
+    T('casa-scuro', 'Casa Quadro - tema scuro', 'qc', qs.casa_quadro('scuro'), False),
+    T('rotta-scuro', 'Casa Rotta - tema scuro', 'qc', qs.casa_rotta('scuro'), False),
+    T('consigli', 'Consigli - per gruppo', 'qd', qs.consigli('gruppi')),
+    T('consigli-aree', 'Consigli - alternativa per area', 'qd', qs.consigli('aree')),
+    T('scheda', 'Scheda del consiglio', 'qd', qs.scheda_consiglio()),
+    T('scheda-i', 'Scheda - spiegazione aperta', 'qd', qs.scheda_i()),
+    T('segna', 'Scheda - segna fatto', 'qd', qs.segna()),
+    T('documenti', 'Documenti - cartelle per area', 'qe', qs.documenti()),
+    T('documenti-anni', 'Documenti - alternativa per anno', 'qe', qs.documenti('chiaro', 'anni')),
+    T('cartella', 'Cartella aperta', 'qe', qs.cartella()),
+    T('documento', 'Documento', 'qe', qs.documento()),
+    T('aggiungi', 'Nuovo documento', 'qe', qs.aggiungi()),
+    T('fascicolo', 'Fascicolo per il medico', 'qe', qs.fascicolo()),
+    T('documenti-scuro', 'Documenti - tema scuro', 'qe', qs.documenti('scuro'), False),
+    T('impostazioni', 'Impostazioni', 'qf', qs.impostazioni()),
+    T('dropbox-da-collegare', 'Dropbox - da collegare', 'qf', qs.dropbox('da-collegare')),
+    T('dropbox', 'Dropbox - collegato', 'qf', qs.dropbox('collegato')),
+    T('dropbox-problema', 'Dropbox - non risponde', 'qf', qs.dropbox('problema')),
+    T('promemoria', 'Promemoria', 'qf', qs.promemoria()),
+    T('guida', 'Guida', 'qf', qs.guida()),
+    T('avvisi', 'Avvisi - memoria piena e versione nuova', 'qf', qs.avvisi()),
+    T('recupero', 'Dati illeggibili', 'qf', qs.recupero()),
+]
+tavole += nuove
+
 boards, order = {}, []
 x_per_pagina = {}
 for f, titolo, pag, w, h, corpo, inter in tavole:
@@ -74,28 +116,29 @@ for f, titolo, pag, w, h, corpo, inter in tavole:
     with open(os.path.join(PROGETTO, f), 'w', encoding='utf-8') as fh:
         fh.write(pagina(titolo, corpo, w, h))
 
-pages = [{'id': 'confronto', 'name': 'Confronto'}] + [{'id': v, 'name': f'{V[v]["n"]} - {V[v]["titolo"]}'} for v in ORDINE]
+pages = ([{'id': k, 'name': n} for k, n in PAGINE_Q] + [{'id': 'confronto', 'name': 'Prima stesura - confronto'}]
+         + [{'id': v, 'name': f'Prima stesura - {V[v]["n"]} {V[v]["titolo"]}'} for v in ORDINE])
 _idx = os.path.join(PROGETTO, 'canvas.json')
 _quando = json.load(open(_idx, encoding='utf-8'))['createdOnFiles']['at'] if os.path.exists(_idx) else datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
 canvas = {
     'v': 3,
     'createdOnFiles': {'v': 1, 'at': _quando},
     'title': 'faro - identità e mock',
-    'launch': {'view': 'canvas', 'page': 'confronto'},
+    'launch': {'view': 'canvas', 'page': 'qa'},
     'pages': pages,
     'boards': boards,
     'order': order,
     'notes': {},
     'designSystems': [],
 }
-with open(os.path.join(PROGETTO, 'canvas.json'), 'w', encoding='utf-8') as fh:
+with open(_idx, 'w', encoding='utf-8') as fh:
     json.dump(canvas, fh, ensure_ascii=False, indent=1)
 
 # ---- anteprima locale: stesse tavole, caratteri presi da fabbrica
 facce = ''.join(f"@font-face{{font-family:'{fam}';font-weight:{peso};src:url('file://{FONT_DIR}/{nomef}') format('woff2')}}"
                 for fam, peso, nomef in (('Space Grotesk', 400, 'SpaceGrotesk-400.woff2'), ('Space Grotesk', 600, 'SpaceGrotesk-600.woff2'),
                                          ('Space Mono', 400, 'SpaceMono-400.woff2'), ('Poppins', 600, 'Poppins-600.woff2'), ('Poppins', 700, 'Poppins-600.woff2')))
-for pag in ['confronto'] + ORDINE:
+for pag in [k for k, _ in PAGINE_Q] + ['confronto'] + ORDINE:
     pezzi = ''.join(f'<div class="tav" data-f="{f}" style="width:{w}px;height:{h}px;flex:none;overflow:hidden">{corpo}</div>'
                     for f, titolo, p, w, h, corpo, inter in tavole if p == pag)
     with open(os.path.join(ANTEPRIMA, f'{pag}.html'), 'w', encoding='utf-8') as fh:
@@ -105,5 +148,4 @@ sotto = []
 for v in ORDINE:
     for tema in ('chiaro', 'scuro'):
         sotto += [(v, tema) + r for r in verifica(V[v][tema])[1]]
-print(len(tavole), 'tavole;', 'contrasti sotto soglia:', sotto or 'nessuno')
-print('caratteri per file:', {f: len(c) for f, _, _, _, _, c, _ in tavole if f.startswith('v1') or f == 'Main.dc.html'})
+print(len(tavole), 'tavole, di cui nuove', len(nuove), '; contrasti sotto soglia:', sotto or 'nessuno')
