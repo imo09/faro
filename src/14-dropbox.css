@@ -1,0 +1,7 @@
+/* DROPBOX: le cartelle come si vedono là, rientrate per livello */
+.albero { list-style: none; margin: 0; padding: 6px 12px; font-size: .875rem; }
+.albero li { display: flex; align-items: center; gap: 8px; min-height: 30px; border: 0; }
+.albero .ic { width: 18px; height: 18px; color: var(--testo-2); }
+.albero .cresce { min-width: 0; overflow-wrap: anywhere; }
+.albero .livello-2 { padding-left: 20px; }
+.albero .livello-3 { padding-left: 40px; }

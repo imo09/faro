@@ -1,0 +1,64 @@
+/* DOCUMENTI: cartelle, ricerca, documento, fogli, fascicolo */
+.testa-documenti { flex-wrap: wrap; }
+.cerca { display: flex; align-items: center; gap: 8px; padding: 0 4px 0 12px; }
+.cerca .ic { width: 20px; height: 20px; color: var(--testo-2); }
+.cerca input { flex: 1; min-width: 0; height: 44px; padding: 0; border: 0; background: none; appearance: none; }
+.cerca input:focus-visible { outline: none; }
+.cerca:focus-within { outline: 2px solid var(--accento-testo); outline-offset: 2px; }
+.cerca input::placeholder { color: var(--testo-2); opacity: 1; }
+.sotto-ricerca { display: grid; gap: 12px; }
+.sotto-ricerca > *, .anno-documenti > * { min-width: 0; }
+.cartelle { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(max(9.5rem, 30%), 100%), 1fr)); gap: 10px; }   /* una colonna sola quando i nomi non ci stanno */
+.cartella { display: flex; align-items: center; gap: 10px; min-height: 64px; min-width: 0; padding: 6px 10px; border: 1px solid var(--linea); border-radius: 6px; background: var(--carta); color: var(--testo); text-decoration: none; }
+.cartella .tessera { width: 40px; height: 40px; }
+.cartella .testi { display: grid; min-width: 0; hyphens: auto; }
+.cartella .nome { font-size: .875rem; font-weight: 600; line-height: 1.2; }
+.cartella .sotto { font-size: .8125rem; color: var(--testo-2); }
+.accanto-al-piu { align-items: center; }
+.altri { justify-self: start; text-decoration: underline; text-underline-offset: 3px; }
+
+.percorso { display: flex; align-items: center; gap: 6px; color: var(--testo-2); font-size: .9375rem; }
+.percorso a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accento-testo); font-weight: 600; text-underline-offset: 3px; }
+.percorso .ic { width: 16px; height: 16px; }
+.anno-documenti { display: grid; gap: 6px; }
+.anno-documenti h2.mono { display: flex; align-items: center; gap: 8px; font-weight: 400; font-size: .9375rem; }
+.anno-documenti h2 .ic { width: 20px; height: 20px; color: var(--testo-2); }
+
+.anno-documenti .voce { flex-wrap: wrap; }   /* nome e stato vanno su due righe quando non ci stanno */
+.anno-documenti .voce .testi { flex: 1 1 7rem; }
+
+/* un documento */
+.anteprima { min-height: 250px; padding: 12px; display: grid; place-content: center; justify-items: center; gap: 12px; border: 1px solid var(--linea); border-radius: 6px; background: var(--rialzo); text-align: center; }
+.anteprima img { display: block; max-width: 100%; max-height: 42vh; min-width: 44px; min-height: 44px; object-fit: contain; border: 1px solid var(--linea); }
+.anteprima > .ic { width: 56px; height: 56px; color: var(--testo-2); }
+.nome-file { font-size: .75rem; color: var(--testo-2); min-height: 1.4em; }
+button.dato { width: 100%; border: 0; background: none; color: var(--testo); text-align: left; }
+.gruppo > button.dato + button.dato { border-top: 1px solid var(--linea); }
+.dato > .valore, .dato > .mono { flex: 1; min-width: 0; }
+.dato > .ic { flex: none; width: 20px; height: 20px; color: var(--testo-2); }
+.dato .valore { font-weight: 600; white-space: pre-line; }
+.azioni.tre > .btn { flex: 1 1 auto; padding: 0 6px; gap: 6px; }
+.azioni.tre .ic { width: 20px; height: 20px; }
+
+/* i fogli */
+.fonti { display: flex; gap: 10px; width: 100%; }
+.fonti .btn { flex: 1; min-height: 60px; }
+.fonti .btn[aria-pressed="true"] { background: var(--accento); color: var(--su-accento); border-color: var(--accento-testo); }
+.scelto { color: var(--testo-2); }
+.finestra .modulo > div { display: grid; gap: 4px; min-width: 0; }
+.finestra .segmenti { flex-wrap: wrap; }
+.scelta-cartella { display: grid; gap: 8px; min-width: 0; }
+.finestra .gruppo { background: var(--rialzo); }
+.riga-scelta { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 12px; }
+.riga-scelta select { flex: 1; min-width: 0; min-height: 48px; border: 0; background: none; color: var(--testo-2); font: inherit; text-align: right; text-align-last: right; text-overflow: ellipsis; appearance: none; }
+.riga-scelta option { background: var(--rialzo); color: var(--testo); }
+.riga-scelta .ic { width: 20px; height: 20px; color: var(--testo-2); }
+
+/* fascicolo */
+.spunta { cursor: pointer; padding-left: 2px; }
+.spunta input { position: relative; flex: none; width: 44px; height: 44px; margin: 0; appearance: none; cursor: pointer; }
+.spunta input::before { content: ""; position: absolute; left: 12px; top: 12px; width: 20px; height: 20px; border: 1.5px solid var(--contorno); border-radius: 3px; background: var(--rialzo); }
+.spunta input:checked::before { background: var(--accento); border-color: var(--accento-testo); }
+.spunta input:checked::after { content: ""; position: absolute; left: 19px; top: 14px; width: 6px; height: 12px; border: solid var(--su-accento); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.fondo-fascicolo { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 0 calc(12px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--linea); background: var(--fondo); color: var(--testo-2); }
+.fondo-fascicolo .mono { font-size: 1.25rem; color: var(--testo); }

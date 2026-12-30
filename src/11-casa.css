@@ -1,0 +1,73 @@
+/* CASA, PROFILO E CONSIGLI: ciò che si aggiunge ai componenti di 10-stile.css. Solo ruoli del tema, nessun colore scritto qui. */
+
+/* ---------- nome e stato: lo stato passa sotto il nome quando manca il posto (schermi stretti, testo grande) ---------- */
+.nome-e-stato { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; column-gap: 10px; row-gap: 2px; }
+.nome-e-stato > :first-child { flex: 1 1 8.5rem; }
+.tappa .nome-e-stato > :first-child { flex-basis: 7rem; }
+
+/* ---------- casa ---------- */
+.quadrato { font: inherit; }
+.parti { padding: 14px; display: grid; gap: 4px; justify-items: start; }
+.parti h2 { font-size: 1.25rem; line-height: 1.25; }
+.parti .btn { margin-top: 8px; }
+.con-azioni { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 12px; }
+.con-azioni .azioni { margin-left: auto; }
+.con-azioni .btn { padding: 0 12px; }
+.chi { flex: 1 1 10rem; min-width: 0; min-height: 44px; display: flex; align-items: center; gap: 10px; padding: 0; border: 0; background: none; color: var(--testo); text-align: left; text-decoration: none; }
+.chi .testi { flex: 1; min-width: 0; display: grid; }
+.chi .nome { font-weight: 600; line-height: 1.25; }
+.chi .occhiello + .nome { font-size: 1.125rem; }
+.chi .mono, .chi .testi { font-size: .75rem; color: var(--testo-2); }
+.chi .nome { font-size: 1rem; color: var(--testo); }
+.chi .sotto { font-size: .8125rem; }
+.rotta .btn.altre-righe { padding-left: 40px; }
+.oggi .mono { font-size: .8125rem; letter-spacing: .06em; text-transform: uppercase; }
+
+/* ---------- profilo ---------- */
+:root:has(.profilo.inizio) .barra { display: none; }   /* prima apertura: le domande a tutto schermo; la striscia degli avvisi resta */
+:root:has(.profilo.inizio) .testata { border: 0; }
+.profilo { display: flex; flex-direction: column; min-height: calc(100vh - 100px); min-height: calc(100dvh - 100px); }
+.profilo.inizio { min-height: calc(100vh - 40px); min-height: calc(100dvh - 40px); }
+.domanda h2 { flex: 1; min-width: 0; font: inherit; overflow-wrap: normal; }
+.scelte { flex-wrap: wrap; }
+.scelta { flex: 1 1 6.25rem; }
+.avanti { display: flex; gap: 8px; margin-top: auto; padding-top: 24px; }
+.avanti .btn { min-height: 52px; }
+.avanti .principale { flex: 1; }
+.gia-dati { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 24px; }
+
+/* ---------- consigli ---------- */
+.btn.altre-righe { width: 100%; justify-content: flex-start; padding: 0 14px; text-decoration: underline; text-underline-offset: 3px; }
+.gruppo > .sezione > summary { border-radius: 0; padding-left: 12px; }
+.sezione > summary .tessera .ic { color: inherit; transform: none; }
+.gruppo :focus-visible { outline-offset: -2px; }   /* il gruppo taglia ciò che esce dai suoi angoli */
+.elenco, .elenco > * + * { border-top: 1px solid var(--linea); }
+.piega { padding: 0 12px 14px; display: grid; gap: 10px; justify-items: start; }
+.piega > * { min-width: 0; max-width: 100%; }
+.piega > .voce { width: calc(100% + 24px); max-width: none; margin: 0 -12px; }
+.area { min-width: 0; min-height: 96px; padding: 10px 12px; display: grid; align-content: space-between; justify-items: start; gap: 4px; border: 1px solid var(--linea); border-radius: 6px; background: var(--carta); color: var(--testo); text-align: left; }
+.area .capo { width: 100%; display: flex; align-items: center; justify-content: space-between; }
+.area .capo .mono { color: var(--testo-2); }
+.area .nome { font-size: .9375rem; font-weight: 600; line-height: 1.2; }
+.finestra .gruppo { background: var(--rialzo); }
+
+/* ---------- scheda e "Segna fatto" ---------- */
+.scheda-testa { gap: 12px; }
+.date { padding: 12px 14px; }
+.date > .mono { font-size: .8125rem; color: var(--testo-2); }
+.date > .due + .mono { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--linea); }
+.viva { color: var(--accento-testo); }
+.finestra .pari { flex-direction: row; }
+.pari > .btn { flex: 1 1 8rem; padding: 0 10px; }
+.fonte { display: grid; justify-items: start; }
+.fonte .tenue { font-size: .8125rem; }
+.date-segnate { width: 100%; list-style: none; }
+.date-segnate li { display: flex; align-items: center; min-height: 44px; }
+.date-segnate .testi { flex: 1; min-width: 0; display: grid; }
+.date-segnate .bi { margin-right: -12px; }
+.segna, .segna .campo { grid-template-columns: minmax(0, 1fr); }   /* il nome lungo di un file non allarga il foglio */
+.segna { display: grid; gap: 10px; }
+.segna input[type="date"] { font-family: "Space Mono", ui-monospace, monospace; }
+.prossima { display: flex; align-items: baseline; gap: 8px; }
+.pari > .btn { min-width: 0; max-width: 100%; }
+.nome-allegato { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

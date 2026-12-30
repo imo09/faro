@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>faro — mock v1 · by nautargo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Space+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --carta:#F7F0E1;
+    --superficie:#FDF9EF;
+    --inchiostro:#24333B;
+    --inchiostro2:#5C6B72;
+    --luce:#DFA23B;
+    --luce-soft:#F6E3BD;
+    --mare:#4A737C;
+    --mare-soft:#DEE9E6;
+    --terra:#BE6B4C;
+    --terra-soft:#F3DFD2;
+    --linea:#E4D9C3;
+    --ui:'Space Grotesk',sans-serif;
+    --mono:'IBM Plex Mono',monospace;
+    --marca:'Poppins',sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    font-family:var(--ui);
+    background:#1D2A30;
+    background-image:radial-gradient(ellipse 80% 60% at 50% -10%, #2A3B43 0%, #1D2A30 60%);
+    color:var(--carta);
+    display:flex;flex-direction:column;align-items:center;
+    padding:28px 16px 48px;gap:18px;min-height:100%;
+  }
+
+  /* ---------- cornice mock (fuori dal telefono) ---------- */
+  .mocktitle{display:flex;align-items:baseline;gap:10px}
+  .mocktitle .name{font-family:var(--marca);font-weight:600;font-size:22px;letter-spacing:.01em}
+  .mocktitle .tag{font-family:var(--mono);font-size:11px;color:#8FA3AB;letter-spacing:.08em}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:520px}
+  .chip{
+    font-family:var(--mono);font-size:10px;letter-spacing:.1em;
+    color:#8FA3AB;border:1px solid #3B4E56;border-radius:999px;
+    padding:5px 11px;background:transparent;cursor:pointer;text-transform:uppercase;
+  }
+  .chip:hover{color:var(--carta);border-color:#5C7078}
+  .chip.on{color:#1D2A30;background:var(--luce);border-color:var(--luce);font-weight:500}
+
+  /* ---------- telefono ---------- */
+  .phone{
+    width:390px;max-width:calc(100vw - 24px);height:800px;max-height:calc(100vh - 150px);
+    min-height:600px;background:var(--carta);border-radius:38px;
+    border:1px solid #3B4E56;overflow:hidden;position:relative;
+    box-shadow:0 30px 80px rgba(0,0,0,.45);
+    display:flex;flex-direction:column;color:var(--inchiostro);
+  }
+  .screens{flex:1;position:relative;overflow:hidden;--fs:1;font-size:calc(15px * var(--fs))}
+  .screens[data-scale="2"]{--fs:1.12}
+  .screens[data-scale="3"]{--fs:1.25}
+  .screen{
+    position:absolute;inset:0;overflow-y:auto;display:none;
+    padding:22px 20px 96px;scrollbar-width:none;
+  }
+  .screen::-webkit-scrollbar{display:none}
+  .screen.active{display:block;animation:fadein .28s ease}
+  @keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion: reduce){
+    .screen.active{animation:none}
+    .beamwrap,.glowdot::after{animation:none !important}
+  }
+
+  /* ---------- componenti comuni ---------- */
+  .apphead{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+  .apphead .wordmark{font-family:var(--marca);font-weight:600;font-size:1.15em;letter-spacing:.01em}
+  .iconbtn{
+    width:38px;height:38px;border-radius:12px;border:1px solid var(--linea);
+    background:var(--superficie);display:flex;align-items:center;justify-content:center;
+    cursor:pointer;color:var(--inchiostro2);
+  }
+  .iconbtn svg{width:18px;height:18px}
+  .headicons{display:flex;gap:8px}
+  .dateline{font-family:var(--mono);font-size:.72em;letter-spacing:.14em;color:var(--inchiostro2);margin:10px 0 18px}
+  h1.big{font-size:1.5em;font-weight:600;line-height:1.25;margin-bottom:4px}
+  .sub{color:var(--inchiostro2);font-size:.92em;line-height:1.5}
+
+  .card{
+    background:var(--superficie);border:1px solid var(--linea);
+    border-radius:18px;padding:16px;margin-bottom:14px;
+  }
+  .pill{
+    display:inline-block;font-size:.72em;font-weight:500;
+    padding:4px 10px;border-radius:999px;letter-spacing:.02em;
+  }
+  .pill.ok{background:var(--mare-soft);color:var(--mare)}
+  .pill.presto{background:var(--luce-soft);color:#9A6B14}
+  .pill.recupero{background:var(--terra-soft);color:var(--terra)}
+  .mono{font-family:var(--mono)}
+  .meta{font-family:var(--mono);font-size:.7em;letter-spacing:.12em;color:var(--inchiostro2);text-transform:uppercase}
+
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+    border:none;border-radius:14px;padding:14px;font-family:var(--ui);
+    font-size:.98em;font-weight:600;cursor:pointer;
+  }
+  .btn.primary{background:var(--luce);color:#3A2A08}
+  .btn.secondary{background:transparent;border:1.5px solid var(--inchiostro);color:var(--inchiostro)}
+  .btn.ghost{background:var(--superficie);border:1px solid var(--linea);color:var(--inchiostro)}
+  .btncap{font-size:.75em;color:var(--inchiostro2);text-align:center;margin:8px 0 14px;line-height:1.45}
+
+  details{border-top:1px solid var(--linea)}
+  details summary{
+    list-style:none;cursor:pointer;display:flex;justify-content:space-between;
+    align-items:center;padding:13px 0;font-weight:500;font-size:.95em;
+  }
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:"+";font-family:var(--mono);color:var(--inchiostro2);font-size:1.1em}
+  details[open] summary::after{content:"–"}
+  details .dbody{padding:0 0 14px;font-size:.9em;line-height:1.6;color:var(--inchiostro2)}
+
+  /* ---------- bottom nav ---------- */
+  .nav{
+    position:absolute;left:0;right:0;bottom:0;height:76px;
+    background:linear-gradient(to top, var(--carta) 62%, rgba(247,240,225,0));
+    display:flex;align-items:flex-end;justify-content:center;padding-bottom:14px;gap:8px;
+  }
+  .nav .bar{
+    background:var(--superficie);border:1px solid var(--linea);border-radius:20px;
+    display:flex;gap:4px;padding:6px;
+  }
+  .nav button{
+    display:flex;flex-direction:column;align-items:center;gap:3px;
+    border:none;background:transparent;cursor:pointer;border-radius:14px;
+    padding:8px 16px;color:var(--inchiostro2);font-family:var(--ui);font-size:10px;font-weight:500;
+  }
+  .nav button svg{width:20px;height:20px}
+  .nav button.on{background:var(--carta);color:var(--inchiostro)}
+  .nav.hidden{display:none}
+
+  /* ---------- splash ---------- */
+  #splash{display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;padding-bottom:22px}
+  #splash.active{display:flex}
+  .beamwrap{position:relative;width:170px;height:170px;margin-bottom:18px}
+  .beam{
+    position:absolute;left:96px;top:62px;width:110px;height:44px;
+    background:linear-gradient(to right, rgba(223,162,59,.55), rgba(223,162,59,0));
+    clip-path:polygon(0 45%, 100% 0, 100% 100%, 0 55%);
+    transform-origin:0 50%;animation:sweep 5.2s ease-in-out infinite;
+  }
+  @keyframes sweep{0%,100%{transform:rotate(-14deg);opacity:.85}50%{transform:rotate(14deg);opacity:1}}
+  .splashname{font-family:var(--marca);font-weight:600;font-size:2.3em;letter-spacing:.01em}
+  .splashsub{color:var(--inchiostro2);font-size:.95em;margin-top:6px}
+  .byline{position:absolute;bottom:34px;font-family:var(--mono);font-size:.72em;letter-spacing:.18em;color:var(--inchiostro2)}
+  .tapline{font-family:var(--mono);font-size:.68em;letter-spacing:.14em;color:var(--luce);margin-top:34px;text-transform:uppercase}
+
+  /* ---------- onboarding ---------- */
+  .steps{display:flex;gap:6px;margin-bottom:26px}
+  .steps span{width:26px;height:4px;border-radius:99px;background:var(--linea)}
+  .steps span.on{background:var(--luce)}
+  .field{margin-bottom:22px}
+  .field label{display:block;font-weight:500;margin-bottom:10px;font-size:.98em}
+  .field .hint{font-size:.8em;color:var(--inchiostro2);margin-top:8px;line-height:1.5}
+  .seg{display:flex;background:var(--superficie);border:1px solid var(--linea);border-radius:14px;padding:4px;gap:4px}
+  .seg button{
+    flex:1;border:none;background:transparent;border-radius:10px;padding:11px 6px;
+    font-family:var(--ui);font-size:.9em;font-weight:500;color:var(--inchiostro2);cursor:pointer;
+  }
+  .seg button.on{background:var(--carta);color:var(--inchiostro);border:1px solid var(--linea)}
+  .numbox{
+    display:flex;align-items:center;justify-content:space-between;
+    background:var(--superficie);border:1px solid var(--linea);border-radius:14px;padding:8px 10px;
+  }
+  .numbox .val{font-family:var(--mono);font-size:1.5em}
+  .numbox button{
+    width:40px;height:40px;border-radius:11px;border:1px solid var(--linea);
+    background:var(--carta);font-size:1.15em;cursor:pointer;color:var(--inchiostro);font-family:var(--mono);
+  }
+  .condchips{display:flex;flex-wrap:wrap;gap:8px}
+  .condchips button{
+    border:1px solid var(--linea);background:var(--superficie);border-radius:999px;
+    padding:9px 14px;font-family:var(--ui);font-size:.85em;color:var(--inchiostro2);cursor:pointer;
+  }
+  .condchips button.on{border-color:var(--mare);color:var(--mare);background:var(--mare-soft)}
+
+  /* ---------- rotta (home) ---------- */
+  .nextcard{position:relative;overflow:hidden}
+  .nextcard::before{
+    content:"";position:absolute;top:-30px;right:-40px;width:150px;height:150px;
+    background:radial-gradient(circle, rgba(223,162,59,.22), rgba(223,162,59,0) 65%);
+  }
+  .nextcard .meta{margin-bottom:8px}
+  .nextcard h2{font-size:1.22em;font-weight:600;margin-bottom:4px}
+  .nextcard .sub{margin-bottom:14px}
+  .nextrow{display:flex;gap:8px}
+  .nextrow .btn{padding:11px;font-size:.9em}
+
+  .rotta{position:relative;padding-left:26px;margin-top:8px}
+  .rotta::before{
+    content:"";position:absolute;left:7px;top:6px;bottom:6px;width:0;
+    border-left:2px dashed var(--linea);
+  }
+  .waypoint{position:relative;padding:0 0 22px}
+  .waypoint::before{
+    content:"";position:absolute;left:-24px;top:5px;width:10px;height:10px;border-radius:50%;
+    background:var(--carta);border:2px solid var(--inchiostro2);
+  }
+  .waypoint.done::before{background:var(--mare);border-color:var(--mare)}
+  .waypoint .meta{margin-bottom:3px}
+  .waypoint .wname{font-weight:500;font-size:.98em;margin-bottom:5px}
+  .oggi{position:relative;padding:2px 0 24px}
+  .oggi .glowdot{
+    position:absolute;left:-29px;top:2px;width:20px;height:20px;border-radius:50%;
+    background:var(--luce);box-shadow:0 0 0 5px var(--luce-soft);
+  }
+  .glowdot::after{
+    content:"";position:absolute;inset:-5px;border-radius:50%;
+    box-shadow:0 0 0 0 rgba(223,162,59,.5);animation:pulse 2.6s ease-out infinite;
+  }
+  @keyframes pulse{from{box-shadow:0 0 0 0 rgba(223,162,59,.45)}to{box-shadow:0 0 0 14px rgba(223,162,59,0)}}
+  .oggi .meta{color:var(--inchiostro);font-weight:500}
+  .sectlabel{font-family:var(--mono);font-size:.66em;letter-spacing:.2em;color:var(--inchiostro2);margin:2px 0 14px;text-transform:uppercase}
+  .linkline{font-size:.85em;font-weight:500;color:var(--mare);cursor:pointer}
+
+  /* ---------- dettaglio ---------- */
+  .backrow{display:flex;align-items:center;gap:8px;margin-bottom:18px;cursor:pointer;color:var(--inchiostro2);font-size:.9em}
+  .kv{display:flex;justify-content:space-between;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--linea);font-size:.92em}
+  .kv:last-child{border-bottom:none}
+  .kv .k{color:var(--inchiostro2)}
+  .kv .v{font-family:var(--mono);font-size:.92em}
+  .fonte{
+    display:flex;align-items:center;gap:8px;background:var(--superficie);
+    border:1px dashed var(--linea);border-radius:12px;padding:11px 13px;
+    font-size:.82em;color:var(--inchiostro2);margin-bottom:14px;line-height:1.4;
+  }
+  .fonte b{color:var(--mare);font-weight:500}
+  textarea.note{
+    width:100%;border:1px solid var(--linea);border-radius:12px;background:var(--superficie);
+    font-family:var(--ui);font-size:.9em;color:var(--inchiostro);padding:12px;resize:none;height:64px;
+  }
+  textarea.note::placeholder{color:#A9A28F}
+  .disclaimer{font-size:.75em;color:var(--inchiostro2);line-height:1.5;text-align:center;margin-top:6px}
+
+  /* ---------- documenti ---------- */
+  .quickadd{display:flex;gap:8px;margin-bottom:20px}
+  .quickadd button{
+    flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;
+    background:var(--superficie);border:1px solid var(--linea);border-radius:16px;
+    padding:14px 6px;cursor:pointer;font-family:var(--ui);font-size:.8em;font-weight:500;color:var(--inchiostro);
+  }
+  .quickadd .plus{
+    width:30px;height:30px;border-radius:10px;background:var(--luce-soft);color:#9A6B14;
+    display:flex;align-items:center;justify-content:center;font-size:1.15em;font-family:var(--mono);
+  }
+  .doc{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--linea)}
+  .doc:last-child{border-bottom:none}
+  .doc .dicon{
+    width:38px;height:38px;border-radius:12px;background:var(--superficie);border:1px solid var(--linea);
+    display:flex;align-items:center;justify-content:center;color:var(--mare);flex-shrink:0;
+  }
+  .doc .dicon svg{width:17px;height:17px}
+  .doc .dname{font-weight:500;font-size:.95em;margin-bottom:3px}
+  .doc .dmeta{font-family:var(--mono);font-size:.7em;letter-spacing:.08em;color:var(--inchiostro2)}
+  .doc .tags{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}
+  .doc .tag{font-size:.68em;border:1px solid var(--linea);border-radius:999px;padding:2px 8px;color:var(--inchiostro2)}
+
+  /* ---------- fiscale ---------- */
+  .years{display:flex;gap:8px;margin-bottom:16px}
+  .years button{
+    font-family:var(--mono);font-size:.85em;border:1px solid var(--linea);background:var(--superficie);
+    color:var(--inchiostro2);border-radius:999px;padding:7px 16px;cursor:pointer;
+  }
+  .years button.on{background:var(--inchiostro);color:var(--carta);border-color:var(--inchiostro)}
+  .totale .meta{margin-bottom:6px}
+  .totale .amount{font-family:var(--mono);font-size:2em;font-weight:500}
+  .totale .subamt{font-size:.85em;color:var(--mare);margin-top:4px;font-weight:500}
+  .exp{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--linea);align-items:flex-start}
+  .exp:last-child{border-bottom:none}
+  .exp .edate{font-family:var(--mono);font-size:.68em;letter-spacing:.08em;color:var(--inchiostro2);margin-bottom:3px}
+  .exp .ename{font-weight:500;font-size:.92em}
+  .exp .ecat{font-size:.75em;color:var(--inchiostro2);margin-top:2px}
+  .exp .eright{text-align:right;flex-shrink:0}
+  .exp .eamt{font-family:var(--mono);font-size:.95em}
+  .exp .edet{font-size:.68em;margin-top:3px;font-weight:500}
+  .exp .edet.si{color:var(--mare)}
+  .exp .edet.no{color:var(--inchiostro2)}
+
+  /* ---------- riepilogo ---------- */
+  .rlist{display:flex;flex-direction:column}
+  .ritem{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--linea);font-size:.92em}
+  .ritem:last-child{border-bottom:none}
+  .ritem .rname{font-weight:500}
+  .ritem .rmeta{font-family:var(--mono);font-size:.72em;color:var(--inchiostro2);margin-top:3px;letter-spacing:.06em}
+
+  /* ---------- impostazioni ---------- */
+  .setlabel{font-family:var(--mono);font-size:.68em;letter-spacing:.18em;color:var(--inchiostro2);text-transform:uppercase;margin:20px 0 10px}
+  .setlabel:first-of-type{margin-top:8px}
+  .privacy{background:var(--mare-soft);border:1px solid #C7DAD5;border-radius:16px;padding:15px;display:flex;gap:12px;align-items:flex-start}
+  .privacy p{font-size:.85em;line-height:1.55;color:#2E5058}
+  .privacy svg{flex-shrink:0;width:26px;height:26px;margin-top:2px}
+  .setfoot{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:30px;padding-bottom:8px}
+  .setfoot .fname{font-family:var(--marca);font-weight:600;font-size:1.05em}
+  .setfoot .fby{font-family:var(--mono);font-size:.68em;letter-spacing:.18em;color:var(--inchiostro2)}
+</style>
+</head>
+<body>
+
+<div class="mocktitle">
+  <span class="name" style="color:#F7F0E1">faro</span>
+  <span class="tag">MOCK V1 · CONCEPT DI NAVIGAZIONE</span>
+</div>
+
+<div class="chips" id="chips">
+  <button class="chip on" data-goto="splash">Splash</button>
+  <button class="chip" data-goto="onboarding">Onboarding</button>
+  <button class="chip" data-goto="rotta">Rotta</button>
+  <button class="chip" data-goto="dettaglio">Dettaglio</button>
+  <button class="chip" data-goto="documenti">Documenti</button>
+  <button class="chip" data-goto="fiscale">Fiscale</button>
+  <button class="chip" data-goto="riepilogo">Riepilogo</button>
+  <button class="chip" data-goto="impostazioni">Impostazioni</button>
+</div>
+
+<div class="phone">
+  <div class="screens" id="screens" data-scale="1">
+
+    <!-- ================= SPLASH ================= -->
+    <section class="screen active" id="splash" onclick="goto('rotta')">
+      <div class="beamwrap">
+        <div class="beam"></div>
+        <svg viewBox="0 0 120 120" width="170" height="170" fill="none" stroke="#24333B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M50 100 L54 48 L66 48 L70 100 Z"/>
+          <line x1="52.6" y1="66" x2="67.4" y2="66"/>
+          <line x1="51.5" y1="82" x2="68.5" y2="82"/>
+          <rect x="53" y="37" width="14" height="11" rx="1.5"/>
+          <path d="M53 37 L60 29 L67 37"/>
+          <line x1="44" y1="100" x2="76" y2="100"/>
+          <path d="M36 106 q6 -4 12 0 q6 4 12 0 q6 -4 12 0 q6 4 12 0" stroke="#4A737C" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="splashname">faro</div>
+      <div class="splashsub">la tua rotta di prevenzione</div>
+      <div class="tapline">tocca per iniziare</div>
+      <div class="byline">BY NAUTARGO</div>
+    </section>
+
+    <!-- ================= ONBOARDING ================= -->
+    <section class="screen" id="onboarding">
+      <div class="steps"><span class="on"></span><span class="on"></span><span></span></div>
+      <h1 class="big">Chi sei, in due tocchi</h1>
+      <p class="sub" style="margin-bottom:26px">Servono solo pochi dati per calcolare la tua rotta. Restano qui, sul tuo telefono.</p>
+
+      <div class="field">
+        <label>Anno di nascita</label>
+        <div class="numbox">
+          <button aria-label="meno">–</button>
+          <span class="val">1974</span>
+          <button aria-label="più">+</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Sesso biologico</label>
+        <div class="seg">
+          <button class="on">Femminile</button>
+          <button>Maschile</button>
+        </div>
+        <p class="hint">Serve solo per selezionare gli screening giusti.</p>
+      </div>
+
+      <div class="field">
+        <label>Condizioni note <span style="color:var(--inchiostro2);font-weight:400">(facoltativo)</span></label>
+        <div class="condchips">
+          <button>Diabete</button>
+          <button class="on">Ipertensione</button>
+          <button>Fumo</button>
+          <button>Familiarità oncologica</button>
+          <button>Altro…</button>
+        </div>
+      </div>
+
+      <button class="btn primary" onclick="goto('rotta')">Calcola la mia rotta</button>
+      <p class="btncap">Nessun account, nessuna registrazione.</p>
+    </section>
+
+    <!-- ================= ROTTA (HOME) ================= -->
+    <section class="screen" id="rotta">
+      <div class="apphead">
+        <span class="wordmark">faro</span>
+        <div class="headicons">
+          <button class="iconbtn" onclick="goto('riepilogo')" title="Riepilogo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="15" y2="12"/><line x1="4" y1="17" x2="11" y2="17"/></svg>
+          </button>
+          <button class="iconbtn" onclick="goto('impostazioni')" title="Impostazioni">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="dateline">VENERDÌ 10 LUGLIO 2026</div>
+
+      <div class="card nextcard">
+        <div class="meta">LA TUA PROSSIMA TAPPA</div>
+        <h2>Screening colon-retto</h2>
+        <p class="sub">Previsto da gennaio 2026 · <span class="pill recupero">da recuperare</span></p>
+        <div class="nextrow">
+          <button class="btn primary" onclick="goto('dettaglio')">Vedi dettagli</button>
+          <button class="btn secondary">Prenota&nbsp;↗</button>
+        </div>
+      </div>
+
+      <div class="sectlabel">Dietro di te</div>
+      <div class="rotta">
+        <div class="waypoint done">
+          <div class="meta">NOV 2025</div>
+          <div class="wname">Vaccino antinfluenzale</div>
+          <span class="pill ok">in regola</span>
+        </div>
+        <div class="waypoint done">
+          <div class="meta">MAG 2025</div>
+          <div class="wname">Pap test / HPV</div>
+          <span class="pill ok">in regola</span>
+        </div>
+
+        <div class="oggi">
+          <span class="glowdot"></span>
+          <div class="meta">OGGI · 10 LUG 2026</div>
+        </div>
+
+        <div class="waypoint">
+          <div class="meta">ENTRO OTT 2026</div>
+          <div class="wname">Mammografia</div>
+          <span class="pill presto">presto da rifare</span> <span class="linkline" onclick="goto('dettaglio')">apri&nbsp;→</span>
+        </div>
+        <div class="waypoint">
+          <div class="meta">GEN 2027</div>
+          <div class="wname">Controllo pressione e colesterolo</div>
+          <span class="pill ok">pianificato</span>
+        </div>
+      </div>
+      <div class="sectlabel" style="margin-top:0">Davanti a te</div>
+      <p class="disclaimer">faro non sostituisce il tuo medico: ti ricorda cosa chiedergli.</p>
+    </section>
+
+    <!-- ================= DETTAGLIO CHECK ================= -->
+    <section class="screen" id="dettaglio">
+      <div class="backrow" onclick="goto('rotta')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+        La rotta
+      </div>
+
+      <h1 class="big">Mammografia</h1>
+      <div class="dateline" style="margin:6px 0 10px">OGNI 2 ANNI · 50–69 ANNI</div>
+      <span class="pill presto">presto da rifare</span>
+
+      <p class="sub" style="margin:16px 0 6px">Radiografia del seno che individua eventuali noduli molto prima che siano percepibili al tatto.</p>
+
+      <details>
+        <summary>Perché si fa e come si svolge</summary>
+        <div class="dbody">
+          È lo strumento più efficace per la diagnosi precoce del tumore al seno: individuarlo in fase iniziale aumenta molto le probabilità di cura.<br><br>
+          L'esame dura pochi minuti: il seno viene appoggiato su un supporto e compresso brevemente per ottenere immagini nitide. Può dare un lieve fastidio, non richiede preparazione.<br><br>
+          Nella fascia 50–69 anni è offerta gratuitamente dal programma di screening della tua regione, con invito ogni 2 anni.
+        </div>
+      </details>
+
+      <div class="fonte">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="flex-shrink:0;margin-top:1px"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 2.5"/></svg>
+        <span>Fonte · <b>Ministero della Salute — Screening organizzati&nbsp;↗</b></span>
+      </div>
+
+      <div class="card">
+        <div class="meta" style="margin-bottom:6px">LA TUA SITUAZIONE</div>
+        <div class="kv"><span class="k">Ultima esecuzione</span><span class="v">14 OTT 2024</span></div>
+        <div class="kv"><span class="k">Prossima entro</span><span class="v">OTT 2026</span></div>
+        <div class="kv"><span class="k">Promemoria</span><span class="v">1 MESE PRIMA · NOTIFICA <span class="linkline">modifica</span></span></div>
+        <div class="kv"><span class="k">Documento</span><span class="v"><span class="linkline">referto ott 2024 →</span></span></div>
+      </div>
+
+      <textarea class="note" placeholder="Aggiungi una nota (es. sede preferita, indicazioni del medico)…"></textarea>
+
+      <div style="height:14px"></div>
+      <button class="btn primary">Segna come fatta</button>
+      <div style="height:8px"></div>
+      <button class="btn secondary">Prenota&nbsp;↗</button>
+      <p class="btncap">Si apre la piattaforma che preferisci: la prestazione è già selezionata, scegli solo zona e struttura.</p>
+    </section>
+
+    <!-- ================= DOCUMENTI ================= -->
+    <section class="screen" id="documenti">
+      <div class="apphead">
+        <span class="wordmark">faro</span>
+        <div class="headicons">
+          <button class="iconbtn" onclick="goto('impostazioni')" title="Impostazioni">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/></svg>
+          </button>
+        </div>
+      </div>
+      <h1 class="big" style="margin:12px 0 4px">Documenti</h1>
+      <p class="sub" style="margin-bottom:18px">Referti, vaccini e ricevute. Tutto qui, tutto tuo.</p>
+
+      <div class="quickadd">
+        <button><span class="plus">+</span>Referto</button>
+        <button><span class="plus">+</span>Vaccino</button>
+        <button><span class="plus">+</span>Ricevuta</button>
+      </div>
+
+      <div class="sectlabel">2026</div>
+      <div class="doc">
+        <div class="dicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v13"/><path d="M8 12l4 4 4-4"/><path d="M5 21h14"/></svg></div>
+        <div>
+          <div class="dname">Richiamo antitetanica</div>
+          <div class="dmeta">VACCINO · 03 FEB 2026</div>
+          <div class="tags"><span class="tag">libretto vaccinale</span><span class="tag">nota</span></div>
+        </div>
+      </div>
+      <div class="doc">
+        <div class="dicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="2"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="9" y1="12" x2="15" y2="12"/></svg></div>
+        <div>
+          <div class="dname">Visita dermatologica</div>
+          <div class="dmeta">RICEVUTA · 21 MAR 2026 · 120,00 €</div>
+          <div class="tags"><span class="tag">detraibile</span></div>
+        </div>
+      </div>
+
+      <div class="sectlabel" style="margin-top:20px">2025</div>
+      <div class="doc">
+        <div class="dicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="2"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="9" y1="12" x2="15" y2="12"/></svg></div>
+        <div>
+          <div class="dname">Pap test / HPV</div>
+          <div class="dmeta">REFERTO · 12 MAG 2025</div>
+          <div class="tags"><span class="tag">collegato a check</span></div>
+        </div>
+      </div>
+      <div class="doc">
+        <div class="dicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="2"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="9" y1="12" x2="15" y2="12"/></svg></div>
+        <div>
+          <div class="dname">Mammografia</div>
+          <div class="dmeta">REFERTO · 14 OTT 2024</div>
+          <div class="tags"><span class="tag">collegato a check</span><span class="tag">nota</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FISCALE ================= -->
+    <section class="screen" id="fiscale">
+      <div class="apphead">
+        <span class="wordmark">faro</span>
+        <div class="headicons">
+          <button class="iconbtn" onclick="goto('impostazioni')" title="Impostazioni">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/></svg>
+          </button>
+        </div>
+      </div>
+      <h1 class="big" style="margin:12px 0 4px">Spese sanitarie</h1>
+      <p class="sub" style="margin-bottom:16px">Pronte per il 730 o per il tuo commercialista.</p>
+
+      <div class="years">
+        <button>2025</button>
+        <button class="on">2026</button>
+      </div>
+
+      <div class="card totale">
+        <div class="meta">TOTALE 2026</div>
+        <div class="amount">487,50&nbsp;€</div>
+        <div class="subamt">di cui detraibili 431,00 €</div>
+      </div>
+
+      <div class="exp">
+        <div>
+          <div class="edate">03 FEB</div>
+          <div class="ename">Farmacia Comunale</div>
+          <div class="ecat">Farmaci</div>
+        </div>
+        <div class="eright"><div class="eamt">36,50 €</div><div class="edet si">detraibile</div></div>
+      </div>
+      <div class="exp">
+        <div>
+          <div class="edate">21 MAR</div>
+          <div class="ename">Dr.ssa Bianchi</div>
+          <div class="ecat">Visita specialistica</div>
+        </div>
+        <div class="eright"><div class="eamt">120,00 €</div><div class="edet si">detraibile</div></div>
+      </div>
+      <div class="exp">
+        <div>
+          <div class="edate">02 APR</div>
+          <div class="ename">Ottica Visione</div>
+          <div class="ecat">Occhiali da vista</div>
+        </div>
+        <div class="eright"><div class="eamt">274,50 €</div><div class="edet si">detraibile</div></div>
+      </div>
+      <div class="exp">
+        <div>
+          <div class="edate">15 MAG</div>
+          <div class="ename">Parafarmacia Riva</div>
+          <div class="ecat">Integratori</div>
+        </div>
+        <div class="eright"><div class="eamt">56,50 €</div><div class="edet no">non detraibile</div></div>
+      </div>
+
+      <div style="height:18px"></div>
+      <button class="btn primary">Genera PDF di riepilogo</button>
+      <p class="btncap">Tabella completa + scansioni dell'anno scelto, in un unico file ordinato.</p>
+    </section>
+
+    <!-- ================= RIEPILOGO ================= -->
+    <section class="screen" id="riepilogo">
+      <div class="backrow" onclick="goto('rotta')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+        La rotta
+      </div>
+      <h1 class="big">Riepilogo</h1>
+      <p class="sub" style="margin-bottom:18px">Tutti i tuoi esami, fatti e da fare, in una vista sola.</p>
+
+      <details open>
+        <summary>Fatti&nbsp;<span class="mono" style="color:var(--inchiostro2);font-size:.85em">(3)</span></summary>
+        <div class="dbody rlist" style="color:var(--inchiostro)">
+          <div class="ritem">
+            <div><div class="rname">Vaccino antinfluenzale</div><div class="rmeta">NOV 2025 · DOCUMENTO ✓</div></div>
+            <span class="pill ok">in regola</span>
+          </div>
+          <div class="ritem">
+            <div><div class="rname">Pap test / HPV</div><div class="rmeta">MAG 2025 · DOCUMENTO ✓</div></div>
+            <span class="pill ok">in regola</span>
+          </div>
+          <div class="ritem">
+            <div><div class="rname">Mammografia</div><div class="rmeta">OTT 2024 · DOCUMENTO ✓ · NOTA</div></div>
+            <span class="pill ok">in regola</span>
+          </div>
+        </div>
+      </details>
+
+      <details open>
+        <summary>Da fare&nbsp;<span class="mono" style="color:var(--inchiostro2);font-size:.85em">(3)</span></summary>
+        <div class="dbody rlist" style="color:var(--inchiostro)">
+          <div class="ritem">
+            <div><div class="rname">Screening colon-retto</div><div class="rmeta">PREVISTO DA GEN 2026</div></div>
+            <span class="pill recupero">da recuperare</span>
+          </div>
+          <div class="ritem">
+            <div><div class="rname">Mammografia</div><div class="rmeta">ENTRO OTT 2026 · OGNI 2 ANNI</div></div>
+            <span class="pill presto">presto</span>
+          </div>
+          <div class="ritem">
+            <div><div class="rname">Pressione e colesterolo</div><div class="rmeta">GEN 2027</div></div>
+            <span class="pill ok">pianificato</span>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ================= IMPOSTAZIONI ================= -->
+    <section class="screen" id="impostazioni">
+      <div class="backrow" onclick="goto('rotta')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+        La rotta
+      </div>
+      <h1 class="big">Impostazioni</h1>
+
+      <div class="setlabel">Dimensione del testo</div>
+      <div class="seg" id="fontseg">
+        <button class="on" data-scale="1" onclick="setScale(this)">Normale</button>
+        <button data-scale="2" onclick="setScale(this)">Grande</button>
+        <button data-scale="3" onclick="setScale(this)">Molto grande</button>
+      </div>
+
+      <div class="setlabel">Backup</div>
+      <div class="card" style="margin-bottom:10px">
+        <div class="kv"><span class="k">Ultimo backup</span><span class="v">MAI</span></div>
+        <div class="kv"><span class="k">Promemoria</span><span class="v">OGNI MESE <span class="linkline">modifica</span></span></div>
+        <div class="kv"><span class="k">Destinazione</span><span class="v"><span class="linkline">scegli tu →</span></span></div>
+      </div>
+      <button class="btn ghost">Fai un backup ora (cifrato)</button>
+      <p class="btncap">Sul tuo dispositivo o sul tuo cloud. Mai sui nostri server.</p>
+
+      <div class="setlabel">I tuoi dati</div>
+      <div class="privacy">
+        <svg viewBox="0 0 120 120" fill="none" stroke="#2E5058" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M50 100 L54 48 L66 48 L70 100 Z"/>
+          <rect x="53" y="37" width="14" height="11" rx="1.5"/>
+          <path d="M53 37 L60 29 L67 37"/>
+          <line x1="44" y1="100" x2="76" y2="100"/>
+        </svg>
+        <p><b>Restano qui.</b> faro non ha account e non invia nulla ai nostri server: tutto vive su questo dispositivo. Per questo il backup conta davvero.</p>
+      </div>
+
+      <div class="setlabel">Sostieni il progetto</div>
+      <button class="btn ghost">Offri un caffè al guardiano&nbsp;☕</button>
+      <p class="btncap">faro è indipendente e senza pubblicità.</p>
+
+      <div class="setfoot">
+        <span class="fname">faro</span>
+        <span class="fby">BY NAUTARGO · CONCEPT V0.1</span>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ================= BOTTOM NAV ================= -->
+  <div class="nav hidden" id="nav">
+    <div class="bar">
+      <button data-nav="rotta" class="on" onclick="goto('rotta')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h6a4 4 0 0 0 0-8H9a4 4 0 0 1 0-8h7" stroke-dasharray="3 3"/></svg>
+        Rotta
+      </button>
+      <button data-nav="documenti" onclick="goto('documenti')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg>
+        Documenti
+      </button>
+      <button data-nav="fiscale" onclick="goto('fiscale')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="9" y1="12" x2="13" y2="12"/></svg>
+        Fiscale
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const navMap = {rotta:'rotta', documenti:'documenti', fiscale:'fiscale', riepilogo:'rotta', dettaglio:'rotta', impostazioni:null};
+  function goto(id){
+    document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active', s.id===id));
+    document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on', c.dataset.goto===id));
+    const nav = document.getElementById('nav');
+    if(id==='splash' || id==='onboarding'){ nav.classList.add('hidden'); }
+    else{
+      nav.classList.remove('hidden');
+      const owner = navMap[id];
+      document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on', b.dataset.nav===owner));
+    }
+    document.getElementById(id).scrollTop = 0;
+  }
+  document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>goto(c.dataset.goto)));
+
+  function setScale(btn){
+    document.getElementById('screens').dataset.scale = btn.dataset.scale;
+    document.querySelectorAll('#fontseg button').forEach(b=>b.classList.toggle('on', b===btn));
+  }
+</script>
+</body>
+</html>
